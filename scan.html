@@ -707,8 +707,13 @@
         body.dark #fullscreenModal { background: rgba(6, 68, 76, 0.50); }
         #modalContent { display: flex; height: 100%; align-items: center; justify-content: center; overflow: hidden; }
         #modalImage { max-width: 95%; max-height: 95%; object-fit: contain; cursor: grab; transform-origin: center center; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.2)); }
-        #modalClose { position: absolute; top: 25px; right: 25px; font-size: 40px; color: var( --teal); cursor: pointer; z-index: 10002; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
-        body.dark #modalClose { color: white; }
+        #modalClose { position: fixed; top: calc(18px + env(safe-area-inset-top)); right: calc(18px + env(safe-area-inset-right)); bottom: auto; left: auto; width: 54px; height: 54px; border-radius: 50%; background: #06444C; color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.95), 0 6px 18px rgba(0,0,0,0.35); cursor: pointer; z-index: 10003; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, background 0.15s; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+        #modalClose svg { width: 26px; height: 26px; display: block; pointer-events: none; }
+        #modalClose::after { content: ""; position: absolute; top: -12px; right: -12px; bottom: -12px; left: -12px; border-radius: 50%; }
+        #modalClose:hover { transform: scale(1.08); background: #0a5c66; }
+        #modalClose:active { transform: scale(0.94); }
+        body.dark #modalClose { background: #fff; color: #06444C; box-shadow: 0 0 0 3px rgba(6,68,76,0.95), 0 6px 18px rgba(0,0,0,0.45); }
+        @media (max-width: 767px) { #modalClose { width: 50px; height: 50px; } #modalClose svg { width: 24px; height: 24px; } }
         footer { display: block; width: 100%; clear: both; text-align: center; margin: 40px 0 120px 0; font-size: 13px; opacity: 0.4; }
 
         /* صورتين عريضين جدًا (وش وظهر): فوق بعض */
@@ -861,7 +866,7 @@
     })();
 </script>
 
-<div id="fullscreenModal"><div id="modalClose">×</div><div id="modalContent"><img id="modalImage"></div></div>
+<div id="fullscreenModal"><div id="modalClose" role="button" tabindex="0" aria-label="Close / إغلاق" title="Close / إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div id="modalContent"><img id="modalImage"></div></div>
 
 <header id="museumHeader">
     <div class="header-pattern"></div>
@@ -2097,5 +2102,26 @@
 <!-- منع حفظ الصور: كليك يمين، ضغطة طويلة على الموبايل، وسحب الصورة -->
 <style>img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}</style>
 <script>(function(){function isImg(t){return t&&(t.tagName==="IMG"||(t.closest&&t.closest("img")))}document.addEventListener("contextmenu",function(e){if(isImg(e.target))e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(isImg(e.target))e.preventDefault()},true);})();</script>
+<script>
+/* زرار الإغلاق بيتثبت على ركن الصورة اليمين فوق (مش ركن الشاشة)، ولو الصورة اتكبرت وطلعت برة الشاشة بيفضل جوه الشاشة (2026-11-29) */
+(function () {
+    var modal = document.getElementById('fullscreenModal'), img = document.getElementById('modalImage'), btn = document.getElementById('modalClose');
+    if (!modal || !img || !btn) return;
+    var running = false;
+    function place() {
+        if (modal.style.display !== 'block') { running = false; btn.style.left = ''; btn.style.top = ''; btn.style.right = ''; return; }
+        var r = img.getBoundingClientRect(), s = btn.offsetWidth || 54, pad = 10, W = window.innerWidth, H = window.innerHeight;
+        if (r.width > 20 && r.height > 20) {
+            var x = Math.min(Math.max(r.right - s * 0.6, pad), W - s - pad);
+            var y = Math.min(Math.max(r.top - s * 0.4, pad), H - s - pad);
+            btn.style.right = 'auto'; btn.style.left = x + 'px'; btn.style.top = y + 'px';
+        }
+        requestAnimationFrame(place);
+    }
+    function start() { if (!running && modal.style.display === 'block') { running = true; requestAnimationFrame(place); } }
+    new MutationObserver(start).observe(modal, { attributes: true, attributeFilter: ['style'] });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } });
+})();
+</script>
 </body>
 </html>
