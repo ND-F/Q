@@ -8,6 +8,7 @@
     
     <meta name="theme-color" content="#EAE8D8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#06444C" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark"><!-- the site has its own dark mode: stops Chrome/Samsung forced dark from recolouring it -->
     
     <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/ND-F/Q/main/images/icon-nadim-light.svg?v=2" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/ND-F/Q/main/images/icon-nadim.svg?v=2" media="(prefers-color-scheme: light)">
@@ -36,6 +37,7 @@
             padding-top: 95px; 
         }
         body.dark { background: var(--main); color: var(--light); }
+        body { color-scheme: light; } body.dark { color-scheme: dark; } /* built-in controls (scrollbar, buttons) follow the site's own mode */
         
         
         /* ========================================== */
