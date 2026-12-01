@@ -73,3 +73,4 @@ PDFShift (`api/pdf.js`) is retired: never call it.
 - Device × language matrix (`localStorage.nadim_lang = 'ar'|'en'`): no page errors, `scrollWidth - innerWidth == 0`.
 - `let` globals (`artwork`, `allArtworks`) are not on `window`: wait with `typeof artwork !== 'undefined' && artwork`.
 - Safari: no bare `inset:`; pair `backdrop-filter` with `-webkit-backdrop-filter`.
+- Dark mode: keep `<meta name="color-scheme" content="light dark">` and `body{color-scheme:light} body.dark{color-scheme:dark}` on all 5 pages, else phone browsers force their own dark colours.
