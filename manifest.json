@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-01T10:12:35.531Z",
+ "built_at": "2026-12-03T08:38:58.518Z",
  "files": {
   "0-ar": {
    "file": "0-ar.pdf",
@@ -27,9 +27,9 @@
   },
   "ha-ar": {
    "file": "ha-ar.pdf",
-   "hash": "1c82e398c73a5869",
+   "hash": "1007e81753f29fe3",
    "name": "Hamed Abdalla",
-   "bytes": 2770872
+   "bytes": 3887988
   },
   "ha-en": {
    "file": "ha-en.pdf",
@@ -1022,5 +1022,5 @@
    "bytes": 355237
   }
  },
- "sha": "a7f19191fc292c56af50f3658d380f769c8cfda4"
+ "sha": "ac6122a0ae5967b095f5a449a392c1aa3b3413ae"
 }
