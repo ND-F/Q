@@ -592,10 +592,12 @@
         .split-caps .pair-item figcaption { align-self: start; width: 100%; box-sizing: border-box; margin-top: 14px; }
         body.lang-ar .split-caps .pair-item figcaption { direction: rtl; }
         body.lang-en .split-caps .pair-item figcaption { direction: ltr; }
-        /* على الموبايل: كل صورة وتعليقها تحت بعض، عشان التعليق ما يبقاش عمود ضيق */
+        /* على الموبايل: برضو جنب بعض (طلب صاحب الموقع 2026-12-06)، بمسافة أصغر وخط أصغر عشان التعليق ياخد مساحة أكبر */
         @media (max-width: 600px) {
-            .viewer.split-caps, .image-pair-wrapper.split-caps { grid-auto-flow: row; grid-template-columns: 100%; grid-template-rows: none; grid-auto-columns: auto; row-gap: 22px; }
-            .split-caps .pair-item { grid-row: auto; grid-template-rows: auto auto; }
+            .viewer.split-caps, .image-pair-wrapper.split-caps { column-gap: 10px; }
+            .split-caps .pair-item figcaption { font-size: 11px; line-height: 1.45; margin-top: 8px; }
+            body.lang-ar .split-caps .pair-item figcaption { padding-right: 6px; border-right-width: 2px; }
+            body.lang-en .split-caps .pair-item figcaption { padding-left: 6px; border-left-width: 2px; }
         }
 
         /* ===== معرض القطع (مجموعة أمشاط): بوكس عرض + ثامنيلز، تقليب بين القطع ===== */
