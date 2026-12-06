@@ -92,6 +92,7 @@
     .pics { display: flex; gap: 10px; justify-content: center; align-items: center; direction: ltr; flex-wrap: wrap; }
     .pics img { max-height: 230px; max-width: 100%; object-fit: contain; background: #f1eee2; border-radius: 6px; cursor: zoom-in; }
     .pics.dbl img { max-width: calc(50% - 6px); }
+    .pics.tri img { max-width: calc(33.333% - 8px); }
     .cap { font-size: .8rem; color: var(--muted); text-align: center; margin-top: 6px; }
     .para { font-size: .85rem; line-height: 1.7; color: var(--ink); max-height: 5.2em; overflow: hidden; position: relative; }
     .para.full { max-height: none; }
@@ -312,9 +313,11 @@
             const file = findFile(base);
             const pair = s <= 26 && file && FILES_OK ? findFile(base + String.fromCharCode(96 + s)) : null;
             const media = info["m" + (s - 1)] || [];
-            const slot = { n: s, base: base, file: file, pair: pair, media: media,
+            // صورة تالتة جنب بعض: 3bbb (خانة 2..26 بس، الصورة الأولى اتنين بس)
+            const pair3 = pair && s >= 2 && s <= 26 ? findFile(base + String.fromCharCode(96 + s).repeat(2)) : null;
+            const slot = { n: s, base: base, file: file, pair: pair, pair3: pair3, media: media,
                 cap: { ar: L(a["info_ar" + s]), en: L(a["info_en" + s]) }, dsc: { ar: L(a["dsc_ar" + s]), en: L(a["dsc_en" + s]) } };
-            if (file && FILES_OK) info.photos++; if (pair) { info.photos++; info.pairs++; }
+            if (file && FILES_OK) info.photos++; if (pair) { info.photos++; info.pairs++; } if (pair3) info.photos++;
             info.slots.push(slot);
         }
         (a.gallery || []).forEach(g => { info.q.push(g); });
@@ -584,8 +587,8 @@
                 if (s.media.length) s.media.forEach(m => lay += mediaBlock(m, lbl));
                 else if (s.file) {
                     const ph = s.file.replace(/^images\//, "");
-                    lay += `<div class="blk"><div class="lbl">${lbl} ${fileLabel(s.file)} ${s.pair ? "+ " + fileLabel(s.pair) + " (" + x.pair + ")" : ""} ${pen("photo " + ph, x.fb.photo + " " + ph, "")}</div>
-                        <div class="pics ${s.pair ? "dbl" : ""}">${imgTag(s.file)}${s.pair ? imgTag(s.pair) : ""}</div>${cap ? `<div class="cap">${cap} ${capPen}</div>` : ""}</div>`;
+                    lay += `<div class="blk"><div class="lbl">${lbl} ${fileLabel(s.file)} ${s.pair ? "+ " + fileLabel(s.pair) + (s.pair3 ? " + " + fileLabel(s.pair3) : "") + " (" + x.pair + ")" : ""} ${pen("photo " + ph, x.fb.photo + " " + ph, "")}</div>
+                        <div class="pics ${s.pair ? "dbl" : ""}${s.pair3 ? " tri" : ""}">${imgTag(s.file)}${s.pair ? imgTag(s.pair) : ""}${s.pair3 ? imgTag(s.pair3) : ""}</div>${cap ? `<div class="cap">${cap} ${capPen}</div>` : ""}</div>`;
                 } else if (FILES_OK && cap && findFile("images/q" + i.id + slotLetter(s.n))) {
                     lay += `<div class="blk txt"><div class="lbl">${lbl} · ${x.noteQOnly} ${fileLabel(findFile("images/q" + i.id + slotLetter(s.n)))}</div><div class="cap">${x.caption}: ${cap} ${capPen}</div></div>`;
                 } else if (FILES_OK && cap) {
@@ -702,7 +705,7 @@
         INFO.forEach(i => {
             let pics = [];
             if (i.kind === "group") i.combs.forEach(c => [c.front].concat(c.backs).filter(Boolean).forEach(s => pics.push(s)));
-            else { i.slots.forEach(s => { if (s.file && (FILES_OK || true)) pics.push(s.file); if (s.pair) pics.push(s.pair); }); i.q.forEach(g => pics.push(g.src)); }
+            else { i.slots.forEach(s => { if (s.file && (FILES_OK || true)) pics.push(s.file); if (s.pair) pics.push(s.pair); if (s.pair3) pics.push(s.pair3); }); i.q.forEach(g => pics.push(g.src)); }
             if (!pics.length) return;
             h += `<div class="sec"><h3><a href="#" data-id="${esc(i.id)}">${esc(i.id)} · ${esc(fld(i.a, "title"))}</a> <span style="color:var(--muted);font-weight:400">(${pics.length})</span></h3>
                 <div class="combs">${pics.map(s => `<div class="comb"><div class="pics">${imgTag(s)}</div><div style="color:var(--muted);text-align:center">${fileLabel(s)}</div></div>`).join("")}</div></div>`;

@@ -36,6 +36,7 @@ Short copy for claude.ai web sessions. The master is the owner's private skill `
 | 27..52 | `6aa.webp` .. `6az.webp` (`a` + letter of slot-26) |
 - Front + back side by side: hero `6.webp` + `6a.webp`; slot 2..26 `6b.webp` + `6bb.webp`. `b` = a different second photo.
   Pair is `direction: ltr` (front always left, also in Arabic), centred vertically.
+- Up to 3 side by side (2026-12-06): slot 2..26 `6b` + `6bb` + `6bbb` (hero stays 2: `6aa` = slot 27). One caption per image: write `info_<lang><n>` as `cap1 || cap2 || cap3` (left to right = file order); no `||` = one shared caption as before. Phones stack them. Code: `groupSrcs`/`fillGroup` in c.html + scan-b.html (page + PDF); staff page shows `pair3`.
 - `q6.webp`, `q6b.webp` ... show ONLY on `/q6` (scan-b) as a photo viewer; `/6` never sees them.
 - Comb photos: `images/combs/<CODE>/<inventory with / as ->.webp`, extras `...b/c/d.webp`.
 - A new slot photo appears after the next exporter run (it lists `images/` to decide which slots exist).

@@ -582,6 +582,21 @@
         .viewer.has-double { flex-wrap: nowrap; }
         .viewer.has-double img { max-width: calc(50% - 10px); }
         @media (max-width: 600px) { .viewer.has-double { gap: 10px; } .viewer.has-double img { max-width: calc(50% - 5px); } }
+        /* 3 صور جنب بعض (3b + 3bb + 3bbb) */
+        .viewer.has-triple img, .image-pair-wrapper.has-triple img { max-width: calc(33.333% - 14px); }
+        @media (max-width: 600px) { .viewer.has-triple img, .image-pair-wrapper.has-triple img { max-width: calc(33.333% - 7px); } }
+        /* كل صورة وتحتها تعليقها (info فيه ||): الصور في صف واحد متوسطة، والتعليقات كلها بتبدأ من نفس السطر */
+        .viewer.split-caps, .image-pair-wrapper.split-caps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 24px; align-items: center; max-height: none; }
+        .split-caps .pair-item { display: grid; grid-row: span 2; grid-template-rows: subgrid; justify-items: center; min-width: 0; }
+        .split-caps .pair-item img { max-width: 100% !important; align-self: center; }
+        .split-caps .pair-item figcaption { align-self: start; width: 100%; box-sizing: border-box; margin-top: 14px; }
+        body.lang-ar .split-caps .pair-item figcaption { direction: rtl; }
+        body.lang-en .split-caps .pair-item figcaption { direction: ltr; }
+        /* على الموبايل: كل صورة وتعليقها تحت بعض، عشان التعليق ما يبقاش عمود ضيق */
+        @media (max-width: 600px) {
+            .viewer.split-caps, .image-pair-wrapper.split-caps { grid-auto-flow: row; grid-template-columns: 100%; grid-template-rows: none; grid-auto-columns: auto; row-gap: 22px; }
+            .split-caps .pair-item { grid-row: auto; grid-template-rows: auto auto; }
+        }
 
         /* ===== معرض القطع (مجموعة أمشاط): بوكس عرض + ثامنيلز، تقليب بين القطع ===== */
         .piece-gallery { margin-bottom: 30px; }
@@ -780,6 +795,11 @@
             .pr-fig img { max-width: 100%; max-height: 150mm; border-radius: 6px; }
             .pr-imgs { display: flex; gap: 14px; justify-content: center; align-items: center; direction: ltr; }
             .pr-pair .pr-imgs img { max-width: calc(50% - 7px); }
+            .pr-triple .pr-imgs img { max-width: calc(33.333% - 10px); }
+            .pr-split .pr-imgs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; }
+            .pr-split .pr-item { display: grid; grid-row: span 2; grid-template-rows: subgrid; justify-items: center; min-width: 0; }
+            .pr-split .pr-item img { max-width: 100% !important; align-self: center; }
+            .pr-split .pr-item .pr-cap { align-self: start; width: 100%; box-sizing: border-box; }
             .pr-cap { font-size: 12px; opacity: .85; margin-top: 6px; text-align: right; border-right: 3px solid #E1A93E; padding-right: 8px; }
             .pr-vid { display: block; position: relative; max-width: 150mm; margin: 0 auto 18px; page-break-inside: avoid; text-decoration: none; }
             .pr-vid img { width: 100%; border: 2px solid #E1A93E; border-radius: 8px; display: block; }
@@ -1246,6 +1266,7 @@
         } else if (images[0] || videoBySlot[0] || reelBySlot[0]) {
             let heroFig = document.createElement("figure");
             heroFig.className = "main-figure";
+            let heroSplit = false;
             if (videoBySlot[0]) {
                 let vWrap = document.createElement("div"); vWrap.className = "video-container inline-video"; vWrap.style.display = "block"; vWrap.style.width = "100%";
                 vWrap.innerHTML = ytFacade(videoBySlot[0]);
@@ -1256,23 +1277,14 @@
                 heroFig.appendChild(rWrap);
             } else if (images[0]) {
                 let viewer = document.createElement("div"); viewer.className = "viewer";
-                let img = document.createElement("img"); img.src = images[0];
-                img.onerror = function() { this.closest('.viewer').style.display = 'none'; heroFig.classList.add('no-media'); };
-                img.onclick = () => openModal(img.src);
-                viewer.appendChild(img);
-                // الصورة المزدوجة للصورة الأولى: 3.webp + 3a.webp جنب بعض (زي 3b + 3bb)
-                let heroDouble = images[0].replace(/\.webp$/, "") + "a.webp";
-                let img2 = document.createElement("img"); img2.style.display = "none";
-                img2.onload = function() { this.style.display = ""; viewer.classList.add("has-double"); this.style.opacity = 1; };
-                img2.onerror = function() { this.remove(); };
-                img2.onclick = (e) => { e.stopPropagation(); openModal(heroDouble); };
-                img2.src = heroDouble;
-                viewer.appendChild(img2);
-                setTimeout(() => { img.style.opacity = 1; }, 50);
+                // الصورة الأولى ومعاها 3a.webp جنب بعض؛ لو info فيه || كل صورة تاخد تعليقها تحتها
+                heroSplit = fillGroup(viewer, groupSrcs(images[0], 0), artwork[`info_${lang}1`], {
+                    onFirstError: function() { viewer.style.display = 'none'; heroFig.classList.add('no-media'); }
+                });
                 heroFig.appendChild(viewer);
             }
             let capText = (artwork[`info_${lang}1`] || "").trim();
-            if (capText) {
+            if (capText && !heroSplit) {
                 let cap = document.createElement("figcaption"); cap.className = "photo-credit"; cap.innerHTML = capText;
                 heroFig.appendChild(cap);
             }
@@ -1570,20 +1582,58 @@
         else showView(viewIdx + (fwd ? 1 : -1), true);
     });
 
+    // صور جنب بعض في نفس الخانة (لحد 3، زي الأمشاط والوش والضهر):
+    //   الخانة 1 = 3.webp + 3a.webp (اتنين بس، لأن 3aa = خانة 27)
+    //   الخانة 2..26 = 3b.webp + 3bb.webp + 3bbb.webp   (ha: hac + hacc + haccc)
+    // التعليق: لو info_<lang><n> فيه || كل جزء بيروح تحت صورته (من الشمال لليمين = ترتيب الملفات)،
+    // من غير || = تعليق واحد تحت الصور كلها زي الأول.
+    const GROUP_MAX = 3;
+    function groupSrcs(src, idx) {
+        let s = String(src), base = s.replace(/\.webp$/, "");
+        if (idx === 0) return [s, base + "a.webp"];
+        if (idx >= 26) return [s];
+        let ch = String.fromCharCode(97 + idx), out = [s];
+        for (let k = 1; k < GROUP_MAX; k++) { base += ch; out.push(base + ".webp"); }
+        return out;
+    }
+    function splitCaps(s) { return String(s || "").split("||").map(t => t.trim()); }
+    // بتحط الصور في box واحدة ورا التانية: الصورة التالية بتتجرب بس لما اللي قبلها تتحمّل.
+    // بترجّع true لو التعليقات متقسمة (يبقى مفيش تعليق مشترك تحت).
+    function fillGroup(box, srcs, capText, opts) {
+        opts = opts || {};
+        let caps = splitCaps(capText), split = caps.length > 1 && srcs.length > 1;
+        if (split) box.classList.add("split-caps");
+        function add(k) {
+            let img = document.createElement("img"), node = img;
+            if (split) {
+                node = document.createElement("div"); node.className = "pair-item"; node.appendChild(img);
+                if (caps[k]) { let c = document.createElement("figcaption"); c.className = "photo-credit"; c.innerHTML = caps[k]; node.appendChild(c); }
+            }
+            if (k > 0) node.style.display = "none";
+            img.onclick = (e) => { e.stopPropagation(); openModal(srcs[k]); };
+            img.onload = function() {
+                if (k > 0) { node.style.display = ""; box.classList.add("has-double"); if (k >= 2) box.classList.add("has-triple"); }
+                img.style.opacity = 1;
+                if (opts.onLoad) opts.onLoad(k);
+                if (k + 1 < srcs.length) add(k + 1);
+            };
+            img.onerror = function() {
+                if (k > 0) { node.remove(); if (opts.onLoad) opts.onLoad(-1); return; }
+                if (opts.onFirstError) opts.onFirstError(); else node.style.display = "none";
+            };
+            img.src = srcs[k];
+            box.appendChild(node);
+        }
+        add(0);
+        return split;
+    }
+
     function createInlineFigure(src, idx) {
         let fig = document.createElement("figure"); fig.className = "image-pair-container";
         let wrapper = document.createElement("div"); wrapper.className = "image-pair-wrapper"; fig.appendChild(wrapper);
-        let img1 = document.createElement("img"); img1.src = src; img1.onerror = function() { this.style.display = 'none'; }; img1.onclick = () => openModal(src); wrapper.appendChild(img1);
-        
-        let doubleChar = String.fromCharCode(97 + idx); let doubleSrc = src.replace(/\.webp$/, "") + doubleChar + ".webp"; 
-        if (idx < 26) { // الصورة المزدوجة (3b + 3bb) لحد حرف z بس
-        let img2 = document.createElement("img"); img2.src = doubleSrc; img2.style.display = "none"; 
-        img2.onload = function() { this.style.display = "block"; wrapper.classList.add("has-double"); };
-        img2.onerror = function() { this.remove(); }; img2.onclick = () => openModal(doubleSrc); wrapper.appendChild(img2);
-        }
-        
         let infoStr = (artwork[`info_${lang}${idx + 1}`] || "").trim();
-        if (infoStr) { let cap = document.createElement("figcaption"); cap.className = "photo-credit"; cap.innerHTML = infoStr; fig.appendChild(cap); }
+        let split = fillGroup(wrapper, groupSrcs(src, idx), infoStr);
+        if (infoStr && !split) { let cap = document.createElement("figcaption"); cap.className = "photo-credit"; cap.innerHTML = infoStr; fig.appendChild(cap); }
         return fig;
     }
 
@@ -1737,8 +1787,8 @@
     function prVid(u, imgSrc){ let id = ytVideoId(u); if(!id) return ""; let thumb = "https://img.youtube.com/vi/" + id + "/hqdefault.jpg"; if (imgSrc) thumb = imgSrc(thumb); return '<a class="pr-vid" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener"><img src="' + thumb + '" onerror="var a=this.closest(\'a\');if(a)a.style.display=\'none\';"><span class="pr-play"></span></a>'; }
 
     // الصورة المزدوجة في الـ PDF بنفس قاعدة الصفحة: خانة 1 = 3.webp + 3a.webp، خانة 2 = 3b.webp + 3bb.webp (لحد z بس)
-    function prPairOf(u, i){ return u && i < 26 ? String(u).replace(/\.webp$/, "") + String.fromCharCode(97 + i) + ".webp" : null; }
-    function prWithPairs(list){ let out = []; list.forEach(function(u, i){ if (u) { out.push(u); let p = prPairOf(u, i); if (p) out.push(p); } }); return out; }
+    // نفس قاعدة الصفحة (groupSrcs): خانة 1 = 3 + 3a ، خانة 2..26 = 3b + 3bb + 3bbb
+    function prWithPairs(list){ let out = []; list.forEach(function(u, i){ if (u) groupSrcs(u, i).forEach(function(x){ out.push(x); }); }); return out; }
 
     // بنّاء محتوى القطعة (مشترك بين HTML و PDF). imgSrc(url) بترجّع الرابط المستخدم (نسبي أو data-uri)
     function prBuildContent(ar, imgSrc, imgOk) {
@@ -1751,9 +1801,12 @@
         function cap(i){ let s = (artwork["info_" + lang + (i + 1)] || "").trim(); return s ? '<div class="pr-cap">' + s + '</div>' : ""; }
         function fig(u, i){
             if (!ok(u)) return "";
-            let p = prPairOf(u, i), two = !!(p && ok(p));
+            let g = [u]; groupSrcs(u, i).slice(1).every(function(x){ if (ok(x)) { g.push(x); return true; } return false; });
+            let caps = splitCaps(artwork["info_" + lang + (i + 1)]), split = caps.length > 1 && g.length > 1;
             let im = function(x){ return '<img src="' + src(x) + '" onerror="this.style.display=\'none\';">'; };
-            return '<figure class="pr-fig' + (two ? ' pr-pair' : '') + '"><div class="pr-imgs">' + im(u) + (two ? im(p) : '') + '</div>' + cap(i) + '</figure>';
+            let cls = 'pr-fig' + (g.length > 1 ? ' pr-pair' : '') + (g.length > 2 ? ' pr-triple' : '') + (split ? ' pr-split' : '');
+            if (split) return '<figure class="' + cls + '"><div class="pr-imgs">' + g.map(function(x, k){ return '<div class="pr-item">' + im(x) + (caps[k] ? '<div class="pr-cap" dir="' + (ar ? 'rtl' : 'ltr') + '">' + caps[k] + '</div>' : '') + '</div>'; }).join('') + '</div></figure>';
+            return '<figure class="' + cls + '"><div class="pr-imgs">' + g.map(im).join('') + '</div>' + cap(i) + '</figure>';
         }
         let head = '<div class="pr-header"><div class="pr-section">' + (ar ? "من حياة التحفة" : "From the Life of an Artefact") + '</div>' +
             '<div class="pr-logos">' +
@@ -1862,7 +1915,8 @@
             ".pr-inv{color:#4A121C;font-weight:900;font-size:16px;margin-top:8px;}" +
             ".pr-body p{font-size:16px;line-height:2;margin:0 0 16px;text-align:justify;orphans:3;widows:3;}" +
             ".pr-fig{margin:8px 0 24px;text-align:center;break-inside:avoid;page-break-inside:avoid;}.pr-fig img{max-width:100%;max-height:470px;width:auto;height:auto;border-radius:6px;}" +
-            ".pr-imgs{display:flex;gap:14px;justify-content:center;align-items:center;direction:ltr;}.pr-pair .pr-imgs img{max-width:calc(50% - 7px);}" +
+            ".pr-imgs{display:flex;gap:14px;justify-content:center;align-items:center;direction:ltr;}.pr-pair .pr-imgs img{max-width:calc(50% - 7px);}.pr-triple .pr-imgs img{max-width:calc(33.333% - 10px);}" +
+            ".pr-split .pr-imgs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;}.pr-split .pr-item{display:grid;grid-row:span 2;grid-template-rows:subgrid;justify-items:center;min-width:0;}.pr-split .pr-item img{max-width:100% !important;align-self:center;}.pr-split .pr-item .pr-cap{align-self:start;width:100%;box-sizing:border-box;}" +
             ".pr-cap{font-size:12px;opacity:.85;margin-top:6px;text-align:" + (ar ? "right" : "left") + ";border-" + (ar ? "right" : "left") + ":3px solid #E1A93E;padding-" + (ar ? "right" : "left") + ":8px;}" +
             ".pr-vid{display:block;position:relative;max-width:520px;margin:8px auto 24px;text-decoration:none;break-inside:avoid;page-break-inside:avoid;}.pr-vid img{width:100%;border:2px solid #E1A93E;border-radius:8px;display:block;}" +
             ".pr-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:42px;background:rgba(6,68,76,.72);border-radius:12px;}" +
