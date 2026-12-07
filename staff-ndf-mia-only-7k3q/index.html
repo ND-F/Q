@@ -259,6 +259,7 @@
     const t = () => T[lang];
     const $ = id => document.getElementById(id);
     const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const escI = s => esc(s).replace(/&lt;(\/?)i&gt;/g, "<$1i>"); // text with <i>..</i> (italics typed in the sheet)
     const strip = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     const L = v => String(v == null ? "" : v).trim();
     const fld = (a, k) => L(a[k + "_" + lang]) || L(a[k + "_" + (lang === "ar" ? "en" : "ar")]);
@@ -490,7 +491,7 @@
             const meta = [L(a.inventory_number) && L(a.inventory_number) !== i.id ? L(a.inventory_number) : "", fld(a, "hall"), fld(a, "material")].filter(Boolean).map(esc).join(" · ");
             return `<div class="card" data-id="${esc(i.id)}">
                 <div class="thumb">${th ? `<img loading="lazy" src="${esc(th)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'none',textContent:'${esc(t().noPhoto)}'}))">` : `<div class="none">${t().noPhoto}</div>`}<span class="idb">${esc(i.id)}</span></div>
-                <div class="cb"><div class="t">${esc(title)}</div><div class="m">${meta}</div><div class="m">${esc(fld(a, "date"))}</div><div class="badges">${badges(i)}</div></div>
+                <div class="cb"><div class="t">${escI(title)}</div><div class="m">${meta}</div><div class="m">${esc(fld(a, "date"))}</div><div class="badges">${badges(i)}</div></div>
             </div>`;
         }).join("");
         $("grid").querySelectorAll(".card").forEach(c => c.onclick = () => openDetail(c.dataset.id));
@@ -552,9 +553,9 @@
         const link = SITE + i.id, qlink = SITE + "q" + i.id;
         let rows = [];
         const add = (k, v, pn) => { v = L(v); if (v) rows.push(`<tr><td>${k}</td><td>${v}</td><td class="pc">${pn || ""}</td></tr>`); };
-        const addF = (k, label) => { const p = pick(a, k + "_"); add(label, esc(p.val), pen(p.key, label, p.val)); };
+        const addF = (k, label) => { const p = pick(a, k + "_"); add(label, escI(p.val), pen(p.key, label, p.val)); };
         const tt = pick(a, "title_");
-        add(x.fb.title, esc(tt.val), pen(tt.key, x.fb.title, tt.val));
+        add(x.fb.title, escI(tt.val), pen(tt.key, x.fb.title, tt.val));
         add(F.inventory_number, esc(a.inventory_number), pen("inventory_number", F.inventory_number, L(a.inventory_number)));
         ["from", "date", "dimensions", "section", "hall", "material", "registered", "acquisition"].forEach(k => addF(k, F[k]));
         add(F.catalogue_no, esc(a.catalogue_no), pen("catalogue_no", F.catalogue_no, L(a.catalogue_no)));
@@ -606,7 +607,7 @@
         const nAll = (FB[i.id] || []).length;
         const fbSec = `<div class="sec" id="fbSec"><h3>${x.fb.list}${nAll ? " (" + nAll + ")" : ""}</h3>${FB_OK ? notesList(i.id) : `<div class="note">${x.fb.off}</div>`}</div>`;
         const st = keep ? $("drawer").scrollTop : 0;
-        $("drawer").innerHTML = `<div class="dh"><h2>${esc(i.id)} · ${esc(fld(a, "title"))}</h2>
+        $("drawer").innerHTML = `<div class="dh"><h2>${esc(i.id)} · ${escI(fld(a, "title"))}</h2>
             <a class="btn" href="${link}" target="_blank">${x.open}</a>${i.kind !== "text" ? `<a class="btn" href="${qlink}" target="_blank">${x.openQ}</a>` : ""}
             <button class="btn" id="cpy">${x.copy}</button><button class="btn" id="cls">✕</button></div>
             <div class="db">${notes}<div class="badges" style="margin-bottom:10px">${badges(i)}</div>
@@ -691,11 +692,11 @@
         let h = `<h3 style="color:var(--teal)">${x.repTitle} (${rows.length})</h3><div class="note">${x.repNote}</div>`;
         if (!FILES_OK) h += `<div class="note" style="color:var(--bad)">${x.filesErr}</div>`;
         h += rows.length ? `<table class="rep"><tr><th>${x.repPiece}</th><th>${x.repFile}</th><th>${x.repFolder}</th><th>${x.repWhy}</th></tr>` +
-            rows.map(r => `<tr><td><a href="#" data-id="${esc(r.i.id)}">${esc(r.i.id)} · ${esc(fld(r.i.a, "title"))}</a>${r.m.inv ? "<br>" + esc(r.m.inv) : ""}</td>
+            rows.map(r => `<tr><td><a href="#" data-id="${esc(r.i.id)}">${esc(r.i.id)} · ${escI(fld(r.i.a, "title"))}</a>${r.m.inv ? "<br>" + esc(r.m.inv) : ""}</td>
                 <td><code>${esc(r.m.file)}</code></td><td><code>${esc(r.m.folder)}</code></td><td>${x[r.m.why]}${r.m.slot ? " (" + x.slot + " " + r.m.slot + ")" : ""}</td></tr>`).join("") + `</table>`
             : `<p>${x.repNone}</p>`;
         if (notes.length) h += `<h3 style="color:var(--teal);margin-top:24px">${x.notes}</h3><table class="rep">` +
-            notes.map(i => `<tr><td><a href="#" data-id="${esc(i.id)}">${esc(i.id)} · ${esc(fld(i.a, "title"))}</a></td><td>${i.notes.map(k => x[k]).join("<br>")}</td></tr>`).join("") + `</table>`;
+            notes.map(i => `<tr><td><a href="#" data-id="${esc(i.id)}">${esc(i.id)} · ${escI(fld(i.a, "title"))}</a></td><td>${i.notes.map(k => x[k]).join("<br>")}</td></tr>`).join("") + `</table>`;
         $("viewReport").innerHTML = h;
         $("viewReport").querySelectorAll("a[data-id]").forEach(el => el.onclick = e => { e.preventDefault(); openDetail(el.dataset.id); });
     }
@@ -707,7 +708,7 @@
             if (i.kind === "group") i.combs.forEach(c => [c.front].concat(c.backs).filter(Boolean).forEach(s => pics.push(s)));
             else { i.slots.forEach(s => { if (s.file && (FILES_OK || true)) pics.push(s.file); if (s.pair) pics.push(s.pair); if (s.pair3) pics.push(s.pair3); }); i.q.forEach(g => pics.push(g.src)); }
             if (!pics.length) return;
-            h += `<div class="sec"><h3><a href="#" data-id="${esc(i.id)}">${esc(i.id)} · ${esc(fld(i.a, "title"))}</a> <span style="color:var(--muted);font-weight:400">(${pics.length})</span></h3>
+            h += `<div class="sec"><h3><a href="#" data-id="${esc(i.id)}">${esc(i.id)} · ${escI(fld(i.a, "title"))}</a> <span style="color:var(--muted);font-weight:400">(${pics.length})</span></h3>
                 <div class="combs">${pics.map(s => `<div class="comb"><div class="pics">${imgTag(s)}</div><div style="color:var(--muted);text-align:center">${fileLabel(s)}</div></div>`).join("")}</div></div>`;
         });
         $("viewReport").innerHTML = h;

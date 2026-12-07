@@ -1791,7 +1791,7 @@
     function absURL(u){ try { return new URL(u, location.href).href; } catch(e){ return u; } }
     function dlFilename(){
         let n = (artwork.inventory_number ? artwork.inventory_number + " - " : "") + (artwork.title_en || artwork.title_ar || String(artwork.id));
-        n = n.replace(/[\/\\:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim();
+        n = n.replace(/<[^>]*>/g, "").replace(/[\/\\:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim();
         return n.slice(0, 120) || String(artwork.id);
     }
     function triggerDownload(blob, name){
@@ -1838,7 +1838,7 @@
         let title = (artwork.inventory_number ? artwork.inventory_number + " - " : "") + ((ar ? artwork.title_ar : artwork.title_en) || "NADIM");
         let footer = '<div class="pr-footer">Nadim Foundation &copy;&reg; 2026</div>';
         return '<!doctype html><html lang="' + (ar ? "ar" : "en") + '" dir="' + (ar ? "rtl" : "ltr") + '"><head><meta charset="UTF-8">' +
-            '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title + '</title>' +
+            '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title.replace(/<[^>]*>/g, "") + '</title>' +
             '<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800;900&display=swap" rel="stylesheet">' +
             '<style>' + prDocCSS(ar, patternURL) + '</style></head><body><div id="w">' + c.head + c.meta + c.body + footer + '</div></body></html>';
     }
@@ -1916,7 +1916,7 @@
     }
     function groupFilename(){
         let n = String(artwork.id) + " - " + (artwork.title_en || artwork.title_ar || "");
-        return n.replace(/[\/\\:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim().slice(0, 120);
+        return n.replace(/<[^>]*>/g, "").replace(/[\/\\:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim().slice(0, 120);
     }
     function pdfOkPieceImages(){
         let urls = artwork.pieces.map(function(p){ return p.img + ".webp"; });
