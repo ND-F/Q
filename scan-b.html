@@ -1690,7 +1690,7 @@
         let fig = document.createElement("figure"); fig.className = "image-pair-container";
         let wrapper = document.createElement("div"); wrapper.className = "image-pair-wrapper"; fig.appendChild(wrapper);
         let infoStr = (artwork[`info_${lang}${idx + 1}`] || "").trim();
-        let split = fillGroup(wrapper, groupSrcs(src, idx), infoStr, { onLoad: () => pairShape(wrapper) });
+        let split = fillGroup(wrapper, groupSrcs(src, idx), infoStr, { onLoad: () => pairShape(wrapper), onFirstError: () => { fig.style.display = "none"; } }); // الخانة مالهاش صورة: نخفي الإطار كله عشان مايسيبش فراغ كبير بين الفقرات
         if (infoStr && !split) { let cap = document.createElement("figcaption"); cap.className = "photo-credit"; cap.innerHTML = infoStr; fig.appendChild(cap); }
         return fig;
     }

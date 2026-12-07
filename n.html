@@ -937,7 +937,7 @@
     function createInlineFigure(src, idx) {
         let fig = document.createElement("figure"); fig.className = "image-pair-container";
         let wrapper = document.createElement("div"); wrapper.className = "image-pair-wrapper"; fig.appendChild(wrapper);
-        let img1 = document.createElement("img"); img1.src = src; img1.onerror = function() { this.style.display = 'none'; }; img1.onclick = () => openModal(src); wrapper.appendChild(img1);
+        let img1 = document.createElement("img"); img1.src = src; img1.onerror = function() { fig.style.display = 'none'; }; img1.onclick = () => openModal(src); wrapper.appendChild(img1); // الخانة مالهاش صورة: نخفي الإطار كله عشان مايسيبش فراغ كبير بين الفقرات
         
         let doubleChar = String.fromCharCode(97 + idx); let doubleSrc = src.replace(/\.webp$/, "") + doubleChar + ".webp"; 
         let img2 = document.createElement("img"); img2.src = doubleSrc; img2.style.display = "none"; 
