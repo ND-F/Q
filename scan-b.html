@@ -720,8 +720,8 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
-        #fullscreenModal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(255,255,255,0.50); z-index: 10001; }
-        body.dark #fullscreenModal { background: rgba(6, 68, 76, 0.50); }
+        #fullscreenModal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: var(--beige); z-index: 10001; } /* solid: the page must not show behind the zoomed photo (cut-out photos have transparent gaps) */
+        body.dark #fullscreenModal { background: var(--teal); }
         #modalContent { display: flex; height: 100%; align-items: center; justify-content: center; overflow: hidden; }
         #modalImage { max-width: 95%; max-height: 95%; object-fit: contain; cursor: grab; transform-origin: center center; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.2)); }
         #modalClose { position: fixed; top: calc(18px + env(safe-area-inset-top)); right: calc(18px + env(safe-area-inset-right)); bottom: auto; left: auto; width: 54px; height: 54px; border-radius: 50%; background: #06444C; color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.95), 0 6px 18px rgba(0,0,0,0.35); cursor: pointer; z-index: 10003; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, background 0.15s; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
