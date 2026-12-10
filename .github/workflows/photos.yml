@@ -1,0 +1,53 @@
+# بيعمل نسخ الموبايل (phone/) والصور الصغيرة للأمشاط (thumb/) وقايمة الصور (data/files.json)
+# كل ما صورة تترفع أو تتغير في images/. الصور الأصلية مش بتتلمس. التفاصيل: tools/photos/build.js
+# الـ push بتاع الـ Action ده (GITHUB_TOKEN) مش بيشغّل Actions تانية، فمفيش لفّة.
+
+name: Phone photo copies
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "images/**"
+      - "tools/photos/**"
+      - "data/artworks.json"
+      - ".github/workflows/photos.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: photos
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install sharp
+        working-directory: tools/photos
+        run: |
+          npm init -y > /dev/null
+          npm i --no-save sharp@0.33.5
+      - name: Make copies
+        run: node tools/photos/build.js
+      - name: Check every photo is listed (else the page would hide it)
+        run: node tools/photos/check.js
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add phone thumb data/files.json
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Phone copies + file list (tools/photos/build.js)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

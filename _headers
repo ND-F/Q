@@ -5,3 +5,14 @@
 /images/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300
+
+# نسخ الموبايل والصور الصغيرة: اللينك فيه بصمة الصورة (?v=)، فالموبايل يحتفظ بيها سنة؛ لو الصورة اتغيرت البصمة بتتغير لوحدها
+/phone/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/thumb/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# الخط (Tajawal) مش بيتغير
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

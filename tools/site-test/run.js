@@ -48,6 +48,8 @@ async function testOne(browser, engine, size, lang, id) {
   page.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) r.consoleErrors.push(m.text().slice(0, 300)); });
   page.on("response", res => {
     const u = res.url();
+    // since 2026-12-10 everything comes from the site itself: flag any other server except YouTube thumbnails and analytics
+    try { const h = new URL(u).hostname; if (!u.startsWith(BASE) && !/(^|\.)(youtube\.com|ytimg\.com|google-analytics\.com|googletagmanager\.com)$/.test(h) && !r.notes.includes("outside server: " + h)) r.notes.push("outside server: " + h); } catch (e) {}
     if (res.status() >= 400 && !BLOCK.test(u)) {
       const isRouterHop = res.request().resourceType() === "document" && res.status() === 404;
       if (!isRouterHop) r.failed.push(res.status() + " " + u.replace(BASE, "").replace("https://ndf-mia.ebraheem-shaar.workers.dev", "[worker]"));

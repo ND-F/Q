@@ -66,6 +66,7 @@
       // ولينكاتها لسه شغالة: كلها بتروح لـ c.html بنفس القطعة.
       //   /q6 /m6 /w6 /n6 = /6     /vq6 = c.html?id=V6
       //   /scan-b.html?id=6, /scan.html, /wide.html, /n.html, /artwork.html = c.html?id=6
+      // بيروح لـ /c مش /c.html: Cloudflare كان بيعمل تحويل زيادة من c.html لـ c (رحلة كاملة على النت الضعيف)
       // =========================================
       var oldPage =
         /^(scan-b|scan|wide|n|artwork)(\.html)?$/i.test(segment);
@@ -83,7 +84,7 @@
 
         window.location.replace(
           base +
-          '/c.html' +
+          '/c' +
           location.search
         );
       }
@@ -92,7 +93,7 @@
 
         window.location.replace(
           base +
-          '/c.html?id=' +
+          '/c?id=' +
           oldGroupCodes[segment]
         );
       }
@@ -101,7 +102,7 @@
 
         window.location.replace(
           base +
-          '/c.html?id=' +
+          '/c?id=' +
           realId +
           extraQuery
         );
@@ -113,7 +114,7 @@
 
       window.location.replace(
         base +
-        '/c.html'
+        '/c'
       );
     }
 

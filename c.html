@@ -5,20 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
     
     <title>NADIM in the Museum of Islamic Art - نديم في متحف الفن الإسلامي</title>
+    <meta name="description" content="من حياة التحفة: قصة كل قطعة من مؤسسة نديم في متحف الفن الإسلامي بالقاهرة. From the Life of an Artefact: the story of each NADIM Foundation piece at the Museum of Islamic Art, Cairo.">
     
     <meta name="theme-color" content="#EAE8D8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#06444C" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark"><!-- the site has its own dark mode: stops Chrome/Samsung forced dark from recolouring it -->
     
-    <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/ND-F/Q/main/images/icon-gold.svg?v=2" media="(prefers-color-scheme: dark)">
-    <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/ND-F/Q/main/images/icon-teal.svg?v=2" media="(prefers-color-scheme: light)">
-    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/ND-F/Q/main/images/icon-gold.svg?v=2">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- السرعة (2026-12-10): كل حاجة من نفس الموقع (الخط والأيقونات واللوجوهات والداتا والصور)، مفيش Font Awesome،
+         والـ Analytics بيتحمّل بعد الصورة الأولى. كل موقع زيادة على نت ضعيف كان بياخد نص ثانية لثانية ونص. -->
+    <link rel="icon" type="image/svg+xml" href="images/icon-gold.svg?v=2" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" href="images/icon-teal.svg?v=2" media="(prefers-color-scheme: light)">
+    <link rel="apple-touch-icon" href="images/icon-gold.svg?v=2">
+    <link rel="preload" href="data/artworks.json" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="data/files.json" as="fetch" crossorigin="anonymous">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RWD0WHS7EV"></script>
     <script>
+      // Google Analytics: بيتحمّل بعد ما الصورة الأولى تظهر (أو بعد 8 ثواني)، عشان ما ياخدش من سرعة النت أول ما الصفحة تفتح.
+      // الأحداث اللي بتحصل قبله بتستنى في dataLayer وبتتبعت لما يتحمّل، فمفيش حاجة بتضيع.
+      window.miaStartAnalytics = function () {
+        if (window.miaGaLoading) return; window.miaGaLoading = true;
+        var s = document.createElement('script'); s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RWD0WHS7EV';
+        document.head.appendChild(s);
+      };
+      setTimeout(window.miaStartAnalytics, 8000);
+      window.addEventListener('load', function () { window.miaStartAnalytics(); });
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
@@ -45,6 +56,64 @@
     </script>
 
     <style>
+        /* خط Tajawal من الموقع نفسه (fonts/) بدل Google Fonts: 3 أوزان، عربي + لاتيني */
+        /* arabic */
+        @font-face {
+          font-family: 'Tajawal';
+          font-style: normal;
+          font-weight: 500;
+          font-display: swap;
+          src: url(fonts/tajawal-500-arabic.woff2) format('woff2');
+          unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Tajawal';
+          font-style: normal;
+          font-weight: 500;
+          font-display: swap;
+          src: url(fonts/tajawal-500-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* arabic */
+        @font-face {
+          font-family: 'Tajawal';
+          font-style: normal;
+          font-weight: 800;
+          font-display: swap;
+          src: url(fonts/tajawal-800-arabic.woff2) format('woff2');
+          unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Tajawal';
+          font-style: normal;
+          font-weight: 800;
+          font-display: swap;
+          src: url(fonts/tajawal-800-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* arabic */
+        @font-face {
+          font-family: 'Tajawal';
+          font-style: normal;
+          font-weight: 900;
+          font-display: swap;
+          src: url(fonts/tajawal-900-arabic.woff2) format('woff2');
+          unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Tajawal';
+          font-style: normal;
+          font-weight: 900;
+          font-display: swap;
+          src: url(fonts/tajawal-900-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* أيقونات SVG جوه الصفحة بدل Font Awesome (4 أيقونات بس): نفس الرسمة ونفس المقاس (1em) */
+        .ic { height: 1em; width: auto; display: inline-block; vertical-align: -0.125em; overflow: visible; fill: currentColor; }
+
         :root {
             --teal: #06444C;
             --beige: #EAE8D8;
@@ -76,7 +145,7 @@
             top: 0; left: 0;
             width: 100vw; height: 100vh;
             
-            background-image: url('https://raw.githubusercontent.com/ND-F/Q/main/images/pattern-teal.svg?v=2');
+            background-image: url('images/pattern-teal.svg?v=2');
             background-size: 80px 80px; /* قللنا الحجم لـ 55px عشان الأيقونات تقرب من بعضها (كانت 80) */
             background-position: center;
             
@@ -87,7 +156,7 @@
         }
 
         body.dark::before {
-            background-image: url('https://raw.githubusercontent.com/ND-F/Q/main/images/pattern-beige.svg?v=2');
+            background-image: url('images/pattern-beige.svg?v=2');
             opacity: 0.02; /* زودنا الوضوح في وضع الدارك كمان */
         }
         
@@ -112,7 +181,7 @@
         /* ========================================== */
         .header-pattern {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('https://ndf-mia.ebraheem-shaar.workers.dev/images/NADIM+MIA-icon.svg?v=6');
+            background-image: url('images/NADIM+MIA-icon.svg?v=6');
             background-size: 80px auto; 
             background-position: center; 
             opacity: 0.04; 
@@ -433,14 +502,14 @@
             .article-header::before {
                 content: "";
                 position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                background-image: url('https://raw.githubusercontent.com/ND-F/Q/main/images/pattern-teal.svg?v=2');
+                background-image: url('images/pattern-teal.svg?v=2');
                 background-size: 55px 55px; 
                 background-position: center;
                 opacity: 0.05; 
                 pointer-events: none; z-index: 0;
             }
             body.dark .article-header::before {
-                background-image: url('https://raw.githubusercontent.com/ND-F/Q/main/images/pattern-beige.svg?v=2');
+                background-image: url('images/pattern-beige.svg?v=2');
                 opacity: 0.035;
             }
             /* رفع الكلام فوق الووتر مارك عشان يفضل مقروء */
@@ -841,11 +910,11 @@
         
         <div class="logos-group">
             <a href="https://nadimfoundation.org/">
-                <img src="https://ndf-mia.ebraheem-shaar.workers.dev/images/logo-v-teal-tight.svg" onerror="this.onerror=null;this.src='images/logo-v-teal-tight.svg'" class="logo">
+                <img src="images/logo-v-teal-tight.svg" class="logo" alt="NADIM Foundation">
             </a>
             
             <a href="https://www.miaegypt.org/ar-eg/museum/collection/Collection" target="_blank">
-                <img src="https://ndf-mia.ebraheem-shaar.workers.dev/images/logo-mia.svg" onerror="this.onerror=null;this.src='images/logo-mia.svg'" class="logo">
+                <img src="images/logo-mia-web.webp" class="logo" alt="Museum of Islamic Art, Cairo">
             </a>
         </div>
     </div>
@@ -853,7 +922,7 @@
 
 <div id="coverBanner" class="cover-banner"><img id="coverImage" src="" alt=""></div>
 
-<div id="infoToggleBtn" class="info-toggle-btn" data-ar="معلومات القطعة" data-en="Piece Info"><i class="fas fa-info-circle"></i></div>
+<div id="infoToggleBtn" class="info-toggle-btn" data-ar="معلومات القطعة" data-en="Piece Info"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg></div>
 
 <div class="container" id="mainContainer">
     
@@ -886,7 +955,7 @@
 <div class="controls">
     <div onclick="toggleLang()" data-ar="اللغة" data-en="Language">🌐</div>
     <div onclick="downloadPDF()" id="pdfBtn" data-ar="تحميل PDF" data-en="Download PDF" style="display: flex; align-items: center; justify-content: center;"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></div>
-    <div onclick="window.location.href='https://qr.nadimfoundation.org/'" data-ar="اتصل بنا" data-en="Contact Us" style="display: flex; align-items: center; justify-content: center;"><img src="https://ndf-mia.ebraheem-shaar.workers.dev/images/icon-gold.svg" onerror="this.onerror=null;this.src='images/icon-gold.svg'" style="width: 35px; height: 35px; object-fit: contain;"></div>
+    <div onclick="window.location.href='https://qr.nadimfoundation.org/'" data-ar="اتصل بنا" data-en="Contact Us" style="display: flex; align-items: center; justify-content: center;"><img src="images/icon-gold.svg" alt="" style="width: 35px; height: 35px; object-fit: contain;"></div>
     <div
   onclick="share()"
   data-ar="مشاركة"
@@ -929,6 +998,11 @@
 <footer> Nadim Foundation ©® 2026 </footer>
 
 <script>
+    // أيقونات Font Awesome Free 6.5.0 (CC BY 4.0, https://fontawesome.com/license/free) كرسمة SVG جوه الصفحة
+    const ICON_INFO = '<svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>';
+    const ICON_X = '<svg class="ic" viewBox="0 0 384 512" aria-hidden="true"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>';
+    const ICON_LEFT = '<svg class="ic" viewBox="0 0 320 512" aria-hidden="true"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg>';
+    const ICON_RIGHT = '<svg class="ic" viewBox="0 0 320 512" aria-hidden="true"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>';
     const systemLang = navigator.language.startsWith("ar") ? "ar" : "en";
     let lang = localStorage.getItem("nadim_lang") || systemLang;
     let allArtworks = [], artwork;
@@ -1010,7 +1084,7 @@
         sidebar.classList.toggle("open", open);
         infoBtn.classList.toggle("close", open);
         infoBtn.classList.remove("show-tooltip", "mini");
-        infoBtn.innerHTML = open ? '<i class="fas fa-times"></i>' : '<i class="fas fa-info-circle"></i>';
+        infoBtn.innerHTML = open ? ICON_X : ICON_INFO;
 
         if (open) clearTimeout(infoMiniTimer);
         else resetInfoButtonTimer();
@@ -1059,21 +1133,57 @@
         }, 2500); 
     }
 
-    // ===== الداتا والصور من Cloudflare (مجاني ومن غير حد) عشان نوفّر رصيد Vercel =====
-    // لو Cloudflare ما ردّش في 4 ثواني أو رجّع خطأ، كل حاجة بتتحمل من Vercel زي الأول.
-    const CF_ASSETS = "https://ndf-mia.ebraheem-shaar.workers.dev/";
+    // ===== الداتا والصور من نفس الموقع (2026-12-10) =====
+    // كانت بتيجي من Worker تاني عشان رصيد Vercel، وVercel اتقفل. نفس الموقع أسرع: نفس الاتصال، ومن غير مهلة الـ 4 ثواني
+    // اللي كانت بتخلّي الداتا تتحمّل مرتين على النت الضعيف. (الـ JSON بيتراجع كل مرة من _headers، فمش محتاج no-cache هنا.)
     let assetBase = "";
-    function asset(p) { return (assetBase && /^(images|data)\//.test(String(p || ""))) ? assetBase + p : p; }
-    async function fetchArtworks() {
-        if (/(^|\.)nadimfoundation\.org$/i.test(location.hostname)) {
-            try {
-                const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 4000);
-                const r = await fetch(CF_ASSETS + "data/artworks.json", { cache: "no-cache", signal: ctrl.signal });
-                clearTimeout(t);
-                if (r.ok) { assetBase = CF_ASSETS; return r; }
-            } catch (e) {}
-        }
-        return fetch("data/artworks.json", { cache: "no-cache" });
+    function asset(p) { return p; }
+    function fetchArtworks() { return fetch("data/artworks.json"); }
+
+    // ===== قايمة الصور الموجودة (data/files.json من tools/photos/build.js) =====
+    // لكل صورة: [العرض, الطول, البصمة, نسخة موبايل؟, صورة صغيرة؟]. لو القايمة مش موجودة الصفحة بتشتغل زي الأول (تجرّب وتشوف).
+    let FILES = null;
+    const PHONE = Math.min(screen.width || 9999, screen.height || 9999) <= 600; // موبايل (أي اتجاه): نسخة الموبايل، غير كده الأصل
+    function fetchFiles() { return fetch("data/files.json").then(r => r.ok ? r.json() : null).then(j => (j && j.files) || null).catch(() => null); }
+    function fileKey(src) { return String(src || "").replace(/^\//, "").replace(/\?.*$/, ""); }
+    function fileInfo(src) { return FILES ? FILES[fileKey(src)] : undefined; }
+    function hasFile(src) { return !FILES || !!fileInfo(src); }
+    // الصورة اللي بتتعرض في الصفحة: نسخة الموبايل على الموبايل (البصمة في اللينك بتجدد الكاش لو الصورة اتغيرت)
+    function shownSrc(src) {
+        let fi = fileInfo(src);
+        if (!fi) return src;
+        return (PHONE && fi[3]) ? "phone/" + fileKey(src).replace(/^images\//, "").replace(/\.[^.]+$/, ".webp") + "?v=" + fi[2] : src;
+    }
+    // الصور الصغيرة (شريط الأمشاط والصور تحت العارض)
+    function thumbSrc(src) {
+        let fi = fileInfo(src);
+        return fi && fi[4] ? "thumb/" + fileKey(src).replace(/^images\//, "").replace(/\.[^.]+$/, ".webp") + "?v=" + fi[2] : shownSrc(src);
+    }
+    // بتحط الصورة في الـ img وتفتكر الأصل (للتكبير). لو نسخة الموبايل وقعت، بترجع للأصل لوحدها.
+    function setPhoto(img, src, high) {
+        img.dataset.orig = src;
+        if (high) { try { img.fetchPriority = "high"; } catch (e) {} img.setAttribute("fetchpriority", "high"); }
+        img.src = shownSrc(src);
+    }
+    // وصف الصورة لقارئ الشاشة وجوجل: اسم القطعة
+    function photoAlt() { let t = artwork ? (lang === "ar" ? artwork.title_ar : artwork.title_en) : ""; return String(t || "").replace(/<[^>]*>/g, "").trim(); }
+    function photoFallback(img) {
+        let o = img.dataset.orig;
+        if (o && img.getAttribute("src") !== o) { img.src = o; return true; }
+        return false;
+    }
+    // حجز مكان الصورة قبل ما توصل (من مقاسها في القايمة) عشان الكلام اللي تحتها ما يتزقش. بيتشال أول ما الصور توصل.
+    function reserveSpace(box) {
+        let list = box._reserve;
+        if (!list || !list.length) return;
+        let dims = list.map(fileInfo).filter(Boolean);
+        let cw = box.clientWidth;
+        if (!dims.length || !cw) return;
+        let n = dims.length, gap = n > 1 ? (window.innerWidth <= 600 ? 10 : 20) : 0;
+        let each = (cw - gap * (n - 1)) / n;
+        let maxH = window.innerHeight * (window.innerWidth >= 1000 ? 0.72 : 0.65);
+        let h = Math.max.apply(null, dims.map(d => { let w = Math.min(d[0], each, maxH * d[0] / d[1]); return w * d[1] / d[0]; }));
+        if (h > 0) box.style.minHeight = Math.round(h) + "px";
     }
     function useAssetBase(list) {
         list.forEach(a => {
@@ -1086,7 +1196,8 @@
     async function load() {
         try {
             updateThemeIcon();
-            const res = await fetchArtworks();
+            const [res, files] = await Promise.all([fetchArtworks(), fetchFiles()]);
+            FILES = files;
             allArtworks = await res.json();
             if (assetBase) useAssetBase(allArtworks);
             let id = new URLSearchParams(location.search).get("id");
@@ -1185,8 +1296,19 @@
         document.documentElement.style.setProperty("--hero-top", top + "px");
     }
 
+    // الصورة الأولى الأول: باقي صور الصفحة (اللي جوه الكلام وصور الأمشاط الصغيرة) بتبدأ تتحمّل أول ما الصورة الأولى
+    // تظهر، أو بعد 6 ثواني بالكتير. مش lazy: كلها بتتحمّل من غير ما الزائر ينزل، بس الأولى مش بتتزاحم على النت الضعيف.
+    let heroGate = null;
+    function newHeroGate() {
+        let open; heroGate = new Promise(r => { open = r; });
+        heroGate.open = open; setTimeout(open, 6000);
+    }
+    function afterHero(fn) { if (FILES && heroGate) heroGate.then(fn); else fn(); }
+    function openHeroGate() { if (heroGate) heroGate.open(); }
+
     function renderArticle() {
         const ar = lang === "ar";
+        newHeroGate();
         document.documentElement.dir = ar ? "rtl" : "ltr";
         document.body.className = (ar ? "lang-ar" : "lang-en") + (document.body.classList.contains("dark") ? " dark" : "");
         
@@ -1198,6 +1320,13 @@
         coverBanner.style.display = "none";
         document.body.classList.remove("has-cover");
         
+        let coverOk = !FILES ? null : ["webp", "jpg", "png"].map(x => "images/" + artwork.id + "_cover." + x).find(hasFile);
+        if (FILES && !coverOk) { coverImg.onload = coverImg.onerror = null; coverImg.removeAttribute("src"); }
+        else if (coverOk) {
+            coverImg.onload = () => { coverBanner.style.display = "block"; document.body.classList.add("has-cover"); };
+            coverImg.onerror = () => { if (!photoFallback(coverImg)) { coverBanner.style.display = "none"; document.body.classList.remove("has-cover"); } };
+            setPhoto(coverImg, coverOk, true);
+        } else {
         coverImg.src = asset("images/" + artwork.id + "_cover.webp");
         coverImg.onload = () => { coverBanner.style.display = "block"; document.body.classList.add("has-cover"); };
         coverImg.onerror = () => {
@@ -1209,6 +1338,7 @@
                  coverImg.onerror = () => { coverBanner.style.display = "none"; document.body.classList.remove("has-cover"); }
             }
         };
+        }
 
         document.getElementById("title").innerHTML = (ar ? artwork.title_ar : artwork.title_en) || "بدون عنوان";
         document.getElementById("hall").innerHTML = (ar ? artwork.hall_ar : artwork.hall_en) || "";
@@ -1281,7 +1411,9 @@
                 let viewer = document.createElement("div"); viewer.className = "viewer";
                 // الصورة الأولى ومعاها 3a.webp جنب بعض؛ لو info فيه || كل صورة تاخد تعليقها تحتها
                 heroSplit = fillGroup(viewer, groupSrcs(images[0], 0), artwork[`info_${lang}1`], {
-                    onFirstError: function() { viewer.style.display = 'none'; heroFig.classList.add('no-media'); }
+                    high: true,
+                    onLoad: function() { openHeroGate(); if (window.miaStartAnalytics) window.miaStartAnalytics(); },
+                    onFirstError: function() { viewer.style.display = 'none'; heroFig.classList.add('no-media'); openHeroGate(); if (window.miaStartAnalytics) window.miaStartAnalytics(); }
                 });
                 heroFig.appendChild(viewer);
             }
@@ -1334,6 +1466,9 @@
         const infoBtnEl = document.getElementById("infoToggleBtn");
         if(infoBtnEl) infoBtnEl.setAttribute('data-tooltip', infoBtnEl.getAttribute(`data-${lang}`) || '');
         alignHeroToMeta();
+        document.querySelectorAll("#heroSection .viewer, #articleBody .image-pair-wrapper").forEach(reserveSpace);
+        // مفيش صورة أولى بتتحمّل (فيديو فوق، أو صفحة كلام بس): باقي الصور تبدأ على طول
+        if (!document.querySelector("#heroSection .viewer img, #pgImg")) openHeroGate();
     }
 
     // ===== مجموعة قطع (الأمشاط): العنوان والقاعة والوصف العام ثابتين، وبيانات كل قطعة بتتغير مع التقليب =====
@@ -1372,8 +1507,8 @@
             '<div class="pg-viewer" id="pgViewer">' +
                 '<img id="pgImg" alt="">' +
                 '<div class="pg-empty"><div class="pg-empty-inv" id="pgEmptyInv"></div><div>' + (ar ? "الصورة قريبًا" : "Image coming soon") + '</div></div>' +
-                '<button class="pg-nav pg-prev" id="pgPrev" aria-label="' + (ar ? "القطعة السابقة" : "Previous piece") + '"><i class="fas fa-chevron-' + (ar ? "right" : "left") + '"></i></button>' +
-                '<button class="pg-nav pg-next" id="pgNext" aria-label="' + (ar ? "القطعة التالية" : "Next piece") + '"><i class="fas fa-chevron-' + (ar ? "left" : "right") + '"></i></button>' +
+                '<button class="pg-nav pg-prev" id="pgPrev" aria-label="' + (ar ? "القطعة السابقة" : "Previous piece") + '">' + (ar ? ICON_RIGHT : ICON_LEFT) + '</button>' +
+                '<button class="pg-nav pg-next" id="pgNext" aria-label="' + (ar ? "القطعة التالية" : "Next piece") + '">' + (ar ? ICON_LEFT : ICON_RIGHT) + '</button>' +
                 '<div class="pg-counter" id="pgCounter"></div>' +
             '</div>' +
             '<div class="pg-views" id="pgViews"></div>' +
@@ -1388,7 +1523,7 @@
 
         viewer.onclick = () => {
             let img = fig.querySelector("#pgImg");
-            if (viewer.classList.contains("loaded") && !viewer.classList.contains("no-img")) openModal(img.src);
+            if (viewer.classList.contains("loaded") && !viewer.classList.contains("no-img")) openModal(img.dataset.orig || img.src, img.currentSrc || img.src);
         };
         let sx = 0;
         viewer.addEventListener("touchstart", e => { if (e.touches.length === 1) sx = e.touches[0].clientX; }, { passive: true });
@@ -1408,7 +1543,14 @@
             b.innerHTML = '<div class="pg-thumb-box"><span>' + short + '</span></div><div class="pg-thumb-label" style="display:none">' + short + '</div>';
             let box = b.querySelector(".pg-thumb-box");
             let im = document.createElement("img"); im.alt = "";
-            loadImgChain(im, p.img, () => { box.innerHTML = ""; box.appendChild(im); b.querySelector(".pg-thumb-label").style.display = ""; }, null, [".webp"]);
+            if (FILES) {
+                let o = p.img + ".webp";
+                if (hasFile(o)) {
+                    im.onload = () => { box.innerHTML = ""; box.appendChild(im); b.querySelector(".pg-thumb-label").style.display = ""; };
+                    try { im.fetchPriority = "low"; } catch (e) {}
+                    afterHero(() => { im.src = thumbSrc(o); });
+                }
+            } else loadImgChain(im, p.img, () => { box.innerHTML = ""; box.appendChild(im); b.querySelector(".pg-thumb-label").style.display = ""; }, null, [".webp"]);
             b.onclick = () => showPiece(i, true);
             thumbs.appendChild(b);
         });
@@ -1435,12 +1577,28 @@
         document.getElementById("pgNext").classList.toggle("disabled", i === n - 1);
 
         viewer.classList.remove("loaded", "no-img");
-        loadImgChain(img, p.img, () => { if (pieceIdx === i) viewer.classList.add("loaded"); }, () => { if (pieceIdx === i) viewer.classList.add("no-img", "loaded"); });
+        if (FILES) {
+            let o = p.img + ".webp";
+            if (hasFile(o)) {
+                img.onload = () => { if (pieceIdx === i) viewer.classList.add("loaded"); openHeroGate(); if (window.miaStartAnalytics) window.miaStartAnalytics(); };
+                img.onerror = () => { if (photoFallback(img)) return; if (pieceIdx === i) viewer.classList.add("no-img", "loaded"); openHeroGate(); };
+                setPhoto(img, o, true);
+            } else { img.onload = img.onerror = null; img.removeAttribute("src"); delete img.dataset.orig; viewer.classList.add("no-img", "loaded"); openHeroGate(); }
+        } else loadImgChain(img, p.img, () => { if (pieceIdx === i) viewer.classList.add("loaded"); }, () => { if (pieceIdx === i) viewer.classList.add("no-img", "loaded"); });
 
         // صور إضافية للقطعة نفسها (b..e)
         let views = document.getElementById("pgViews");
         views.innerHTML = "";
         let mainThumb = null;
+        if (FILES) {
+            let o = p.img + ".webp", extra = ["b", "c", "d", "e"].map(l => p.img + l + ".webp").filter(hasFile);
+            if (hasFile(o) && extra.length) [o].concat(extra).forEach((src, k) => {
+                let v = document.createElement("img"); v.alt = ""; if (k === 0) v.className = "active";
+                afterHero(() => { v.src = thumbSrc(src); });
+                v.onclick = () => swapView(v, src);
+                views.appendChild(v);
+            });
+        } else
         ["b", "c", "d", "e"].forEach(letter => {
             let v = document.createElement("img"); v.alt = "";
             loadImgChain(v, p.img + letter, (src) => {
@@ -1456,7 +1614,9 @@
         });
         function swapView(el, src) {
             views.querySelectorAll("img").forEach(x => x.classList.toggle("active", x === el));
-            img.onload = img.onerror = null; img.src = src; viewer.classList.remove("no-img"); viewer.classList.add("loaded");
+            img.onload = null; img.onerror = () => { photoFallback(img); };
+            if (FILES) setPhoto(img, src); else img.src = src;
+            viewer.classList.remove("no-img"); viewer.classList.add("loaded");
         }
 
         let desc = (p[ar ? "desc_ar" : "desc_en"] || "").trim();
@@ -1487,8 +1647,8 @@
             '<div class="pg-viewer" id="pgViewer">' +
                 '<img id="pgImg" alt="">' +
                 '<div class="pg-empty"><div class="pg-empty-inv">' + String(artwork.inventory_number || "").replace(/^s*inv.?s*(no.?)?s*/i, "") + '</div><div>' + (ar ? "الصورة قريبًا" : "Image coming soon") + '</div></div>' +
-                '<button class="pg-nav pg-prev" id="pgPrev" aria-label="' + (ar ? "الصورة السابقة" : "Previous image") + '"><i class="fas fa-chevron-' + (ar ? "right" : "left") + '"></i></button>' +
-                '<button class="pg-nav pg-next" id="pgNext" aria-label="' + (ar ? "الصورة التالية" : "Next image") + '"><i class="fas fa-chevron-' + (ar ? "left" : "right") + '"></i></button>' +
+                '<button class="pg-nav pg-prev" id="pgPrev" aria-label="' + (ar ? "الصورة السابقة" : "Previous image") + '">' + (ar ? ICON_RIGHT : ICON_LEFT) + '</button>' +
+                '<button class="pg-nav pg-next" id="pgNext" aria-label="' + (ar ? "الصورة التالية" : "Next image") + '">' + (ar ? ICON_LEFT : ICON_RIGHT) + '</button>' +
                 '<div class="pg-counter" id="pgCounter"></div>' +
             '</div>' +
             '<figcaption class="photo-credit pg-desc" id="pgDesc"></figcaption>' +
@@ -1601,32 +1761,46 @@
     function splitCaps(s) { return String(s || "").split("||").map(t => t.trim()); }
     // بتحط الصور في box واحدة ورا التانية: الصورة التالية بتتجرب بس لما اللي قبلها تتحمّل.
     // بترجّع true لو التعليقات متقسمة (يبقى مفيش تعليق مشترك تحت).
+    // مع قايمة الصور (FILES): بنطلب الصور الموجودة بس، كلها مع بعض، ومكانها محجوز. من غيرها: زي الأول (واحدة ورا التانية).
     function fillGroup(box, srcs, capText, opts) {
         opts = opts || {};
+        if (FILES) {
+            srcs = srcs.filter(hasFile);
+            if (!srcs.length) { if (opts.onFirstError) opts.onFirstError(); return false; }
+            if (srcs.length > 1) { box.classList.add("has-double"); if (srcs.length > 2) box.classList.add("has-triple"); }
+            box._reserve = srcs;
+        }
         let caps = splitCaps(capText), split = caps.length > 1 && srcs.length > 1;
         if (split) box.classList.add("split-caps");
+        let pending = srcs.length;
+        function settled() { if (--pending <= 0) box.style.minHeight = ""; }
         function add(k) {
             let img = document.createElement("img"), node = img;
             if (split) {
                 node = document.createElement("div"); node.className = "pair-item"; node.appendChild(img);
                 if (caps[k]) { let c = document.createElement("figcaption"); c.className = "photo-credit"; c.innerHTML = caps[k]; node.appendChild(c); }
             }
-            if (k > 0) node.style.display = "none";
-            img.onclick = (e) => { e.stopPropagation(); openModal(srcs[k]); };
+            if (k > 0 && !FILES) node.style.display = "none";
+            img.alt = photoAlt();
+            img.onclick = (e) => { e.stopPropagation(); openModal(srcs[k], img.currentSrc || img.src); };
             img.onload = function() {
-                if (k > 0) { node.style.display = ""; box.classList.add("has-double"); if (k >= 2) box.classList.add("has-triple"); }
+                if (k > 0 && !FILES) { node.style.display = ""; box.classList.add("has-double"); if (k >= 2) box.classList.add("has-triple"); }
                 img.style.opacity = 1;
                 if (opts.onLoad) opts.onLoad(k);
-                if (k + 1 < srcs.length) add(k + 1);
+                if (!FILES && k + 1 < srcs.length) add(k + 1);
+                settled();
             };
             img.onerror = function() {
+                if (photoFallback(img)) return;
+                settled();
                 if (k > 0) { node.remove(); if (opts.onLoad) opts.onLoad(-1); return; }
                 if (opts.onFirstError) opts.onFirstError(); else node.style.display = "none";
             };
-            img.src = srcs[k];
+            if (opts.high) setPhoto(img, srcs[k], k === 0); // الصورة الأولى (ومعاها اللي جنبها) على طول
+            else afterHero(() => setPhoto(img, srcs[k]));
             box.appendChild(node);
         }
-        add(0);
+        if (FILES) srcs.forEach((_, k) => add(k)); else add(0);
         return split;
     }
 
@@ -1703,7 +1877,14 @@
     function resetZoom() { scale = 1; pointX = 0; pointY = 0; setTransform(); }
     function trackIntentionalInteraction() { if (!isZoomTracked && artwork && typeof gtag === 'function') { if (Date.now() - zoomStartTime > 1500) { gtag('event', 'intentional_zoom_or_pan', { 'artifact_id': artwork.id }); isZoomTracked = true; } } }
 
-    function openModal(src) { resetZoom(); modal.style.display = 'block'; document.body.style.overflow = 'hidden'; modalImage.src = src; history.pushState({modal: true}, ""); zoomStartTime = Date.now(); isZoomTracked = false; }
+    // التكبير: بيعرض الصورة اللي على الشاشة فورًا، وأول ما الأصل (الأكبر) يوصل بيتبدل بيه في نفس المكان
+    function openModal(src, shown) {
+        resetZoom(); modal.style.display = 'block'; document.body.style.overflow = 'hidden';
+        modalImage.dataset.want = src;
+        modalImage.src = shown || src;
+        if (shown) { let big = new Image(); big.onload = () => { if (modalImage.dataset.want === src && modal.style.display === 'block') modalImage.src = big.src; }; big.src = src; }
+        history.pushState({modal: true}, ""); zoomStartTime = Date.now(); isZoomTracked = false;
+    }
 
     modal.addEventListener("wheel", (e) => { if (modal.style.display !== 'block') return; e.preventDefault(); const clientX = e.clientX, clientY = e.clientY, delta = e.deltaY || -e.wheelDelta; let newScale = scale * (delta > 0 ? 0.85 : 1.15); if (newScale < 1) newScale = 1; if (newScale > 20) newScale = 20; const ratio = 1 - (newScale / scale), centerX = (window.innerWidth / 2) + pointX, centerY = (window.innerHeight / 2) + pointY; pointX += (clientX - centerX) * ratio; pointY += (clientY - centerY) * ratio; scale = newScale; if (scale === 1) { pointX = 0; pointY = 0; } setTransform(); if (scale > 1.1) trackIntentionalInteraction(); }, { passive: false });
     modalImage.addEventListener("mousedown", (e) => { if (scale > 1) { e.preventDefault(); startX = e.clientX; startY = e.clientY; panning = true; modalImage.style.cursor = "grabbing"; } });

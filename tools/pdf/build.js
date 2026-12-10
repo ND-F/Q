@@ -97,7 +97,8 @@ function fingerprint(html) {
           const isGroup = !!(artwork.pieces && artwork.pieces.length);
           const okSet = isGroup ? await pdfOkPieceImages() : await pdfOkImages();
           const n = Object.keys(okSet).length;
-          const px = isGroup ? 700 : (n <= 2 ? 1400 : (n <= 3 ? 1200 : 1000));
+          // مجموعة فيها صور كتير (DEP = 93): 520 بدل 700، عشان الملف يبقى تحت 20 ميجا (jsDelivr مش بيقبل أكبر، وكان 32 ميجا)
+          const px = isGroup ? (n > 80 ? 520 : 700) : (n <= 2 ? 1400 : (n <= 3 ? 1200 : 1000));
           const src = u => isPdfPhoto(u) ? base + "/__pdfimg?u=" + encodeURIComponent(u) + "&px=" + px : absURL(u);
           const imgOk = u => !!okSet[u];
           const html = isGroup ? prGroupDoc(ar, src, absURL("images/pattern-teal.svg"), imgOk)

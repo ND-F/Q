@@ -41,6 +41,20 @@ Short copy for claude.ai web sessions. The master is the owner's private skill `
 - Comb photos: `images/combs/<CODE>/<inventory with / as ->.webp`, extras `...b/c/d.webp`.
 - A new slot photo appears after the next exporter run (it lists `images/` to decide which slots exist).
 
+## Speed: phone copies + photo list (2026-12-10)
+- `tools/photos/build.js` (Action **Phone photo copies**, `.github/workflows/photos.yml`, runs on every push to `images/**`
+  and commits the result): `phone/<path>.webp` (fit 1200x2000, q80; only when < 85% of the original), `thumb/combs/...`
+  (240 px, comb strip + views), `data/files.json` = every piece/comb photo `[w, h, hash, phone?, thumb?]`. Originals untouched.
+- c.html reads `files.json` with the data: asks only for files that exist (no slot/pair/cover guessing), loads a slot's
+  photos together, reserves their space (`reserveSpace`), phones (short screen side <= 600) get `phone/...?v=<hash>`,
+  zoom shows the copy at once then swaps to the original. No `files.json` = old behaviour (probe and see).
+- Everything from the same site: data, photos, logos (`images/logo-mia-web.webp` 39 KB in the header; `logo-mia.svg`
+  980 KB stays for PDFs), Tajawal in `fonts/`, 4 Font Awesome icons as inline SVG. The `ndf-mia` Worker is no longer used
+  by the page. Analytics (gtag) loads after the first photo or 8 s. `_headers`: `/phone /thumb /fonts` cached 1 year.
+- **No lazy-loading** (owner rejected it: photos were still loading when visitors reached them).
+- Old page addresses `/scan-b /scan /wide /n` = Pages Functions (`functions/*.js`) that 302 to `/c?...` (Cloudflare had
+  7-day saved copies of them).
+
 ## Photo rules (owner's)
 - webp, each <= 1000 KB. **Never crop** without asking. Long side 2048; very elongated pieces (ratio > 3) up to 4096.
 - Orientation like the NF-MIA catalogue; front and back same orientation; plain backs are removed; combs teeth UP.
