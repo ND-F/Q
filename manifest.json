@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T12:17:54.028Z",
+ "built_at": "2026-12-10T12:24:22.400Z",
  "files": {
   "0-ar": {
    "file": "0-ar.pdf",
@@ -903,15 +903,15 @@
   },
   "DEP-ar": {
    "file": "DEP-ar.pdf",
-   "hash": "7383629c6d826e4c",
+   "hash": "dd339068c7ade912",
    "name": "DEP - Double-Sided Combs with Inscriptions",
-   "bytes": 19956262
+   "bytes": 17569882
   },
   "DEP-en": {
    "file": "DEP-en.pdf",
-   "hash": "49b7c028adf2a0dc",
+   "hash": "f67a7f2ead90d9be",
    "name": "DEP - Double-Sided Combs with Inscriptions",
-   "bytes": 19935344
+   "bytes": 17549000
   },
   "DRK-ar": {
    "file": "DRK-ar.pdf",
@@ -1010,5 +1010,5 @@
    "bytes": 7375256
   }
  },
- "sha": "d0cd27ac57d3d1a934eb3343a0cf13eb01c94e5b"
+ "sha": "7da68e83a550d3c120eba52f8b700f1b4990e4c6"
 }
