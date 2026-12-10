@@ -840,7 +840,7 @@
         <div class="header-title" id="headerTitle">من حياة التحفة</div>
         
         <div class="logos-group">
-            <a href="https://qr.nadimfoundation.org/">
+            <a href="https://nadimfoundation.org/">
                 <img src="https://ndf-mia.ebraheem-shaar.workers.dev/images/logo-v-teal-tight.svg" onerror="this.onerror=null;this.src='images/logo-v-teal-tight.svg'" class="logo">
             </a>
             
@@ -1695,7 +1695,7 @@
     function toggleTheme() { const isDark = document.body.classList.toggle("dark"); localStorage.setItem("nadim_theme", isDark ? "dark" : "light"); updateThemeIcon(); if (typeof gtag === 'function') gtag('event', 'toggle_theme', { 'theme_selected': isDark ? 'dark' : 'light' }); }
     function updateThemeIcon() { let isDark = document.body.classList.contains("dark"); document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙"; }
     function share() { if (navigator.share) navigator.share({title: document.getElementById("title").innerText, url: location.href + (location.search ? "&" : "?") + "s=sh"}); if (typeof gtag === 'function') gtag('event', 'share_click', { 'artifact_id': artwork ? artwork.id : 'unknown' }); }
-    function trackContactUs() { if (typeof gtag === 'function') gtag('event', 'contact_us_click', { 'from_page_id': artwork ? artwork.id : 'unknown' }); setTimeout(() => { window.location.href = 'https://nd-f.github.io/QR/'; }, 150); }
+    function trackContactUs() { if (typeof gtag === 'function') gtag('event', 'contact_us_click', { 'from_page_id': artwork ? artwork.id : 'unknown' }); setTimeout(() => { window.location.href = 'https://qr.nadimfoundation.org/'; }, 150); }
     document.querySelector('[data-en="Contact Us"]').setAttribute("onclick", "trackContactUs()");
 
     let scale = 1, panning = false, pointX = 0, pointY = 0, startX = 0, startY = 0, startDist = 0, initialScale = 1, isPinching = false, tapStartX = 0, tapStartY = 0;
