@@ -12,7 +12,7 @@ const CASES = [
   ["/c.html?id=6", "6"], ["/c?id=6", "6"],
   ["/scan-b.html?id=6", "6"], ["/scan.html?id=6", "6"], ["/wide.html?id=6", "6"], ["/n.html?id=6", "6"],
   ["/scan-b?id=6", "6"], ["/artwork.html?id=6", "6"],
-  ["/ha", "ha"], ["/aq", "aq"], ["/gw", "gw"], ["/gn", "gn"], ["/0", "0"],
+  ["/ha", "Preface"], ["/aq", "Preface"], ["/gw", "gw"], ["/gn", "gn"], ["/0", "0"],
   ["/6?q=1", "6"],
 ];
 (async () => {

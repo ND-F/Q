@@ -70,7 +70,7 @@ Everything lands on `c.html` (**printed QR stickers**; id first, then inventory 
 - Inventory numbers open their piece (`findArtwork()`, id always wins). `404.html` joins numeric paths: `/8367/2` = `8367-2`.
 
 ## Rules that must not break
-- **Printed ids are permanent.** Old: 0, aq, gw, ha, gn, 1–77 (74/75 unused); old group codes 67=SSC 69=DSC 70=DLC 71=DEP
+- **Printed ids are permanent.** Old: 0, aq, gw, ha, gn, 1–77 (74/75 unused; `ha` and `aq` were taken out of the exhibition 2026-12-10 and open the Preface on purpose, never reuse those ids); old group codes 67=SSC 69=DSC 70=DLC 71=DEP
   72=DRK 73=DGO 76=DAC redirect in 404.html. Catalogue pieces from 80. Never renumber; new pieces take the next free number.
 - **No previous/next piece navigation** (removed on purpose).
 - Edit `c.html` only; change only what was asked.
