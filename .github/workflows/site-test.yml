@@ -1,0 +1,59 @@
+# بيختبر الموقع على 3 محركات: Chromium (كروم وإيدج وأوبرا وسامسونج)، Firefox، WebKit (سفاري وكل متصفحات الآيفون)
+# كل القطع، موبايل وكمبيوتر، عربي وإنجليزي + كل أنواع اللينكات القديمة.
+# التشغيل يدوي: Actions > Site test > Run workflow. النتيجة في صفحة التشغيل + ملف out للتحميل.
+
+name: Site test
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "الموقع اللي هيتختبر"
+        default: "https://mia.nadimfoundation.org"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/site-test.yml"
+      - "tools/site-test/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BASE: ${{ github.event.inputs.base || 'https://mia.nadimfoundation.org' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install browsers
+        working-directory: tools/site-test
+        run: |
+          npm init -y > /dev/null
+          npm i --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Wait for Cloudflare to publish this push
+        if: github.event_name == 'push'
+        run: sleep 180
+      - name: Every piece on 3 engines
+        working-directory: tools/site-test
+        run: node run.js "$BASE" out --data=../../data/artworks.json --par=4
+      - name: Old links
+        working-directory: tools/site-test
+        run: node routes.js "$BASE" > out/routes.txt
+      - name: Summary
+        if: always()
+        working-directory: tools/site-test
+        run: |
+          node summary.js out > out/summary.txt || true
+          node annotate.js out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-test-results
+          path: tools/site-test/out
+          retention-days: 14

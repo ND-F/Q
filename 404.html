@@ -60,7 +60,35 @@
           ? '&' + location.search.substring(1)
           : '';
 
-      if (oldGroupCodes[segment]) {
+      // =========================================
+      // من 2026-12-10 الموقع صفحة واحدة بس: c.html
+      // الصفحات القديمة اتشالت (نسخة في _backups/MIA_pages_before_c_only_2026-12-10)،
+      // ولينكاتها لسه شغالة: كلها بتروح لـ c.html بنفس القطعة.
+      //   /q6 /m6 /w6 /n6 = /6     /vq6 = c.html?id=V6
+      //   /scan-b.html?id=6, /scan.html, /wide.html, /n.html, /artwork.html = c.html?id=6
+      // =========================================
+      var oldPage =
+        /^(scan-b|scan|wide|n|artwork)(\.html)?$/i.test(segment);
+
+      var realId = segment;
+
+      if (/^V[QMN]/.test(upperSeg)) {
+        realId = 'V' + segment.substring(2);
+      }
+      else if (/^[QMNW]/.test(upperSeg)) {
+        realId = segment.substring(1);
+      }
+
+      if (oldPage) {
+
+        window.location.replace(
+          base +
+          '/c.html' +
+          location.search
+        );
+      }
+
+      else if (oldGroupCodes[segment]) {
 
         window.location.replace(
           base +
@@ -69,137 +97,12 @@
         );
       }
 
-      // =========================================
-      // VM -> scan.html
-      // =========================================
-      else if (
-        upperSeg.startsWith('VM')
-      ) {
-
-        var realId =
-          'V' + segment.substring(2);
-
-        window.location.replace(
-          base +
-          '/scan.html?id=' +
-          realId
-        );
-      }
-
-      // =========================================
-      // M -> scan.html
-      // =========================================
-      else if (
-        upperSeg.startsWith('M')
-      ) {
-
-        var realId =
-          segment.substring(1);
-
-        window.location.replace(
-          base +
-          '/scan.html?id=' +
-          realId
-        );
-      }
-
-      // =========================================
-      // VN -> n.html
-      // =========================================
-      else if (
-        upperSeg.startsWith('VN')
-      ) {
-
-        var realId =
-          'V' + segment.substring(2);
-
-        window.location.replace(
-          base +
-          '/n.html?id=' +
-          realId
-        );
-      }
-
-      // =========================================
-      // N -> n.html
-      // =========================================
-      else if (
-        upperSeg.startsWith('N')
-      ) {
-
-        var realId =
-          segment.substring(1);
-
-        window.location.replace(
-          base +
-          '/n.html?id=' +
-          realId
-        );
-      }
-
-      // =========================================
-      // VQ -> scan-b.html
-      // =========================================
-      else if (
-        upperSeg.startsWith('VQ')
-      ) {
-
-        var realId =
-          'V' + segment.substring(2);
-
-        window.location.replace(
-          base +
-          '/scan-b.html?id=' +
-          realId +
-          extraQuery
-        );
-      }
-
-      // =========================================
-      // Q -> scan-b.html
-      // =========================================
-      else if (
-        upperSeg.startsWith('Q')
-      ) {
-
-        var realId =
-          segment.substring(1);
-
-        window.location.replace(
-          base +
-          '/scan-b.html?id=' +
-          realId +
-          extraQuery
-        );
-      }
-
-      // =========================================
-      // W -> wide.html (التصميم الأضيق القديم، للمقارنة)
-      // =========================================
-      else if (
-        upperSeg.startsWith('W')
-      ) {
-
-        var realId =
-          segment.substring(1);
-
-        window.location.replace(
-          base +
-          '/wide.html?id=' +
-          realId +
-          extraQuery
-        );
-      }
-
-      // =========================================
-      // Default -> c.html
-      // =========================================
       else {
 
         window.location.replace(
           base +
           '/c.html?id=' +
-          segment +
+          realId +
           extraQuery
         );
       }

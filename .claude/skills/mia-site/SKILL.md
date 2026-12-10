@@ -1,11 +1,11 @@
 ---
 name: mia-site
-description: How the NADIM × Museum of Islamic Art QR site (ND-F/Q, mia.nadimfoundation.org) works and how to change it safely — short-link routing in 404.html, the c.html / scan-b.html piece pages, artworks.json from the Google Sheet, photo file names and photo rules, comb groups, prebuilt PDFs, hosting, and how to test. Use for any change to the piece pages, links, photos, QR targets, or the sheet columns.
+description: How the NADIM × Museum of Islamic Art QR site (ND-F/Q, mia.nadimfoundation.org) works and how to change it safely — short-link routing in 404.html, the c.html piece page (the only page since 2026-12-10), artworks.json from the Google Sheet, photo file names and photo rules, comb groups, prebuilt PDFs, hosting, and how to test. Use for any change to the piece pages, links, photos, QR targets, or the sheet columns.
 ---
 
 # MIA QR site (ND-F/Q)
 
-Short copy for claude.ai web sessions. The master is the owner's private skill `NDF-MIA-QR` (updated 2026-10-14).
+Short copy for claude.ai web sessions. The master is the owner's private skill `NDF-MIA-QR` (updated 2026-12-10).
 
 ## Hosting
 - **https://mia.nadimfoundation.org** = Cloudflare Pages `ndf-mia-site` (since 2026-10-11, GoDaddy CNAME `mia`). Vercel
@@ -36,33 +36,30 @@ Short copy for claude.ai web sessions. The master is the owner's private skill `
 | 27..52 | `6aa.webp` .. `6az.webp` (`a` + letter of slot-26) |
 - Front + back side by side: hero `6.webp` + `6a.webp`; slot 2..26 `6b.webp` + `6bb.webp`. `b` = a different second photo.
   Pair is `direction: ltr` (front always left, also in Arabic), centred vertically.
-- Up to 3 side by side (2026-12-06): slot 2..26 `6b` + `6bb` + `6bbb` (hero stays 2: `6aa` = slot 27). One caption per image: write `info_<lang><n>` as `cap1 || cap2 || cap3` (left to right = file order); no `||` = one shared caption as before. Phones keep them side by side too (smaller caption font). Code: `groupSrcs`/`fillGroup` in c.html + scan-b.html (page + PDF); staff page shows `pair3`.
-- `q6.webp`, `q6b.webp` ... show ONLY on `/q6` (scan-b) as a photo viewer; `/6` never sees them.
+- Up to 3 side by side (2026-12-06): slot 2..26 `6b` + `6bb` + `6bbb` (hero stays 2: `6aa` = slot 27). One caption per image: write `info_<lang><n>` as `cap1 || cap2 || cap3` (left to right = file order); no `||` = one shared caption as before. Phones keep them side by side too (smaller caption font). Code: `groupSrcs`/`fillGroup` in c.html (page + PDF); staff page shows `pair3`.
+- `q6.webp`, `q6b.webp` ... were for the removed `/q6` viewer page: nothing shows them now.
 - Comb photos: `images/combs/<CODE>/<inventory with / as ->.webp`, extras `...b/c/d.webp`.
 - A new slot photo appears after the next exporter run (it lists `images/` to decide which slots exist).
 
 ## Photo rules (owner's)
 - webp, each <= 1000 KB. **Never crop** without asking. Long side 2048; very elongated pieces (ratio > 3) up to 4096.
 - Orientation like the NF-MIA catalogue; front and back same orientation; plain backs are removed; combs teeth UP.
-- Visitors can't save photos (right-click / long-press / drag blocked on all pages); the PDF download stays.
+- Visitors can't save photos (right-click / long-press / drag blocked); the PDF download stays.
 
 ## Routing (`404.html`, last path segment)
-| prefix | page |
-|---|---|
-| `Q…`/`VQ…` (any case) | `scan-b.html` (id, then inventory-number fallback; rewrites URL to `q<id>`) |
-| `M…`/`VM…` | `scan.html` |
-| `N…`/`VN…` | `n.html` |
-| anything else | `c.html` (**printed QR stickers**; id first, then inventory number) |
+**c.html is the only page** (2026-12-10). The old trial pages (scan-b /q, scan /m, wide /w, n /n) were removed; their code
+is in git history (last commit with them: c67616e). Their links still work: `/q6 /m6 /w6 /n6` = `/6`, and the old file
+names (`scan-b.html?id=6`, `scan.html`, `wide.html`, `n.html`, `artwork.html`) open `c.html` with the same query.
+Everything lands on `c.html` (**printed QR stickers**; id first, then inventory number).
 - Comb groups: `/<CODE>` (SSC DSC DLC DEP DRK DGD DGR DGO DVG DZM DAC) = viewer + thumbnails, fields switch per comb.
-- Unknown id or no id = redirect to `/Preface` on all 5 pages (`goPreface()` in c, wide, scan-b, scan, n).
-- Inventory numbers open their piece on all 5 pages (`findArtwork()`, id always wins). `404.html` joins numeric paths: `/8367/2` = `8367-2`.
+- Unknown id or no id = redirect to `/Preface` (`goPreface()`).
+- Inventory numbers open their piece (`findArtwork()`, id always wins). `404.html` joins numeric paths: `/8367/2` = `8367-2`.
 
 ## Rules that must not break
 - **Printed ids are permanent.** Old: 0, aq, gw, ha, gn, 1–77 (74/75 unused); old group codes 67=SSC 69=DSC 70=DLC 71=DEP
   72=DRK 73=DGO 76=DAC redirect in 404.html. Catalogue pieces from 80. Never renumber; new pieces take the next free number.
 - **No previous/next piece navigation** (removed on purpose).
-- c.html and scan-b.html share design + PDF code: apply visual/PDF fixes to **both**; change only what was asked.
-- Door 6: `/6` (normal) and `/q6` (viewer, 17 photos) differ ON PURPOSE until management decides.
+- Edit `c.html` only; change only what was asked.
 
 ## Downloaded PDF
 Prebuilt: `.github/workflows/pdfs.yml` runs `tools/pdf/build.js` (headless Chrome per id × ar/en, the page's own
@@ -71,7 +68,8 @@ PDFShift (`api/pdf.js`) is retired: never call it.
 
 ## Testing
 - Use a tiny node server that serves files and falls back to `404.html` (python http.server does not route).
+- Full test on 3 browser engines: `tools/site-test` (GitHub: Actions > Site test > Run workflow).
 - Device × language matrix (`localStorage.nadim_lang = 'ar'|'en'`): no page errors, `scrollWidth - innerWidth == 0`.
 - `let` globals (`artwork`, `allArtworks`) are not on `window`: wait with `typeof artwork !== 'undefined' && artwork`.
 - Safari: no bare `inset:`; pair `backdrop-filter` with `-webkit-backdrop-filter`.
-- Dark mode: keep `<meta name="color-scheme" content="light dark">` and `body{color-scheme:light} body.dark{color-scheme:dark}` on all 5 pages, else phone browsers force their own dark colours. Start theme: saved moon/sun choice wins, else follow the device dark setting.
+- Dark mode: keep `<meta name="color-scheme" content="light dark">` and `body{color-scheme:light} body.dark{color-scheme:dark}` in c.html, else phone browsers force their own dark colours. Start theme: saved moon/sun choice wins, else follow the device dark setting.
