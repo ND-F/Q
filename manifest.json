@@ -1,0 +1,1014 @@
+{
+ "built_at": "2026-12-10T12:17:54.028Z",
+ "files": {
+  "0-ar": {
+   "file": "0-ar.pdf",
+   "hash": "bb60bf77af8f809f",
+   "name": "Archive",
+   "bytes": 1303009
+  },
+  "0-en": {
+   "file": "0-en.pdf",
+   "hash": "5d583907d1ee0cb7",
+   "name": "Archive",
+   "bytes": 1302836
+  },
+  "gw-ar": {
+   "file": "gw-ar.pdf",
+   "hash": "d2dd60c00d282a5b",
+   "name": "MIA.A.6 - Gaston Wiet- The Temporary Director Who Stayed a Quarter Century",
+   "bytes": 5730381
+  },
+  "gw-en": {
+   "file": "gw-en.pdf",
+   "hash": "f3e0c2a66f0bdb3c",
+   "name": "MIA.A.6 - Gaston Wiet- The Temporary Director Who Stayed a Quarter Century",
+   "bytes": 5694288
+  },
+  "gn-ar": {
+   "file": "gn-ar.pdf",
+   "hash": "0a5c3e8766014aab",
+   "name": "MIA.A.16 - Six Glass Negatives, Shown for the First Time",
+   "bytes": 4970634
+  },
+  "gn-en": {
+   "file": "gn-en.pdf",
+   "hash": "e571b10d30fdd1de",
+   "name": "MIA.A.16 - Six Glass Negatives, Shown for the First Time",
+   "bytes": 4933880
+  },
+  "1-ar": {
+   "file": "1-ar.pdf",
+   "hash": "7d877f4fc0cc02e1",
+   "name": "Inv. no. 1066 - Door From the Shrine of Sayyida Zaynab",
+   "bytes": 6902734
+  },
+  "1-en": {
+   "file": "1-en.pdf",
+   "hash": "bc16ffd6bfdf5efe",
+   "name": "Inv. no. 1066 - Door From the Shrine of Sayyida Zaynab",
+   "bytes": 6861354
+  },
+  "2-ar": {
+   "file": "2-ar.pdf",
+   "hash": "30ddf1e358b14960",
+   "name": "Inv. no. 560 - Door From the Mausoleum of Sultan Al-Ghuri",
+   "bytes": 6293171
+  },
+  "2-en": {
+   "file": "2-en.pdf",
+   "hash": "ca6b07b31e2074f7",
+   "name": "Inv. no. 560 - Door From the Mausoleum of Sultan Al-Ghuri",
+   "bytes": 6243536
+  },
+  "3-ar": {
+   "file": "3-ar.pdf",
+   "hash": "7a6b6a0a21542549",
+   "name": "Inv. no. 3553 - Door From the Complex of Sultan Qalawun",
+   "bytes": 8471705
+  },
+  "3-en": {
+   "file": "3-en.pdf",
+   "hash": "5ddf248ab44d63c5",
+   "name": "Inv. no. 3553 - Door From the Complex of Sultan Qalawun",
+   "bytes": 8406327
+  },
+  "4-ar": {
+   "file": "4-ar.pdf",
+   "hash": "dfc82f68aafa4af7",
+   "name": "Inv. no. 596 - Mashrabeya with Sliding Shutters",
+   "bytes": 10345131
+  },
+  "4-en": {
+   "file": "4-en.pdf",
+   "hash": "f5fadac1336e5296",
+   "name": "Inv. no. 596 - Mashrabeya with Sliding Shutters",
+   "bytes": 10319190
+  },
+  "5-ar": {
+   "file": "5-ar.pdf",
+   "hash": "98c0c16aea6f46f7",
+   "name": "Inv. no. 4615 - Carved Panel With Beveled Ornament",
+   "bytes": 7847611
+  },
+  "5-en": {
+   "file": "5-en.pdf",
+   "hash": "01152d02915db46c",
+   "name": "Inv. no. 4615 - Carved Panel With Beveled Ornament",
+   "bytes": 7815208
+  },
+  "6-ar": {
+   "file": "6-ar.pdf",
+   "hash": "169afc16f7a3d4c9",
+   "name": "Inv. no. 1065 - Metal-Revetted Wooden Door",
+   "bytes": 4518062
+  },
+  "6-en": {
+   "file": "6-en.pdf",
+   "hash": "1dc54f0edf1c9051",
+   "name": "Inv. no. 1065 - Metal-Revetted Wooden Door",
+   "bytes": 4628694
+  },
+  "7-ar": {
+   "file": "7-ar.pdf",
+   "hash": "e7821c2baba3f80f",
+   "name": "Inv. no. 11612 - Carved and painted panel in the bevelled style from the cemeteries of ‘Ayn al-Sira",
+   "bytes": 2806329
+  },
+  "7-en": {
+   "file": "7-en.pdf",
+   "hash": "a8ec405f3c710b77",
+   "name": "Inv. no. 11612 - Carved and painted panel in the bevelled style from the cemeteries of ‘Ayn al-Sira",
+   "bytes": 2766197
+  },
+  "8-ar": {
+   "file": "8-ar.pdf",
+   "hash": "c57455538b1f8c5e",
+   "name": "Inv. no. 4618 - Bevelled Panel with a Central Trefoil",
+   "bytes": 3403053
+  },
+  "8-en": {
+   "file": "8-en.pdf",
+   "hash": "4ff360447203b475",
+   "name": "Inv. no. 4618 - Bevelled Panel with a Central Trefoil",
+   "bytes": 3494043
+  },
+  "9-ar": {
+   "file": "9-ar.pdf",
+   "hash": "084678e53e7c02bb",
+   "name": "Inv. no. 3469 - Carved panel in the bevelled style, with Kufic inscriptions",
+   "bytes": 2604102
+  },
+  "9-en": {
+   "file": "9-en.pdf",
+   "hash": "9e8116befba0b1e9",
+   "name": "Inv. no. 3469 - Carved panel in the bevelled style, with Kufic inscriptions",
+   "bytes": 2574112
+  },
+  "10-ar": {
+   "file": "10-ar.pdf",
+   "hash": "6651cddf67562bb2",
+   "name": "Inv. no. 9520 - Wooden panel from the cemeteries of ‘Ayn al-Sira, possibly a door lintel",
+   "bytes": 2409411
+  },
+  "10-en": {
+   "file": "10-en.pdf",
+   "hash": "10a1cfb8214e06fe",
+   "name": "Inv. no. 9520 - Wooden panel from the cemeteries of ‘Ayn al-Sira, possibly a door lintel",
+   "bytes": 2375869
+  },
+  "11-ar": {
+   "file": "11-ar.pdf",
+   "hash": "e08f64ba6d2fa300",
+   "name": "Inv. no. 9898 - Panel from the cemeteries of ‘Ayn al-Sira, Area 3",
+   "bytes": 4708021
+  },
+  "11-en": {
+   "file": "11-en.pdf",
+   "hash": "44f9c2ddaab43458",
+   "name": "Inv. no. 9898 - Panel from the cemeteries of ‘Ayn al-Sira, Area 3",
+   "bytes": 4684532
+  },
+  "12-ar": {
+   "file": "12-ar.pdf",
+   "hash": "96d46b9a8ce15cb7",
+   "name": "Inv. no. 4132, 4133 - Two wooden panels carved in the bevelled style on both sides, from the complex of Sultan Qalawun",
+   "bytes": 5570291
+  },
+  "12-en": {
+   "file": "12-en.pdf",
+   "hash": "dd42ffd1d4c6e2ba",
+   "name": "Inv. no. 4132, 4133 - Two wooden panels carved in the bevelled style on both sides, from the complex of Sultan Qalawun",
+   "bytes": 5533941
+  },
+  "13-ar": {
+   "file": "13-ar.pdf",
+   "hash": "4c5bbf8c4cfd7a88",
+   "name": "Inv. no. 6853 - Panel with a Tree Medallion and the Word Allah",
+   "bytes": 3973278
+  },
+  "13-en": {
+   "file": "13-en.pdf",
+   "hash": "635dd2316b5408ad",
+   "name": "Inv. no. 6853 - Panel with a Tree Medallion and the Word Allah",
+   "bytes": 3939621
+  },
+  "14-ar": {
+   "file": "14-ar.pdf",
+   "hash": "39d7b6739ff390c1",
+   "name": "Inv. no. 8367-2 - Panel from the Southern Cemetery, in the vicinity of the mausoleum of Imam al-Shafi‘i",
+   "bytes": 3442304
+  },
+  "14-en": {
+   "file": "14-en.pdf",
+   "hash": "381de51d9b2ad91d",
+   "name": "Inv. no. 8367-2 - Panel from the Southern Cemetery, in the vicinity of the mausoleum of Imam al-Shafi‘i",
+   "bytes": 3412355
+  },
+  "15-ar": {
+   "file": "15-ar.pdf",
+   "hash": "b634af41bc21b035",
+   "name": "Inv. no. 16466 - Panel with Gazelles and Birds among Scrolls",
+   "bytes": 2024218
+  },
+  "15-en": {
+   "file": "15-en.pdf",
+   "hash": "42fa00103ae07cf4",
+   "name": "Inv. no. 16466 - Panel with Gazelles and Birds among Scrolls",
+   "bytes": 1996509
+  },
+  "16-ar": {
+   "file": "16-ar.pdf",
+   "hash": "85c01426555a8250",
+   "name": "Inv. no. 2112 - Panel from the mausoleum of Imam al-Shafi‘i",
+   "bytes": 2616248
+  },
+  "16-en": {
+   "file": "16-en.pdf",
+   "hash": "ddf5f5a6daf8b9ee",
+   "name": "Inv. no. 2112 - Panel from the mausoleum of Imam al-Shafi‘i",
+   "bytes": 2594959
+  },
+  "17-ar": {
+   "file": "17-ar.pdf",
+   "hash": "c38a9ceb75529921",
+   "name": "Inv. no. 14600 - Panel with a Seated Figure Holding a Cup",
+   "bytes": 4531515
+  },
+  "17-en": {
+   "file": "17-en.pdf",
+   "hash": "808e94e5bc2d69eb",
+   "name": "Inv. no. 14600 - Panel with a Seated Figure Holding a Cup",
+   "bytes": 4501575
+  },
+  "18-ar": {
+   "file": "18-ar.pdf",
+   "hash": "495a3d2d99ff2e8b",
+   "name": "Inv. no. 16343 - Small Panel with a Gazelle",
+   "bytes": 3382328
+  },
+  "18-en": {
+   "file": "18-en.pdf",
+   "hash": "3aa0f70eafa6e1cd",
+   "name": "Inv. no. 16343 - Small Panel with a Gazelle",
+   "bytes": 3363267
+  },
+  "19-ar": {
+   "file": "19-ar.pdf",
+   "hash": "d05e64e813cf7af9",
+   "name": "Inv. no. 14110 - Openwork Panel with Two Birds Forming a Heart",
+   "bytes": 3330059
+  },
+  "19-en": {
+   "file": "19-en.pdf",
+   "hash": "12a15b3f584c6301",
+   "name": "Inv. no. 14110 - Openwork Panel with Two Birds Forming a Heart",
+   "bytes": 3306534
+  },
+  "20-ar": {
+   "file": "20-ar.pdf",
+   "hash": "aa3c9cec267ab206",
+   "name": "Inv. no. 4134 - Panel with Rabbits and Gazelles, from the complex of Sultan Qalawun",
+   "bytes": 4618249
+  },
+  "20-en": {
+   "file": "20-en.pdf",
+   "hash": "e171df2d7f494e14",
+   "name": "Inv. no. 4134 - Panel with Rabbits and Gazelles, from the complex of Sultan Qalawun",
+   "bytes": 4592160
+  },
+  "21-ar": {
+   "file": "21-ar.pdf",
+   "hash": "fd71eda48326f322",
+   "name": "Inv. no. 9519 - Frieze with a Central Medallion, from the cemeteries of ‘Ayn al-Sira",
+   "bytes": 2085257
+  },
+  "21-en": {
+   "file": "21-en.pdf",
+   "hash": "d30070897ccd9dfa",
+   "name": "Inv. no. 9519 - Frieze with a Central Medallion, from the cemeteries of ‘Ayn al-Sira",
+   "bytes": 2057910
+  },
+  "22-ar": {
+   "file": "22-ar.pdf",
+   "hash": "3bf6fcaffbdc7fee",
+   "name": "Inv. no. 8946 - Frieze with Five-Petalled Flowers, from the cemeteries of ‘Ayn al-Sira",
+   "bytes": 2442955
+  },
+  "22-en": {
+   "file": "22-en.pdf",
+   "hash": "9164c0da4e5dfa4a",
+   "name": "Inv. no. 8946 - Frieze with Five-Petalled Flowers, from the cemeteries of ‘Ayn al-Sira",
+   "bytes": 2424466
+  },
+  "23-ar": {
+   "file": "23-ar.pdf",
+   "hash": "24aca3cde50aecf5",
+   "name": "Inv. no. 4749 - Small Panel with Twin Hexagons, from the ruins of al-Fustat",
+   "bytes": 3844485
+  },
+  "23-en": {
+   "file": "23-en.pdf",
+   "hash": "9cbf79758cf5bdda",
+   "name": "Inv. no. 4749 - Small Panel with Twin Hexagons, from the ruins of al-Fustat",
+   "bytes": 3820445
+  },
+  "24-ar": {
+   "file": "24-ar.pdf",
+   "hash": "fdcf8314abff035b",
+   "name": "Inv. no. 1585 - Frieze with Lobed Arches, from the madrasa of Tatar al-Higaziyya",
+   "bytes": 2721114
+  },
+  "24-en": {
+   "file": "24-en.pdf",
+   "hash": "9ba4931a31040a0f",
+   "name": "Inv. no. 1585 - Frieze with Lobed Arches, from the madrasa of Tatar al-Higaziyya",
+   "bytes": 2690641
+  },
+  "25-ar": {
+   "file": "25-ar.pdf",
+   "hash": "ad7ea0f963bb73b6",
+   "name": "Inv. no. 479 - Spandrel from the khanqah of Baybars al-Gashankir",
+   "bytes": 1786656
+  },
+  "25-en": {
+   "file": "25-en.pdf",
+   "hash": "71ecd7197d1be506",
+   "name": "Inv. no. 479 - Spandrel from the khanqah of Baybars al-Gashankir",
+   "bytes": 1754168
+  },
+  "26-ar": {
+   "file": "26-ar.pdf",
+   "hash": "613fcacc7c3ba430",
+   "name": "Inv. no. 466 - Spandrels from the mosque of Sultan Barquq",
+   "bytes": 2389869
+  },
+  "26-en": {
+   "file": "26-en.pdf",
+   "hash": "4224f72969095059",
+   "name": "Inv. no. 466 - Spandrels from the mosque of Sultan Barquq",
+   "bytes": 2348961
+  },
+  "27-ar": {
+   "file": "27-ar.pdf",
+   "hash": "e6a9a31958b30887",
+   "name": "Inv. no. 467-1-2 - Two panels decorated with restrained geometric motifs",
+   "bytes": 7760502
+  },
+  "27-en": {
+   "file": "27-en.pdf",
+   "hash": "40399a1c5ccf8a4d",
+   "name": "Inv. no. 467-1-2 - Two panels decorated with restrained geometric motifs",
+   "bytes": 7590359
+  },
+  "28-ar": {
+   "file": "28-ar.pdf",
+   "hash": "4d8144ddf4d5f7c9",
+   "name": "Inv. no. 1648 - Panel from a Window Frame from the mausoleum of Sayyida Nafisa",
+   "bytes": 4743233
+  },
+  "28-en": {
+   "file": "28-en.pdf",
+   "hash": "90de20da7bb9428c",
+   "name": "Inv. no. 1648 - Panel from a Window Frame from the mausoleum of Sayyida Nafisa",
+   "bytes": 4707718
+  },
+  "29-ar": {
+   "file": "29-ar.pdf",
+   "hash": "d68eccd5bfac985c",
+   "name": "Inv. no. 4140 - Door Leaf in the Kirindazi Pattern",
+   "bytes": 2508215
+  },
+  "29-en": {
+   "file": "29-en.pdf",
+   "hash": "feec19f99ff158d5",
+   "name": "Inv. no. 4140 - Door Leaf in the Kirindazi Pattern",
+   "bytes": 2483802
+  },
+  "30-ar": {
+   "file": "30-ar.pdf",
+   "hash": "8ab6ced02ab1b734",
+   "name": "Inv. no. 9748 - Star-Pattern Panel Inscribed “Blessing” and “Grace”",
+   "bytes": 2830599
+  },
+  "30-en": {
+   "file": "30-en.pdf",
+   "hash": "f59bcb10ebfa988a",
+   "name": "Inv. no. 9748 - Star-Pattern Panel Inscribed “Blessing” and “Grace”",
+   "bytes": 2799074
+  },
+  "31-ar": {
+   "file": "31-ar.pdf",
+   "hash": "63052c80b2d7cb5d",
+   "name": "Inv. no. 644 - Frieze from the mosque of al-Mu’ayyad Shaykh",
+   "bytes": 1974869
+  },
+  "31-en": {
+   "file": "31-en.pdf",
+   "hash": "0d612da2e3e9b63b",
+   "name": "Inv. no. 644 - Frieze from the mosque of al-Mu’ayyad Shaykh",
+   "bytes": 1950497
+  },
+  "32-ar": {
+   "file": "32-ar.pdf",
+   "hash": "30f4ccae01cfaca5",
+   "name": "Inv. no. 3132 - Frieze from the mosque of Sudun min Zadeh",
+   "bytes": 1868853
+  },
+  "32-en": {
+   "file": "32-en.pdf",
+   "hash": "74ddf6e9874b67c6",
+   "name": "Inv. no. 3132 - Frieze from the mosque of Sudun min Zadeh",
+   "bytes": 1839332
+  },
+  "33-ar": {
+   "file": "33-ar.pdf",
+   "hash": "855f7d2f155410ed",
+   "name": "Inv. no. 431 - Door Panel with Six-Pointed Stars and Ivory",
+   "bytes": 3111825
+  },
+  "33-en": {
+   "file": "33-en.pdf",
+   "hash": "61c31e9f56404c4d",
+   "name": "Inv. no. 431 - Door Panel with Six-Pointed Stars and Ivory",
+   "bytes": 3080908
+  },
+  "34-ar": {
+   "file": "34-ar.pdf",
+   "hash": "771b0eb35d355f18",
+   "name": "Inv. no. 2972 - Cabinet Leaf from the mosque of al-Azhar",
+   "bytes": 5785842
+  },
+  "34-en": {
+   "file": "34-en.pdf",
+   "hash": "5b4087effd9a5963",
+   "name": "Inv. no. 2972 - Cabinet Leaf from the mosque of al-Azhar",
+   "bytes": 5760126
+  },
+  "35-ar": {
+   "file": "35-ar.pdf",
+   "hash": "2169ddad35966304",
+   "name": "Inv. no. 3102 - Panel from the mosque of Aslam al-Silahdar",
+   "bytes": 3124661
+  },
+  "35-en": {
+   "file": "35-en.pdf",
+   "hash": "d42e86f23fe47a14",
+   "name": "Inv. no. 3102 - Panel from the mosque of Aslam al-Silahdar",
+   "bytes": 3095141
+  },
+  "36-ar": {
+   "file": "36-ar.pdf",
+   "hash": "3367f14222eb1be0",
+   "name": "Inv. no. 3511 - Part of a Window Leaf from the madrasa of Bashir Agha al-Jamdar",
+   "bytes": 6114658
+  },
+  "36-en": {
+   "file": "36-en.pdf",
+   "hash": "fb13e94b35e5af90",
+   "name": "Inv. no. 3511 - Part of a Window Leaf from the madrasa of Bashir Agha al-Jamdar",
+   "bytes": 6087454
+  },
+  "37-ar": {
+   "file": "37-ar.pdf",
+   "hash": "321219c7a4e13456",
+   "name": "Inv. no. 539 - Cabinet Front Crowned by Three Arches",
+   "bytes": 5240045
+  },
+  "37-en": {
+   "file": "37-en.pdf",
+   "hash": "cfba06bfc4753aa3",
+   "name": "Inv. no. 539 - Cabinet Front Crowned by Three Arches",
+   "bytes": 5357541
+  },
+  "38-ar": {
+   "file": "38-ar.pdf",
+   "hash": "6867ef4080c7051c",
+   "name": "Inv. no. 534 - Cabinet Front with Two Arches and Painted Flowers",
+   "bytes": 3186260
+  },
+  "38-en": {
+   "file": "38-en.pdf",
+   "hash": "ecc98f408153a80b",
+   "name": "Inv. no. 534 - Cabinet Front with Two Arches and Painted Flowers",
+   "bytes": 3156058
+  },
+  "39-ar": {
+   "file": "39-ar.pdf",
+   "hash": "d45e27893e2670ec",
+   "name": "Inv. no. 485 - Door Leaf in the Mosaddas Sarw Pattern",
+   "bytes": 3252635
+  },
+  "39-en": {
+   "file": "39-en.pdf",
+   "hash": "8e1f19cd831b8cfe",
+   "name": "Inv. no. 485 - Door Leaf in the Mosaddas Sarw Pattern",
+   "bytes": 3221309
+  },
+  "40-ar": {
+   "file": "40-ar.pdf",
+   "hash": "12e20bad03b513ae",
+   "name": "Inv. no. 532 - Door Leaf with Twelve- and Nine-Pointed Stars",
+   "bytes": 5957748
+  },
+  "40-en": {
+   "file": "40-en.pdf",
+   "hash": "07453b208b93ed7b",
+   "name": "Inv. no. 532 - Door Leaf with Twelve- and Nine-Pointed Stars",
+   "bytes": 6075270
+  },
+  "41-ar": {
+   "file": "41-ar.pdf",
+   "hash": "c985592ff2e9cc2a",
+   "name": "Inv. no. 1048 - Two-Tone Door Leaf in the Mafruka Pattern",
+   "bytes": 6131788
+  },
+  "41-en": {
+   "file": "41-en.pdf",
+   "hash": "a0686b2b3d8f6a1f",
+   "name": "Inv. no. 1048 - Two-Tone Door Leaf in the Mafruka Pattern",
+   "bytes": 6098405
+  },
+  "42-ar": {
+   "file": "42-ar.pdf",
+   "hash": "10efc8593ec043b0",
+   "name": "Inv. no. 1617 - Door Leaf from the mosque of al-Azhar",
+   "bytes": 2770909
+  },
+  "42-en": {
+   "file": "42-en.pdf",
+   "hash": "0180946c4b85cad8",
+   "name": "Inv. no. 1617 - Door Leaf from the mosque of al-Azhar",
+   "bytes": 2742894
+  },
+  "43-ar": {
+   "file": "43-ar.pdf",
+   "hash": "d68e2dd0986060e5",
+   "name": "Inv. no. 2605 - Door from the mosque of Aytmish al-Bagasi",
+   "bytes": 5451778
+  },
+  "43-en": {
+   "file": "43-en.pdf",
+   "hash": "4503aec0dd383827",
+   "name": "Inv. no. 2605 - Door from the mosque of Aytmish al-Bagasi",
+   "bytes": 5418712
+  },
+  "44-ar": {
+   "file": "44-ar.pdf",
+   "hash": "acc15dfc02577ce6",
+   "name": "Inv. no. 445 - Door from the mosque of al-Ashraf Barsbay (“al-Ashrafiyya”)",
+   "bytes": 6598672
+  },
+  "44-en": {
+   "file": "44-en.pdf",
+   "hash": "f47540631ab90306",
+   "name": "Inv. no. 445 - Door from the mosque of al-Ashraf Barsbay (“al-Ashrafiyya”)",
+   "bytes": 6571647
+  },
+  "45-ar": {
+   "file": "45-ar.pdf",
+   "hash": "38e58aef98744e3a",
+   "name": "Inv. no. 5977 - Door Leaf- a Mamluk Panel in a Khedival Frame",
+   "bytes": 4877543
+  },
+  "45-en": {
+   "file": "45-en.pdf",
+   "hash": "89897c7a1ffae56f",
+   "name": "Inv. no. 5977 - Door Leaf- a Mamluk Panel in a Khedival Frame",
+   "bytes": 4842180
+  },
+  "46-ar": {
+   "file": "46-ar.pdf",
+   "hash": "f6141559dc6a5ab5",
+   "name": "Inv. no. 11724 - Square Star Panel Inlaid with Ivory and Mother-of-Pearl",
+   "bytes": 11106582
+  },
+  "46-en": {
+   "file": "46-en.pdf",
+   "hash": "692f271cabd5950c",
+   "name": "Inv. no. 11724 - Square Star Panel Inlaid with Ivory and Mother-of-Pearl",
+   "bytes": 11075912
+  },
+  "47-ar": {
+   "file": "47-ar.pdf",
+   "hash": "dd48e86c3cd77aec",
+   "name": "Inv. no. 11718 - Patchwork Door Leaf, Reassembled from an Older Piece",
+   "bytes": 5206479
+  },
+  "47-en": {
+   "file": "47-en.pdf",
+   "hash": "c31da93f10d8cd97",
+   "name": "Inv. no. 11718 - Patchwork Door Leaf, Reassembled from an Older Piece",
+   "bytes": 5168424
+  },
+  "48-ar": {
+   "file": "48-ar.pdf",
+   "hash": "7d4df3decbd7772c",
+   "name": "Inv. no. 11721 - Six Kenda Panels Reassembled around a Hexagon, Possibly from the Minbar of Amir Baktimur",
+   "bytes": 9987869
+  },
+  "48-en": {
+   "file": "48-en.pdf",
+   "hash": "82f757682bc1df2b",
+   "name": "Inv. no. 11721 - Six Kenda Panels Reassembled around a Hexagon, Possibly from the Minbar of Amir Baktimur",
+   "bytes": 9952203
+  },
+  "49-ar": {
+   "file": "49-ar.pdf",
+   "hash": "aa96a4877e733f8d",
+   "name": "Inv. no. 9526 - Wooden funerary stele of Ahmad ibn ‘Abdallah",
+   "bytes": 3508905
+  },
+  "49-en": {
+   "file": "49-en.pdf",
+   "hash": "2ec45d5687560457",
+   "name": "Inv. no. 9526 - Wooden funerary stele of Ahmad ibn ‘Abdallah",
+   "bytes": 3478980
+  },
+  "50-ar": {
+   "file": "50-ar.pdf",
+   "hash": "c07cb9342549edda",
+   "name": "Inv. no. 3555-1-5 - Property Deed from the zawiya of Sulayman Misu in al-Tarbi‘a",
+   "bytes": 1765228
+  },
+  "50-en": {
+   "file": "50-en.pdf",
+   "hash": "51513f6150ad012f",
+   "name": "Inv. no. 3555-1-5 - Property Deed from the zawiya of Sulayman Misu in al-Tarbi‘a",
+   "bytes": 1733787
+  },
+  "51-ar": {
+   "file": "51-ar.pdf",
+   "hash": "73a3e2ef124932fc",
+   "name": "Inv. no. 11747 - Foundation Inscription from the sabil of Amir Inal al-Yusufi",
+   "bytes": 3057115
+  },
+  "51-en": {
+   "file": "51-en.pdf",
+   "hash": "46f9aaa8704e8303",
+   "name": "Inv. no. 11747 - Foundation Inscription from the sabil of Amir Inal al-Yusufi",
+   "bytes": 3021430
+  },
+  "52-ar": {
+   "file": "52-ar.pdf",
+   "hash": "847e853f07e90650",
+   "name": "Inv. no. 403, 405 - Two Minbar Panels Naming Sultan Jaqmaq",
+   "bytes": 4746524
+  },
+  "52-en": {
+   "file": "52-en.pdf",
+   "hash": "d4a977df4df19bed",
+   "name": "Inv. no. 403, 405 - Two Minbar Panels Naming Sultan Jaqmaq",
+   "bytes": 4706611
+  },
+  "53-ar": {
+   "file": "53-ar.pdf",
+   "hash": "d1e913caf60a5f98",
+   "name": "Inv. no. 621-1-2 - Two wooden panels with vine scrolls and raised thuluth script",
+   "bytes": 3278585
+  },
+  "53-en": {
+   "file": "53-en.pdf",
+   "hash": "e7c0c0bd251e9949",
+   "name": "Inv. no. 621-1-2 - Two wooden panels with vine scrolls and raised thuluth script",
+   "bytes": 3244932
+  },
+  "54-ar": {
+   "file": "54-ar.pdf",
+   "hash": "d8f4923f71a4ccd4",
+   "name": "Inv. no. 550 - Triangular panel of inlaid turned wood",
+   "bytes": 4624149
+  },
+  "54-en": {
+   "file": "54-en.pdf",
+   "hash": "b714d7df04d73c25",
+   "name": "Inv. no. 550 - Triangular panel of inlaid turned wood",
+   "bytes": 4596073
+  },
+  "55-ar": {
+   "file": "55-ar.pdf",
+   "hash": "6a94a3c4f8b76b8a",
+   "name": "Inv. no. 528 - Lathe-turned wooden window grille with geometric patterns",
+   "bytes": 5961478
+  },
+  "55-en": {
+   "file": "55-en.pdf",
+   "hash": "8a4422383198f461",
+   "name": "Inv. no. 528 - Lathe-turned wooden window grille with geometric patterns",
+   "bytes": 5934028
+  },
+  "56-ar": {
+   "file": "56-ar.pdf",
+   "hash": "d1cd61fe5803451b",
+   "name": "Inv. no. 505 - Balustrade from Manzil Sitt ‘Aisha al-Bayda",
+   "bytes": 2350151
+  },
+  "56-en": {
+   "file": "56-en.pdf",
+   "hash": "e7003decc395fd28",
+   "name": "Inv. no. 505 - Balustrade from Manzil Sitt ‘Aisha al-Bayda",
+   "bytes": 2317617
+  },
+  "57-ar": {
+   "file": "57-ar.pdf",
+   "hash": "1c74111cfe33d8ae",
+   "name": "Inv. no. 3512 - Window Grille from the maktab of Sultan Baybars al-Gashankir",
+   "bytes": 2858944
+  },
+  "57-en": {
+   "file": "57-en.pdf",
+   "hash": "cdeda2c3c7bb3306",
+   "name": "Inv. no. 3512 - Window Grille from the maktab of Sultan Baybars al-Gashankir",
+   "bytes": 2838887
+  },
+  "58-ar": {
+   "file": "58-ar.pdf",
+   "hash": "920c0346bf2cb63a",
+   "name": "Inv. no. 4392 - Wooden window grille from the mosque of Sidi Abdallah al-Sharif",
+   "bytes": 7095805
+  },
+  "58-en": {
+   "file": "58-en.pdf",
+   "hash": "778be25c24cc0ac1",
+   "name": "Inv. no. 4392 - Wooden window grille from the mosque of Sidi Abdallah al-Sharif",
+   "bytes": 7060264
+  },
+  "59-ar": {
+   "file": "59-ar.pdf",
+   "hash": "30885a08eff213ba",
+   "name": "Inv. no. 612 - Mashrabeya with a Water Jug between Four Stars",
+   "bytes": 10317898
+  },
+  "59-en": {
+   "file": "59-en.pdf",
+   "hash": "c3db06092b030a7f",
+   "name": "Inv. no. 612 - Mashrabeya with a Water Jug between Four Stars",
+   "bytes": 10290905
+  },
+  "60-ar": {
+   "file": "60-ar.pdf",
+   "hash": "0286e559896783cd",
+   "name": "Inv. no. 11641 - Two Fragments of a Painted Ceiling with a Pearl-Banded Medallion, from a Tomb in ‘Ayn al-Sira",
+   "bytes": 4905049
+  },
+  "60-en": {
+   "file": "60-en.pdf",
+   "hash": "18dc7e4db674f369",
+   "name": "Inv. no. 11641 - Two Fragments of a Painted Ceiling with a Pearl-Banded Medallion, from a Tomb in ‘Ayn al-Sira",
+   "bytes": 4880204
+  },
+  "61-ar": {
+   "file": "61-ar.pdf",
+   "hash": "82572fc1d175247b",
+   "name": "Inv. no. 1421 - Ceiling Panel in Gold and Blue",
+   "bytes": 2426110
+  },
+  "61-en": {
+   "file": "61-en.pdf",
+   "hash": "3004cd61026121d4",
+   "name": "Inv. no. 1421 - Ceiling Panel in Gold and Blue",
+   "bytes": 2397940
+  },
+  "62-ar": {
+   "file": "62-ar.pdf",
+   "hash": "a996e4aae327e2c1",
+   "name": "Inv. no. 6857 - Carved Ceiling Panel in Blue and Red",
+   "bytes": 1981452
+  },
+  "62-en": {
+   "file": "62-en.pdf",
+   "hash": "d69a224ac4c55a32",
+   "name": "Inv. no. 6857 - Carved Ceiling Panel in Blue and Red",
+   "bytes": 1949728
+  },
+  "63-ar": {
+   "file": "63-ar.pdf",
+   "hash": "035b90e1b657809f",
+   "name": "Inv. no. 2602 - Ceiling from a ruin in Darb al-Aqma‘iyya",
+   "bytes": 3602745
+  },
+  "63-en": {
+   "file": "63-en.pdf",
+   "hash": "c53f52670ccdfaa4",
+   "name": "Inv. no. 2602 - Ceiling from a ruin in Darb al-Aqma‘iyya",
+   "bytes": 3579390
+  },
+  "64-ar": {
+   "file": "64-ar.pdf",
+   "hash": "8ae88301e9e0b14f",
+   "name": "Inv. no. 3484 - Ottoman Wooden Ceiling (tablia) from Rashid, Painted with Flowers",
+   "bytes": 7385765
+  },
+  "64-en": {
+   "file": "64-en.pdf",
+   "hash": "da08cc0a66665680",
+   "name": "Inv. no. 3484 - Ottoman Wooden Ceiling (tablia) from Rashid, Painted with Flowers",
+   "bytes": 7353216
+  },
+  "65-ar": {
+   "file": "65-ar.pdf",
+   "hash": "1073c79b7b8f1fc2",
+   "name": "Inv. no. 3485 - Square Ottoman Wooden Ceiling (tablia) from Rashid",
+   "bytes": 9342037
+  },
+  "65-en": {
+   "file": "65-en.pdf",
+   "hash": "5d12fe76368a700a",
+   "name": "Inv. no. 3485 - Square Ottoman Wooden Ceiling (tablia) from Rashid",
+   "bytes": 9313634
+  },
+  "66-ar": {
+   "file": "66-ar.pdf",
+   "hash": "cc521320b50afbcb",
+   "name": "Inv. no. 4144 - Muqarnas Pieces (rigl al-kurdi) from the complex of Sultan Qalawun",
+   "bytes": 3432657
+  },
+  "66-en": {
+   "file": "66-en.pdf",
+   "hash": "fcc2b473fbb53bbe",
+   "name": "Inv. no. 4144 - Muqarnas Pieces (rigl al-kurdi) from the complex of Sultan Qalawun",
+   "bytes": 3403085
+  },
+  "80-ar": {
+   "file": "80-ar.pdf",
+   "hash": "a1456d22e6c9b4f7",
+   "name": "Inv. no. 2801, 4155 - Cupboard Leaves from the madrasa of Sultan Hassan",
+   "bytes": 4008940
+  },
+  "80-en": {
+   "file": "80-en.pdf",
+   "hash": "d24a3aed63b08220",
+   "name": "Inv. no. 2801, 4155 - Cupboard Leaves from the madrasa of Sultan Hassan",
+   "bytes": 3975699
+  },
+  "68-ar": {
+   "file": "68-ar.pdf",
+   "hash": "9535c80ead8f0847",
+   "name": "Inv. no. 6120-6 - Convex mirror",
+   "bytes": 6229198
+  },
+  "68-en": {
+   "file": "68-en.pdf",
+   "hash": "e1844e1f3e0119f6",
+   "name": "Inv. no. 6120-6 - Convex mirror",
+   "bytes": 6201388
+  },
+  "77-ar": {
+   "file": "77-ar.pdf",
+   "hash": "b47d3cb030fc63a0",
+   "name": "Inv. no. 3196 - Frieze from the complex of Sultan Qalawun",
+   "bytes": 2748034
+  },
+  "77-en": {
+   "file": "77-en.pdf",
+   "hash": "b33654240fcc5f47",
+   "name": "Inv. no. 3196 - Frieze from the complex of Sultan Qalawun",
+   "bytes": 2710969
+  },
+  "SSC-ar": {
+   "file": "SSC-ar.pdf",
+   "hash": "bae523044cd43dca",
+   "name": "SSC - Single-Sided Combs",
+   "bytes": 11166684
+  },
+  "SSC-en": {
+   "file": "SSC-en.pdf",
+   "hash": "36bd93a075ca9a99",
+   "name": "SSC - Single-Sided Combs",
+   "bytes": 11137978
+  },
+  "DSC-ar": {
+   "file": "DSC-ar.pdf",
+   "hash": "353fbd9b0e896890",
+   "name": "DSC - Double-Sided Combs",
+   "bytes": 2094094
+  },
+  "DSC-en": {
+   "file": "DSC-en.pdf",
+   "hash": "31e1a07a483e9a56",
+   "name": "DSC - Double-Sided Combs",
+   "bytes": 2075815
+  },
+  "DLC-ar": {
+   "file": "DLC-ar.pdf",
+   "hash": "0d796d63a207fb22",
+   "name": "DLC - Long Double-Sided Combs",
+   "bytes": 2243854
+  },
+  "DLC-en": {
+   "file": "DLC-en.pdf",
+   "hash": "847a5a930ff191e0",
+   "name": "DLC - Long Double-Sided Combs",
+   "bytes": 2211216
+  },
+  "DEP-ar": {
+   "file": "DEP-ar.pdf",
+   "hash": "7383629c6d826e4c",
+   "name": "DEP - Double-Sided Combs with Inscriptions",
+   "bytes": 19956262
+  },
+  "DEP-en": {
+   "file": "DEP-en.pdf",
+   "hash": "49b7c028adf2a0dc",
+   "name": "DEP - Double-Sided Combs with Inscriptions",
+   "bytes": 19935344
+  },
+  "DRK-ar": {
+   "file": "DRK-ar.pdf",
+   "hash": "ea4004f2d1b1fbf6",
+   "name": "DRK - Double-Sided Combs with Blazons (Ranks)",
+   "bytes": 3570580
+  },
+  "DRK-en": {
+   "file": "DRK-en.pdf",
+   "hash": "cfde95ac6b8709bc",
+   "name": "DRK - Double-Sided Combs with Blazons (Ranks)",
+   "bytes": 3537924
+  },
+  "DGD-ar": {
+   "file": "DGD-ar.pdf",
+   "hash": "e30adf3e78278a26",
+   "name": "DGD - Double-Sided Combs with Geometric Designs",
+   "bytes": 3158281
+  },
+  "DGD-en": {
+   "file": "DGD-en.pdf",
+   "hash": "94c8c2c808a90745",
+   "name": "DGD - Double-Sided Combs with Geometric Designs",
+   "bytes": 3133017
+  },
+  "DGR-ar": {
+   "file": "DGR-ar.pdf",
+   "hash": "e10a47d6ccc9e087",
+   "name": "DGR - Double-Sided Combs with Ring-and-Dot Designs",
+   "bytes": 9181667
+  },
+  "DGR-en": {
+   "file": "DGR-en.pdf",
+   "hash": "b3a628c1f2cc4945",
+   "name": "DGR - Double-Sided Combs with Ring-and-Dot Designs",
+   "bytes": 9157276
+  },
+  "DGO-ar": {
+   "file": "DGO-ar.pdf",
+   "hash": "e8bfa9070b3e4325",
+   "name": "DGO - Double-Sided Combs with Openwork Designs",
+   "bytes": 19565581
+  },
+  "DGO-en": {
+   "file": "DGO-en.pdf",
+   "hash": "546f23f556577ed7",
+   "name": "DGO - Double-Sided Combs with Openwork Designs",
+   "bytes": 19529430
+  },
+  "DVG-ar": {
+   "file": "DVG-ar.pdf",
+   "hash": "38749a5946765e8b",
+   "name": "DVG - Double-Sided Combs with Vegetal Designs",
+   "bytes": 6437713
+  },
+  "DVG-en": {
+   "file": "DVG-en.pdf",
+   "hash": "328f7a09d517a804",
+   "name": "DVG - Double-Sided Combs with Vegetal Designs",
+   "bytes": 6410278
+  },
+  "DZM-ar": {
+   "file": "DZM-ar.pdf",
+   "hash": "a93c811698541ec5",
+   "name": "DZM - Double-Sided Combs with Animals and Birds",
+   "bytes": 4499737
+  },
+  "DZM-en": {
+   "file": "DZM-en.pdf",
+   "hash": "c5b0c2f2cff97771",
+   "name": "DZM - Double-Sided Combs with Animals and Birds",
+   "bytes": 4473342
+  },
+  "DAC-ar": {
+   "file": "DAC-ar.pdf",
+   "hash": "0fd1742e6c1e20da",
+   "name": "DAC - Double-Sided Comb with Twin Horseshoe Arches",
+   "bytes": 1989941
+  },
+  "DAC-en": {
+   "file": "DAC-en.pdf",
+   "hash": "e3f34745292b7adc",
+   "name": "DAC - Double-Sided Comb with Twin Horseshoe Arches",
+   "bytes": 1962599
+  },
+  "Preface-ar": {
+   "file": "Preface-ar.pdf",
+   "hash": "f97009c2a92b5918",
+   "name": "Preface",
+   "bytes": 7425736
+  },
+  "Preface-en": {
+   "file": "Preface-en.pdf",
+   "hash": "a865fd25d8a62264",
+   "name": "Preface",
+   "bytes": 7375256
+  }
+ },
+ "sha": "d0cd27ac57d3d1a934eb3343a0cf13eb01c94e5b"
+}
