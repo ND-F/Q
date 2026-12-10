@@ -18,7 +18,13 @@ for (const r of results) {
   if (r.sideScroll) add("sideways scroll", (r.wide || []).join(", ") || (r.sideScroll + "px"), r);
   r.notes.forEach(n => add("note", n.replace(/'[^']*'/g, "'..'"), r));
   if (r.hero && !r.hero.ok) add("hero photo not shown", r.hero.src, r);
-  (r.failed || []).forEach(f => add("failed request", f.replace(/^(\d+ ).*\/images\/(?:combs\/\w+\/)?[^/]+$/, (m, s) => s + "missing photo file").replace(/^404 .*_cover\..*$/, "404 cover probe"), r));
+  (r.failed || []).forEach(f => {
+    let k = f;
+    if (/_cover\.(webp|jpg|png)/.test(f)) k = "cover photo probe (file does not exist)";
+    else if (/\/images\//.test(f) && /^(4\d\d |FAIL net::ERR_BLOCKED_BY_ORB|FAIL .*NS_BINDING_ABORTED|FAIL .*cancelled)/.test(f)) k = "photo probe (file does not exist)";
+    else if (/artworks\.json/.test(f) && /^FAIL/.test(f)) k = "data from the Worker took over 4 s, page used its own copy";
+    add("failed request", k, r);
+  });
 }
 const rows = Object.values(groups).sort((a, b) => b.ids.size - a.ids.size);
 const per = {};

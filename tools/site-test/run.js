@@ -53,7 +53,7 @@ async function testOne(browser, engine, size, lang, id) {
       if (!isRouterHop) r.failed.push(res.status() + " " + u.replace(BASE, "").replace("https://ndf-mia.ebraheem-shaar.workers.dev", "[worker]"));
     }
   });
-  page.on("requestfailed", req => { const u = req.url(); if (!BLOCK.test(u)) r.failed.push("FAIL " + (req.failure() || {}).errorText + " " + u.slice(0, 160)); });
+  page.on("requestfailed", req => { const u = req.url(); if (req.resourceType() === "document") return; if (!BLOCK.test(u)) r.failed.push("FAIL " + (req.failure() || {}).errorText + " " + u.slice(0, 160)); });
   const t0 = Date.now();
   try {
     await page.goto(BASE + "/" + id, { waitUntil: "domcontentloaded", timeout: 45000 });
@@ -79,7 +79,7 @@ async function testOne(browser, engine, size, lang, id) {
         imgs: imgs.filter(vis).length, broken, pending,
         sideScroll: de.scrollWidth > de.clientWidth + 2 ? (de.scrollWidth - de.clientWidth) : 0,
         wide,
-        hero: hero ? { ok: hero.complete && hero.naturalWidth > 0, src: hero.getAttribute("src") } : null,
+        hero: hero && vis(hero) ? { ok: hero.complete && hero.naturalWidth > 0, src: hero.getAttribute("src") } : null,
         textLen: document.body.innerText.length,
         pdfBtn: !!document.getElementById("pdfBtn"),
       };

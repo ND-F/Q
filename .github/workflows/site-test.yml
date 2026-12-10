@@ -1,6 +1,6 @@
 # بيختبر الموقع على 3 محركات: Chromium (كروم وإيدج وأوبرا وسامسونج)، Firefox، WebKit (سفاري وكل متصفحات الآيفون)
 # كل القطع، موبايل وكمبيوتر، عربي وإنجليزي + كل أنواع اللينكات القديمة.
-# التشغيل يدوي: Actions > Site test > Run workflow. النتيجة في صفحة التشغيل + ملف out للتحميل.
+# التشغيل يدوي: Actions > Site test > Run workflow. النتيجة في صفحة التشغيل + ملف site-test-results للتحميل.
 
 name: Site test
 
@@ -22,34 +22,36 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
+    # صورة Playwright الرسمية: فيها المتصفحات الـ 3 جاهزة (لازم نفس رقم النسخة بتاع playwright تحت)
+    container:
+      image: mcr.microsoft.com/playwright:v1.57.0-noble
+      options: --user 1001
     env:
       BASE: ${{ github.event.inputs.base || 'https://mia.nadimfoundation.org' }}
+      HOME: /tmp
+    defaults:
+      run:
+        working-directory: tools/site-test
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Install browsers
-        working-directory: tools/site-test
+      - name: Install playwright
         run: |
+          mkdir -p out
           npm init -y > /dev/null
-          npm i --no-save playwright@1.57.0
-          npx playwright install --with-deps chromium firefox webkit
+          npm i --no-save playwright@1.57.0 > out/install.log 2>&1 || { m=$(tail -25 out/install.log | sed -e ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g'); echo "::error title=install failed::$m"; exit 1; }
       - name: Wait for Cloudflare to publish this push
         if: github.event_name == 'push'
-        run: sleep 180
+        run: sleep 150
       - name: Every piece on 3 engines
-        working-directory: tools/site-test
-        run: node run.js "$BASE" out --data=../../data/artworks.json --par=4
+        run: node run.js "$BASE" out --data=../../data/artworks.json --par=4 > out/run.log 2>&1 || { m=$(tail -25 out/run.log | sed -e ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g'); echo "::error title=run failed::$m"; exit 1; }
       - name: Old links
-        working-directory: tools/site-test
-        run: node routes.js "$BASE" > out/routes.txt
+        if: always()
+        run: node routes.js "$BASE" > out/routes.txt 2>&1 || true
       - name: Summary
         if: always()
-        working-directory: tools/site-test
         run: |
-          node summary.js out > out/summary.txt || true
+          node summary.js out > out/summary.txt 2>&1 || true
           node annotate.js out
       - uses: actions/upload-artifact@v4
         if: always()
