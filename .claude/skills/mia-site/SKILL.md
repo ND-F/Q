@@ -79,6 +79,8 @@ Everything lands on `c.html` (**printed QR stickers**; id first, then inventory 
 Prebuilt: `.github/workflows/pdfs.yml` runs `tools/pdf/build.js` (headless Chrome per id × ar/en, the page's own
 `prDoc`/`prGroupDoc`) and force-pushes to branch `pdfs` (+ `manifest.json`); the button downloads from jsDelivr @sha.
 PDFShift (`api/pdf.js`) is retired: never call it.
+Groups with more than 80 comb photos (only DEP) use 480 px photos instead of 700 so the PDF stays under jsDelivr's
+~20 MB limit (DEP 17.5 MB).
 
 ## Testing
 - Use a tiny node server that serves files and falls back to `404.html` (python http.server does not route).
