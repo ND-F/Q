@@ -7,6 +7,13 @@
     <title>NADIM in the Museum of Islamic Art - نديم في متحف الفن الإسلامي</title>
     <meta name="description" content="من حياة التحفة: قصة كل قطعة من مؤسسة نديم في متحف الفن الإسلامي بالقاهرة. From the Life of an Artefact: the story of each NADIM Foundation piece at the Museum of Islamic Art, Cairo.">
     
+    <!-- معاينة المشاركة (واتساب/فيسبوك): ثابتة لأن برامج المعاينة ما بتشغّلش JS -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NADIM in the Museum of Islamic Art">
+    <meta property="og:title" content="من حياة التحفة | From the Life of an Artefact">
+    <meta property="og:description" content="قصة كل قطعة من مؤسسة نديم في متحف الفن الإسلامي بالقاهرة. The story of each NADIM Foundation piece at the Museum of Islamic Art, Cairo.">
+    <meta property="og:image" content="https://mia.nadimfoundation.org/images/logo-h-teal.png">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#EAE8D8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#06444C" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark"><!-- the site has its own dark mode: stops Chrome/Samsung forced dark from recolouring it -->
@@ -896,11 +903,11 @@
         
         const systemLang = navigator.language.startsWith("ar") ? "ar" : "en";
         const savedLang = localStorage.getItem("nadim_lang") || systemLang;
-        if (savedLang === "en") { document.body.classList.replace("lang-ar", "lang-en"); document.documentElement.dir = "ltr"; }
+        if (savedLang === "en") { document.body.classList.replace("lang-ar", "lang-en"); document.documentElement.dir = "ltr"; document.documentElement.lang = "en"; }
     })();
 </script>
 
-<div id="fullscreenModal"><div id="modalClose" role="button" tabindex="0" aria-label="Close / إغلاق" title="Close / إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div id="modalContent"><img id="modalImage"></div></div>
+<div id="fullscreenModal"><div id="modalClose" role="button" tabindex="0" aria-label="Close / إغلاق" title="Close / إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div id="modalContent"><img id="modalImage" alt=""></div></div>
 
 <header id="museumHeader">
     <div class="header-pattern"></div>
@@ -913,7 +920,7 @@
                 <img src="images/logo-v-teal-tight.svg" class="logo" alt="NADIM Foundation">
             </a>
             
-            <a href="https://www.miaegypt.org/ar-eg/museum/collection/Collection" target="_blank">
+            <a href="https://www.miaegypt.org/ar-eg/museum/collection/Collection" target="_blank" rel="noopener">
                 <img src="images/logo-mia-web.webp" class="logo" alt="Museum of Islamic Art, Cairo">
             </a>
         </div>
@@ -1310,6 +1317,7 @@
         const ar = lang === "ar";
         newHeroGate();
         document.documentElement.dir = ar ? "rtl" : "ltr";
+        document.documentElement.lang = ar ? "ar" : "en";
         document.body.className = (ar ? "lang-ar" : "lang-en") + (document.body.classList.contains("dark") ? " dark" : "");
         
         document.getElementById("headerTitle").innerHTML = ar ? "من حياة التحفة" : "From the Life of an Artefact";
@@ -1341,6 +1349,8 @@
         }
 
         document.getElementById("title").innerHTML = (ar ? artwork.title_ar : artwork.title_en) || "بدون عنوان";
+        // اسم التاب والمشاركة والـ bookmark = اسم القطعة (كان نفس الاسم لكل القطع)
+        document.title = (document.getElementById("title").textContent.trim() || "") + (ar ? " | نديم في متحف الفن الإسلامي" : " | NADIM in the Museum of Islamic Art");
         document.getElementById("hall").innerHTML = (ar ? artwork.hall_ar : artwork.hall_en) || "";
         renderPieceMeta();
 
@@ -1461,7 +1471,14 @@
             }
         }
 
-        document.querySelectorAll('[data-ar]').forEach(el => { el.setAttribute('data-tooltip', el.getAttribute(`data-${lang}`) || ''); });
+        document.querySelectorAll('[data-ar]').forEach(el => {
+            const label = el.getAttribute(`data-${lang}`) || '';
+            el.setAttribute('data-tooltip', label);
+            // سهولة الوصول: قارئ الشاشة يقول اسم الزرار، والكيبورد (Tab + Enter) يوصله
+            el.setAttribute('aria-label', label);
+            if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+            if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+        });
         
         const infoBtnEl = document.getElementById("infoToggleBtn");
         if(infoBtnEl) infoBtnEl.setAttribute('data-tooltip', infoBtnEl.getAttribute(`data-${lang}`) || '');
@@ -1893,6 +1910,13 @@
     modal.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { e.preventDefault(); isPinching = true; startDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); initialScale = scale; } else if (e.touches.length === 1) { if (scale > 1) panning = true; startX = e.touches[0].clientX; startY = e.touches[0].clientY; tapStartX = e.touches[0].clientX; tapStartY = e.touches[0].clientY; } }, {passive: false});
     modal.addEventListener('touchmove', (e) => { if (modal.style.display !== 'block') return; if (e.touches.length === 2) { e.preventDefault(); let dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); let newScale = initialScale * (dist / startDist); if (newScale < 1) newScale = 1; if (newScale > 20) newScale = 20; const ratio = 1 - (newScale / scale), centerX = (window.innerWidth / 2) + pointX, centerY = (window.innerHeight / 2) + pointY; pointX += ((e.touches[0].clientX + e.touches[1].clientX) / 2 - centerX) * ratio; pointY += ((e.touches[0].clientY + e.touches[1].clientY) / 2 - centerY) * ratio; scale = newScale; if (scale === 1) { pointX = 0; pointY = 0; } setTransform(); if (scale > 1.1) trackIntentionalInteraction(); } else if (e.touches.length === 1 && panning && scale > 1) { e.preventDefault(); pointX += e.touches[0].clientX - startX; pointY += e.touches[0].clientY - startY; startX = e.touches[0].clientX; startY = e.touches[0].clientY; setTransform(); trackIntentionalInteraction(); } }, {passive: false});
     let lastTap = 0; modal.addEventListener('touchend', (e) => { panning = false; if (e.touches.length === 0) { if (isPinching) { isPinching = false; lastTap = 0; return; } let moveDist = e.changedTouches ? Math.hypot(e.changedTouches[0].clientX - tapStartX, e.changedTouches[0].clientY - tapStartY) : 0; if (moveDist < 10) { let currentTime = new Date().getTime(), tapLength = currentTime - lastTap; if (tapLength < 300 && tapLength > 0) { if (scale > 1) resetZoom(); else { scale = 3; setTransform(); } trackIntentionalInteraction(); } lastTap = currentTime; } } });
+    // Enter / Space على أي زرار معمول div (اللغة، PDF، اتصل بنا، مشاركة، المظهر، معلومات القطعة)
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const b = e.target && e.target.closest ? e.target.closest('[role="button"]') : null;
+        if (!b || b.id === 'modalClose' || b.tagName === 'BUTTON' || b.tagName === 'A') return;
+        e.preventDefault(); b.click();
+    });
     document.addEventListener('keydown', (e) => { if (e.key === "Escape" && modal.style.display === 'block') { modal.style.display = 'none'; document.body.style.overflow = ''; resetZoom(); } });
     document.getElementById("modalClose").onclick = () => { modal.style.display = 'none'; document.body.style.overflow = ''; resetZoom(); };
     window.onpopstate = (e) => { if (modal.style.display === 'block') { modal.style.display = 'none'; document.body.style.overflow = ''; resetZoom(); } else if (e.state && e.state.id) initPiece(e.state.id); };
@@ -1926,14 +1950,6 @@
     });
 
     // ================= تحميل الصفحة كـ PDF (مباشر، بدون نافذة Print) =================
-    function loadHtml2Pdf(cb) {
-        if (window.html2pdf) { cb(); return; }
-        let s = document.createElement("script");
-        s.src = "https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.3/dist/html2pdf.bundle.min.js";
-        s.onload = cb;
-        s.onerror = function() { alert(lang === "ar" ? "تعذّر تحميل أداة الـ PDF، حاول تاني." : "Could not load the PDF tool, try again."); };
-        document.head.appendChild(s);
-    }
     // ثامنيل يوتيوب للـ PDF: صورة قابلة للضغط تفتح يوتيوب (اللينك مخفي جوّه الصورة)
     function pdfMediaThumb(embedUrl, portrait) {
         let id = ytVideoId(embedUrl);

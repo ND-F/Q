@@ -1,0 +1,6 @@
+{
+  "name": "mia-qr-audit",
+  "private": true,
+  "type": "module",
+  "description": "Security + quality audit of the QR pages (manual GitHub Action: QR audit)"
+}

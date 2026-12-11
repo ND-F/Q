@@ -1,0 +1,64 @@
+# فحص أمان وجودة صفحات الكيو آر (يدوي بس): Actions > QR audit > Run workflow
+# أمان (من غير أدوات هجوم، طلبات عادية بس): الهيدرز، https، شهادة TLS، ملفات ما ينفعش تبقى عامة، قفل ملاحظات الاستاف.
+# جودة: Lighthouse على نت موبايل بطيء (سرعة + سهولة وصول + SEO)، axe عربي وإنجليزي موبايل وكمبيوتر،
+#        فرق الوقت بسبب لفّة 404.html، واللينكات المكسورة.
+# النتيجة في صفحة التشغيل (Summary) + ملف qr-audit-results للتحميل. ~20 دقيقة.
+
+name: QR audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "الموقع اللي هيتفحص"
+        default: "https://mia.nadimfoundation.org"
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: ${{ github.event.inputs.base }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Security checks (headers, TLS, public files)
+        run: bash tools/qr-audit/security.sh "$BASE" out
+      - name: Put the result on the run page
+        if: always()
+        run: cat out/security.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: qr-audit-security
+          path: out
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # نفس صورة Playwright اللي بيستخدمها Site test (فيها Chromium جاهز)
+    container:
+      image: mcr.microsoft.com/playwright:v1.57.0-noble
+      options: --user 1001
+    env:
+      BASE: ${{ github.event.inputs.base }}
+      HOME: /tmp
+    defaults:
+      run:
+        working-directory: tools/qr-audit
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install audit tools
+        run: npm i --no-save --no-audit --no-fund playwright@1.57.0 lighthouse@12.8.2 chrome-launcher@1.2.3 @axe-core/playwright@4.14.1
+      - name: Quality checks (axe, 404 hop, links, Lighthouse)
+        run: node quality.mjs "$BASE" out
+      - name: Put the result on the run page
+        if: always()
+        run: cat out/quality.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: qr-audit-quality
+          path: tools/qr-audit/out

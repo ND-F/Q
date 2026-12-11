@@ -1,3 +1,19 @@
+# حماية لكل صفحات الموقع (2026-12-11)
+# - HSTS: المتصفح يفتح الموقع https بس، حتى لو حد كتب http
+# - nosniff: المتصفح ما يخمّنش نوع الملف (يمنع تشغيل ملف كأنه سكريبت)
+# - Referrer-Policy: المواقع التانية تشوف الدومين بس مش اللينك كامل
+# - Permissions-Policy: الصفحة ما تطلبش كاميرا/مايك/موقع
+# - frame-ancestors / X-Frame-Options: ممنوع حد يحط صفحاتنا جوه موقع تاني (clickjacking)
+# - Content-Security-Policy-Report-Only: قائمة المصادر المسموحة، لسه "تجربة" (بتكتب تحذير في الـ console ومش بتمنع حاجة).
+#   بعد ما Site test و QR audit يعدّوا من غير تحذيرات CSP، غيّر الاسم لـ Content-Security-Policy عشان تبدأ تمنع.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://mia.nadimfoundation.org https://img.youtube.com https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://raw.githubusercontent.com https://cdn.jsdelivr.net https://api.github.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
 /data/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=0, must-revalidate
@@ -16,3 +32,7 @@
 # الخط (Tajawal) مش بيتغير
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# صفحة الاستاف: ما تظهرش في جوجل
+/staff-ndf-mia-only-7k3q/*
+  X-Robots-Tag: noindex, nofollow

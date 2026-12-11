@@ -373,9 +373,22 @@
     // ===== review notes (POST /api/feedback -> Apps Script -> sheet tab "feedback") =====
     let FB = {}, FB_OK = false;
     const FB_CLOSED = ["done", "rejected"];
-    async function fbCall(body) {
-        const r = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    // كلمة سر الاستاف (STAFF_KEY في Cloudflare): بتتسأل مرة واحدة وبتتحفظ في المتصفح ده بس
+    function staffKey(ask) {
+        let k = ""; try { k = localStorage.getItem("mia_staff_key") || ""; } catch (e) {}
+        if (!k && ask) {
+            k = (prompt(lang === "en" ? "Staff password for review notes:" : "كلمة سر الاستاف للملاحظات:") || "").trim();
+            if (k) try { localStorage.setItem("mia_staff_key", k); } catch (e) {}
+        }
+        return k;
+    }
+    async function fbCall(body, retried) {
+        const r = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json", "X-Staff-Key": staffKey(false) }, body: JSON.stringify(body) });
         let j = {}; try { j = await r.json(); } catch (e) {}
+        if (r.status === 401 && !retried) {
+            try { localStorage.removeItem("mia_staff_key"); } catch (e) {}
+            if (staffKey(true)) return fbCall(body, true);
+        }
         if (!r.ok || !j.ok) { const e = new Error(j.error || ("HTTP " + r.status)); e.status = r.status; throw e; }
         return j;
     }

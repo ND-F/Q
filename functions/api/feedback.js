@@ -2,6 +2,9 @@
 // صفحة الاستاف بتبعت هنا ملاحظات المراجعة، والفانكشن بتوصّلها لـ Apps Script بتاع شيت QR (doPost في feedback.gs).
 // رابط السكريبت والمفتاح متخزنين في Cloudflare (Settings > Variables and Secrets)، مش في الريبو لأنه public:
 //   FEEDBACK_URL = رابط الـ Web app (.../exec)      FEEDBACK_KEY = نفس قيمة FEEDBACK_KEY في Script Properties
+//   STAFF_KEY    = كلمة سر للاستاف (جديد 2026-12-11). أول مرة صفحة الاستاف بتسأل عليها وبتحفظها في المتصفح.
+//                  من غيرها أي حد يعرف اللينك (موجود في الريبو العام) كان يقدر يقرا كل الملاحظات بأسماء المراجعين ويضيف ملاحظات.
+//                  لو STAFF_KEY مش متسجّلة في Cloudflare، الفانكشن بتشتغل زي الأول (عشان الرفع ما يوقفش الاستاف قبل ما تضيفها).
 
 const ORIGINS = /^https:\/\/((mia\.nadimfoundation\.org)|(([\w-]+\.)?ndf-mia-site\.pages\.dev))$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const TYPES = ["correction", "suggestion", "comment"];
@@ -11,10 +14,22 @@ function json(o, status) {
 }
 const cut = (v, n) => String(v == null ? "" : v).slice(0, n);
 
+// مقارنة من غير ما الوقت يكشف الحروف الصح (constant time)
+async function sameKey(a, b) {
+  const enc = new TextEncoder();
+  const [x, y] = await Promise.all([a, b].map(v => crypto.subtle.digest("SHA-256", enc.encode(String(v)))));
+  const p = new Uint8Array(x), q = new Uint8Array(y);
+  let d = 0;
+  for (let i = 0; i < p.length; i++) d |= p[i] ^ q[i];
+  return d === 0;
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.FEEDBACK_URL || !env.FEEDBACK_KEY) return json({ ok: false, error: "not configured" }, 503);
+  // المتصفح دايمًا بيبعت Origin مع POST من fetch؛ طلب من غيره = سكريبت من بره
   const origin = request.headers.get("Origin") || "";
-  if (origin && !ORIGINS.test(origin)) return json({ ok: false, error: "origin" }, 403);
+  if (!ORIGINS.test(origin)) return json({ ok: false, error: "origin" }, 403);
+  if (env.STAFF_KEY && !(await sameKey(request.headers.get("X-Staff-Key") || "", env.STAFF_KEY))) return json({ ok: false, error: "staff key" }, 401);
   if (Number(request.headers.get("Content-Length") || 0) > 40000) return json({ ok: false, error: "too large" }, 413);
 
   let b;
