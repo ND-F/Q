@@ -8,3 +8,4 @@ node_modules
 wrangler.jsonc
 vercel.json
 README.md
+_routes.json

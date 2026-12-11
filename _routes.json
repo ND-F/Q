@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "description": "The middleware checks every path except the site's own pages, photos, fonts and data, which skip Functions.",
+  "include": ["/*"],
+  "exclude": [
+    "/c", "/c.html", "/", "/index.html",
+    "/images/*", "/thumb/*", "/phone/*", "/fonts/*", "/data/*",
+    "/staff-ndf-mia-only-7k3q", "/staff-ndf-mia-only-7k3q/*"
+  ]
+}

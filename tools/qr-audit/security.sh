@@ -57,8 +57,8 @@ say "## Files that should not be public (200 = anyone can download it)"
 say ""
 say "| path | status |"
 say "|---|---|"
-for p in /.git/HEAD /.github/workflows/pdfs.yml /.claude/settings.json /tools/site-test/run.js /catalogue-import/mia-catalogue-rows.csv /catalogue-import/mia-catalogue-rows.xlsx /api/pdf.js /README.md /wrangler.jsonc /vercel.json /qr.html /analytics.html /sw.js /app.js /style.css /functions/api/feedback.js; do
-  st="$(curl -sS -m 30 -A "$UA" -o /dev/null -w '%{http_code}' "$BASE$p")"
+for p in /.git/HEAD /.github/workflows/pdfs.yml /.claude/settings.json /tools/site-test/run.js /catalogue-import/mia-catalogue-rows.csv /catalogue-import/mia-catalogue-rows.xlsx /api/pdf.js /README.md /wrangler.jsonc /vercel.json /qr.html /analytics.html /sw.js /app.js /style.css /functions/api/feedback.js /_routes.json /_headers //tools/site-test/run.js /%2Egithub/workflows/pdfs.yml /images/..%2F.github/workflows/pdfs.yml /images/%2E%2E/.github/workflows/pdfs.yml; do
+  st="$(curl -sS -m 30 --path-as-is -A "$UA" -o /dev/null -w '%{http_code}' "$BASE$p")"
   # 404.html answers unknown paths with 404; a 200 means the file itself was served
   say "| \`$p\` | $st |"
 done
