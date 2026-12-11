@@ -1,0 +1,83 @@
+# اختبار ضغط: لحد 2000 زائر في نفس الوقت بيفتحوا القطع (زي ناس بتصوّر أكواد QR)، على درجات: 100، 250، 500، 1000، 1500، 2000.
+# 4 أجهزة GitHub (كل واحد 500 زائر) بيطلعوا مع بعض، والتقرير بيتجمّع في الآخر.
+# التشغيل يدوي بس: Actions > Load test > Run workflow. النتيجة في صفحة التشغيل + ملف load-test-report.
+# بيبعت حمل حقيقي على الموقع: شغّله وانت عارف. مفيش JavaScript بيشتغل، فـ Google Analytics مش هيتأثر.
+
+name: Load test
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "الموقع اللي هيتختبر"
+        default: "https://mia.nadimfoundation.org"
+      peak:
+        description: "أقصى عدد زوار في نفس الوقت (بيتقسم على 4 أجهزة)"
+        default: "2000"
+      hold:
+        description: "كام دقيقة عند الذروة"
+        default: "5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: load-test
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      start: ${{ steps.t.outputs.start }}
+    steps:
+      - id: t
+        # الأجهزة الـ 4 بتستنى لحد نفس اللحظة عشان تطلع مع بعض
+        run: echo "start=$(( ($(date +%s) + 150) * 1000 ))" >> "$GITHUB_OUTPUT"
+
+  load:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      BASE: ${{ github.event.inputs.base }}
+      PEAK: ${{ github.event.inputs.peak }}
+      HOLD: ${{ github.event.inputs.hold }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Visitors
+        run: |
+          ulimit -n 65535 || true
+          node --version
+          node tools/load-test/load.js "$BASE" out --users=$(( PEAK / 4 )) --shard=${{ matrix.shard }}/4 --start=${{ needs.plan.outputs.start }} --hold="$HOLD" > out.log 2>&1 || { tail -25 out.log; exit 1; }
+          tail -5 out.log
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: load-shard-${{ matrix.shard }}
+          path: out
+          retention-days: 14
+
+  report:
+    needs: load
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: load-shard-*
+          path: shards
+          merge-multiple: true
+      - name: Report
+        run: node tools/load-test/report.js shards shards/report.md
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: load-test-report
+          path: shards
+          retention-days: 30
