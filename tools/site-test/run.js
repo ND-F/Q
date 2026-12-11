@@ -1,6 +1,6 @@
 // MIA QR site test: every piece on Chromium (Chrome/Edge/Opera/Samsung), Firefox, WebKit (Safari + every iPhone browser).
 // Usage: node run.js <base-url> <out-folder> [--only=chromium,firefox,webkit] [--ids=6,12] [--sizes=phone,desktop] [--langs=ar,en]
-// Checks: JS errors, failed requests, right title, broken photos, sideways scroll, hero photo loaded, load time.
+// Checks: JS errors, failed requests, right title, broken photos, photos never asked for, sideways scroll, hero photo loaded, load time.
 const { chromium, firefox, webkit, devices } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -62,12 +62,23 @@ async function testOne(browser, engine, size, lang, id) {
     await page.waitForFunction(() => { const t = document.getElementById("title"); return t && t.textContent.trim().length > 0; }, null, { timeout: 30000 });
     r.titleMs = Date.now() - t0;
     try { await page.waitForLoadState("networkidle", { timeout: 30000 }); } catch (e) { r.notes.push("network not idle after 30s"); }
+    // Playwright fires "networkidle" only once per page. On a slow engine (Firefox phone) it can fire while the page is still
+    // reading artworks.json, before any photo is asked for. The page asks for the photos under the first one only after the
+    // first one arrives (or 6 s), so they sit with no address for a while. Wait until every shown photo has an address and finished.
+    try {
+      await page.waitForFunction(() => {
+        const vis = el => { const s = getComputedStyle(el); const b = el.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && b.width > 0 && b.height > 0 && el.offsetParent !== null; };
+        return [...document.querySelectorAll("img")].every(i => !vis(i) || (i.getAttribute("src") && i.complete));
+      }, null, { timeout: 30000, polling: 250 });
+    } catch (e) { r.notes.push("photos still loading after 30s"); }
     r.loadMs = Date.now() - t0;
     await page.waitForTimeout(600);
     const info = await page.evaluate(() => {
       const vis = el => { const s = getComputedStyle(el); const b = el.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && b.width > 0 && b.height > 0 && el.offsetParent !== null; };
       const imgs = [...document.querySelectorAll("img")];
-      const broken = imgs.filter(i => vis(i) && i.complete && i.naturalWidth === 0).map(i => i.getAttribute("src"));
+      // a photo with no address yet is not broken: the page just hasn't asked for it (see the wait above)
+      const broken = imgs.filter(i => vis(i) && i.getAttribute("src") && i.complete && i.naturalWidth === 0).map(i => i.getAttribute("src"));
+      const notAsked = imgs.filter(i => vis(i) && !i.getAttribute("src")).length;
       const pending = imgs.filter(i => vis(i) && !i.complete).map(i => i.getAttribute("src"));
       const de = document.documentElement;
       const wide = [...document.querySelectorAll("body *")].filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && (b.right > innerWidth + 2 || b.left < -2) && getComputedStyle(el).position !== "fixed"; })
@@ -78,7 +89,7 @@ async function testOne(browser, engine, size, lang, id) {
         url: location.pathname + location.search,
         title: (document.getElementById("title") || {}).textContent || "",
         dir: getComputedStyle(document.body).direction,
-        imgs: imgs.filter(vis).length, broken, pending,
+        imgs: imgs.filter(vis).length, broken, pending, notAsked,
         sideScroll: de.scrollWidth > de.clientWidth + 2 ? (de.scrollWidth - de.clientWidth) : 0,
         wide,
         hero: hero && vis(hero) ? { ok: hero.complete && hero.naturalWidth > 0, src: hero.getAttribute("src") } : null,
@@ -122,7 +133,7 @@ async function testOne(browser, engine, size, lang, id) {
         let r = await testOne(browser, engine, size, lang, id);
         if (r.errors.some(e => e.startsWith("TEST:"))) { r = await testOne(browser, engine, size, lang, id); r.retried = true; }
         all.push(r);
-        const bad = r.errors.length + r.consoleErrors.length + (r.broken || []).length + (r.sideScroll ? 1 : 0) + r.notes.length;
+        const bad = r.errors.length + r.consoleErrors.length + (r.broken || []).length + (r.notAsked ? 1 : 0) + (r.sideScroll ? 1 : 0) + r.notes.length;
         process.stdout.write(bad ? "x" : ".");
       }
     }));

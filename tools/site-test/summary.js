@@ -15,6 +15,7 @@ for (const r of results) {
   r.errors.forEach(e => add("JS error", e, r));
   r.consoleErrors.forEach(e => add("console error", e, r));
   (r.broken || []).forEach(s => add("broken photo", s, r));
+  if (r.notAsked) add("photo never asked for", "shown with no address after the page settled", r);
   if (r.sideScroll) add("sideways scroll", (r.wide || []).join(", ") || (r.sideScroll + "px"), r);
   r.notes.forEach(n => add("note", n.replace(/'[^']*'/g, "'..'"), r));
   if (r.hero && !r.hero.ok) add("hero photo not shown", r.hero.src, r);
@@ -28,7 +29,7 @@ for (const r of results) {
 }
 const rows = Object.values(groups).sort((a, b) => b.ids.size - a.ids.size);
 const per = {};
-for (const r of results) { const k = key(r); per[k] = per[k] || { n: 0, bad: 0, t: [], l: [] }; per[k].n++; if (r.errors.length || r.consoleErrors.length || (r.broken || []).length || r.sideScroll) per[k].bad++; if (r.titleMs) per[k].t.push(r.titleMs); if (r.loadMs) per[k].l.push(r.loadMs); }
+for (const r of results) { const k = key(r); per[k] = per[k] || { n: 0, bad: 0, t: [], l: [] }; per[k].n++; if (r.errors.length || r.consoleErrors.length || (r.broken || []).length || r.notAsked || r.sideScroll) per[k].bad++; if (r.titleMs) per[k].t.push(r.titleMs); if (r.loadMs) per[k].l.push(r.loadMs); }
 const med = a => { a = a.slice().sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : 0; };
 console.log("base", base, "pages", results.length);
 console.log("\nengine/size/lang        pages  with-problems  title(ms,median)  all-loaded(ms,median)");
