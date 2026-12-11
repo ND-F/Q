@@ -2,7 +2,7 @@
 // الموقع بينشر الريبو كله، فالملفات دي كانت بتظهر على mia.nadimfoundation.org. نفس القايمة اللي في .assetsignore.
 // _routes.json بيخلّي صفحة c والصور والخطوط والداتا ما تعدّيش عليه، عشان ما تستهلكش طلبات Functions.
 const BLOCKED_DIRS = [".git", ".github", ".claude", "tools", "catalogue-import", "node_modules", "functions", "api"];
-const BLOCKED_FILES = ["wrangler.jsonc", "vercel.json", "readme.md", ".assetsignore", "_routes.json", "_headers"];
+const BLOCKED_FILES = ["wrangler.jsonc", "vercel.json", "readme.md", ".assetsignore", "_routes.json", "_headers", "app.js", "style.css"]; // app.js و style.css اتشالوا، بس Cloudflare كان لسه محتفظ بنسخ قديمة منهم
 const ALLOWED = ["/api/feedback"]; // فانكشن ملاحظات الستاف
 
 export async function onRequest({ request, next }) {
