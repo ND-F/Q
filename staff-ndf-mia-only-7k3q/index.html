@@ -352,7 +352,16 @@
             const j = await r.json();
             (j.tree || []).forEach(x => { if (x.type === "blob" && x.path.indexOf("images/") === 0) FILES.add(x.path); });
             FILES_OK = FILES.size > 0;
-        } catch (e) { FILES_OK = false; }
+        } catch (e) {
+            // GitHub بيسمح بـ 60 طلب في الساعة لكل IP من غير تسجيل دخول، والاستاف كلهم على نفس نت المكتب.
+            // لو اترفض، ناخد قايمة الصور من الموقع نفسه (data/files.json، بتتحدث بعد ما Phone photo copies يخلص)
+            try {
+                const r2 = await fetch("data/files.json?v=" + Date.now());
+                const j2 = r2.ok ? await r2.json() : null;
+                Object.keys((j2 && j2.files) || {}).forEach(k => FILES.add(k));
+                FILES_OK = FILES.size > 0;
+            } catch (e2) { FILES_OK = false; }
+        }
     }
     async function loadPdfs() {
         for (const u of ["https://raw.githubusercontent.com/ND-F/Q/pdfs/manifest.json", "https://cdn.jsdelivr.net/gh/ND-F/Q@pdfs/manifest.json"]) {
@@ -640,7 +649,9 @@
         return (d.textContent || "").replace(/\n{3,}/g, "\n\n").trim();
     }
     let fbType = "correction";
+    let fbReqId = ""; // بيتعمل أول ما الملاحظة تتبعت، وبيتمسح لما توصل أو لما تتفتح ملاحظة جديدة
     function openFb(field) {
+        fbReqId = "";
         const c = CUR[field] || { label: field, text: "" }, x = t().fb, cur = plain(c.text);
         const hasText = !!cur || /^(title|from|date|dimensions|section|hall|material|registered|acquisition|info|dsc|desc)_|^(inventory_number|catalogue_no|catalogue_page)$/.test(field);
         fbType = hasText ? "correction" : "comment";
@@ -672,9 +683,12 @@
             if (fbType !== "comment" && prop === cur && !com) return bad(x.same);
             try { localStorage.setItem("mia_staff_name", nm); } catch (e) {}
             $("fbSend").disabled = true; msg.className = "fbmsg"; msg.textContent = x.sending;
+            // رقم واحد للملاحظة دي حتى لو اتبعتت تاني بعد خطأ، عشان ما تتكتبش مرتين
+            if (!fbReqId) fbReqId = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2));
             try {
                 await fbCall({ action: "add", id: openId, field: field, type: fbType, current: cur,
-                    proposed: fbType === "comment" ? "" : prop, comment: com, reviewer: nm });
+                    proposed: fbType === "comment" ? "" : prop, comment: com, reviewer: nm, req_id: fbReqId });
+                fbReqId = "";
                 closeFb(); toast(x.sent);
                 loadFeedback();
             } catch (e) {

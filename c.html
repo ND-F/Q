@@ -60,6 +60,19 @@
       } catch (e) {}
       gtag('set', miaGa);
       gtag('config', 'G-RWD0WHS7EV');
+      // أخطاء الصفحة عند الزوار بتروح Analytics كحدث exception (أول 5 بس في كل زيارة)، عشان نعرف لو حاجة بتقع من غير ما حد يبلّغ
+      window.miaReportError = function (desc, fatal) {
+        window.miaErrCount = (window.miaErrCount || 0) + 1;
+        if (window.miaErrCount > 5) return;
+        try { gtag('event', 'exception', { description: String(desc).slice(0, 150), fatal: !!fatal, page_path: location.pathname + location.search }); } catch (e) {}
+      };
+      window.addEventListener('error', function (e) {
+        if (e.target && e.target !== window) return; // صورة وقعت: ليها بديل في الصفحة نفسها
+        miaReportError((e.message || 'error') + ' @' + (e.lineno || 0), false);
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        miaReportError('promise: ' + ((e.reason && e.reason.message) || e.reason), false);
+      });
     </script>
 
     <style>
@@ -1145,7 +1158,19 @@
     // اللي كانت بتخلّي الداتا تتحمّل مرتين على النت الضعيف. (الـ JSON بيتراجع كل مرة من _headers، فمش محتاج no-cache هنا.)
     let assetBase = "";
     function asset(p) { return p; }
-    function fetchArtworks() { return fetch("data/artworks.json"); }
+    // الداتا: لو الطلب وقع أو علّق 20 ثانية (واي فاي المتحف ضعيف) بنجرّب مرة كمان بعد ثانية ونص، وبعدها رسالة بزرار "حاول تاني"
+    function fetchArtworks() {
+        const once = () => {
+            const ctl = typeof AbortController === "function" ? new AbortController() : null;
+            const t = ctl ? setTimeout(() => ctl.abort(), 20000) : 0;
+            return fetch("data/artworks.json", ctl ? { signal: ctl.signal } : {}).then(r => {
+                clearTimeout(t);
+                if (!r.ok) throw new Error("artworks.json HTTP " + r.status);
+                return r;
+            }, e => { clearTimeout(t); throw e; });
+        };
+        return once().catch(() => new Promise(res => setTimeout(res, 1500)).then(once));
+    }
 
     // ===== قايمة الصور الموجودة (data/files.json من tools/photos/build.js) =====
     // لكل صورة: [العرض, الطول, البصمة, نسخة موبايل؟, صورة صغيرة؟]. لو القايمة مش موجودة الصفحة بتشتغل زي الأول (تجرّب وتشوف).
@@ -1223,7 +1248,28 @@
             else if (window.location.search.includes("id=")) {
                 window.history.replaceState({id: finalId}, '', finalId);
             }
-        } catch(e) { console.error(e); }
+        } catch(e) { console.error(e); showLoadError(e); }
+    }
+
+    // الصفحة ما تفضلش فاضية لو الداتا ما وصلتش: رسالة بالعربي والإنجليزي وزرار يعيد التحميل، وبتتسجل في Analytics
+    function showLoadError(e) {
+        miaReportError("load: " + (e && e.message ? e.message : e), true);
+        if (document.getElementById("loadError")) return;
+        let ar = lang === "ar";
+        let box = document.createElement("div");
+        box.id = "loadError";
+        box.setAttribute("role", "alert");
+        box.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#EAE8D8;color:#06444C;font-family:Tajawal,sans-serif;font-size:18px;line-height:1.7;";
+        let msg = document.createElement("div");
+        msg.textContent = ar ? "النت ضعيف ومقدرناش نجيب بيانات القطعة." : "The connection is weak and the piece could not be loaded.";
+        let btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = ar ? "حاول تاني" : "Try again";
+        btn.style.cssText = "font:inherit;padding:10px 28px;border:0;border-radius:8px;background:#06444C;color:#EAE8D8;cursor:pointer;";
+        btn.onclick = () => location.reload();
+        box.appendChild(msg); box.appendChild(btn);
+        document.body.appendChild(box);
+        btn.focus();
     }
 
     // رقم الجرد: "Inv. no. 8367/2" و "Inv8367-2" و "inv-8367_2" كلهم بيبقوا "8367-2"

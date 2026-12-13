@@ -11,9 +11,19 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   X-Frame-Options: SAMEORIGIN
 
+# الداتا وصفحة القطعة: الموبايل يستخدم النسخة اللي عنده لمدة دقيقة من غير ما يسأل السيرفر،
+# وبعدها لحد 10 دقايق يعرضها على طول ويجيب الجديدة في الخلفية (stale-while-revalidate).
+# يعني الزائر اللي بيمسح كود ورا كود ما يستناش رحلة على النت لكل ملف. بعد أي تعديل الزائر يشوفه في خلال دقيقة تقريبًا.
+# (صفحة الاستاف بتجيب الداتا بـ ?v= كل مرة، فهي دايمًا محدّثة.)
 /data/*
   Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=60, stale-while-revalidate=600
+
+/c
+  Cache-Control: public, max-age=60, stale-while-revalidate=600
+
+/c.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=600
 
 /images/*
   Access-Control-Allow-Origin: *
