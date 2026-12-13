@@ -342,77 +342,7 @@
     "image4": "images/6d.png",
     "image5": "images/6e.png",
     "info_en17": "The main door of the mosque of Qaytbay",
-    "info_ar17": "الباب الرئيسى لمسجد قايتباى",
-    "gallery": [
-      {
-        "src": "images/q6.png",
-        "n": 1
-      },
-      {
-        "src": "images/q6b.png",
-        "n": 2
-      },
-      {
-        "src": "images/q6c.png",
-        "n": 3
-      },
-      {
-        "src": "images/q6d.png",
-        "n": 4
-      },
-      {
-        "src": "images/q6e.png",
-        "n": 5
-      },
-      {
-        "src": "images/q6f.png",
-        "n": 6
-      },
-      {
-        "src": "images/q6g.png",
-        "n": 7
-      },
-      {
-        "src": "images/q6h.png",
-        "n": 8
-      },
-      {
-        "src": "images/q6i.png",
-        "n": 9
-      },
-      {
-        "src": "images/q6j.png",
-        "n": 10
-      },
-      {
-        "src": "images/q6k.png",
-        "n": 11
-      },
-      {
-        "src": "images/q6l.png",
-        "n": 12
-      },
-      {
-        "src": "images/q6m.png",
-        "n": 13
-      },
-      {
-        "src": "images/q6n.png",
-        "n": 14
-      },
-      {
-        "src": "images/q6o.png",
-        "n": 15
-      },
-      {
-        "src": "images/q6p.png",
-        "n": 16
-      },
-      {
-        "src": "images/q6q.png",
-        "n": 17
-      }
-    ]
+    "info_ar17": "الباب الرئيسى لمسجد قايتباى"
   },
   {
     "id": "3",
