@@ -1186,6 +1186,31 @@
         if (!fi) return src;
         return (PHONE && fi[3]) ? "phone/" + fileKey(src).replace(/^images\//, "").replace(/\.[^.]+$/, ".webp") + "?v=" + fi[2] : src;
     }
+    // ===== صور HD (2026-12-13): نسخة أعلى جودة لكل صورة، على مشروع Cloudflare Pages منفصل (mia-hd، مش في الريبو) =====
+    // hd.json = قايمة النسخ [العرض, الطول, البصمة]. الصفحة بتطلبها بعد ما كل صور الصفحة تخلص، مش قبل، فسرعة فتح الصفحة
+    // ما بتتغيرش. لو القايمة مش موجودة أو وقعت، الصفحة بتشتغل زي الأول بالظبط (الزووم على الأصل 2048).
+    const HD_BASE = "https://mia-hd.ebraheem-shaar.workers.dev/";
+    let HD = null, hdAsked = null; const HD_READY = new Set(), HD_ASKED = new Set();
+    const HD_OFF = navigator.webdriver || (navigator.connection && navigator.connection.saveData); // أدوات الـ PDF والاختبار، و"توفير البيانات"
+    function fetchHD() { return hdAsked || (hdAsked = (HD_OFF ? Promise.resolve(null) : fetch(HD_BASE + "hd.json").then(r => r.ok ? r.json() : null)).then(j => (HD = (j && j.files) || {})).catch(() => (HD = {}))); }
+    // اسم الصورة من أي شكل لينك (كامل، أو نسخة الموبايل phone/، أو الصغيرة thumb/) -> images/...
+    function hdKey(src) { let k = String(src || ""); try { k = new URL(k, location.href).pathname; } catch (e) {} k = decodeURIComponent(k).replace(/^[/]/, "").replace(/[?].*$/, ""); return k.replace(/^(phone|thumb)[/]/, "images/"); }
+    function hdSrc(src) { const k = hdKey(src), h = HD && HD[k]; return h ? HD_BASE + "i/" + k.replace(/^images\//, "") + "?v=" + h[2] : null; }
+    function hdPageBusy() { return Array.from(document.images).some(i => i.getAttribute("src") && !i.complete); }
+    // بعد ما كل صور الصفحة تخلص: بننزّل في الخلفية HD لكل صور الصفحة، واحدة ورا التانية (قرار 2026-12-13: لكل الزوار).
+    // في الكاش بس، من غير ما تتعرض ولا تاخد ذاكرة، فلما الزائر يكبّر بيلاقيها جاهزة. كل 4 ثواني بنشوف لو صور جديدة ظهرت
+    // (زي لما الزائر يختار مشط تاني) ونحمّل بتاعتها، بس لو الصفحة مش بتحمّل حاجة ساعتها.
+    function hdQueue() {
+        if (HD_OFF || hdPageBusy()) return;
+        fetchHD().then(() => {
+            const urls = [...new Set(Array.from(document.querySelectorAll("img[data-orig]")).map(i => hdSrc(i.dataset.orig)).filter(Boolean))].filter(u => !HD_ASKED.has(u));
+            urls.forEach(u => HD_ASKED.add(u));
+            urls.reduce((p, u) => p.then(() => fetch(u, { priority: "low", mode: "cors" }).then(r => r.ok && r.blob()).then(b => { if (b) HD_READY.add(u); }).catch(() => HD_ASKED.delete(u))), Promise.resolve());
+        });
+    }
+    function hdWhenPageDone(cb) { let calm = 0; const tick = () => { calm = hdPageBusy() ? 0 : calm + 1; if (calm >= 2) setTimeout(cb, 300); else setTimeout(tick, 400); }; setTimeout(tick, 500); }
+    if (!HD_OFF) window.addEventListener("load", () => hdWhenPageDone(() => { hdQueue(); setInterval(hdQueue, 4000); }));
+
     // الصور الصغيرة (شريط الأمشاط والصور تحت العارض)
     function thumbSrc(src) {
         let fi = fileInfo(src);
@@ -1936,16 +1961,27 @@
     document.querySelector('[data-en="Contact Us"]').setAttribute("onclick", "trackContactUs()");
 
     let scale = 1, panning = false, pointX = 0, pointY = 0, startX = 0, startY = 0, startDist = 0, initialScale = 1, isPinching = false, tapStartX = 0, tapStartY = 0;
-    function setTransform() { modalImage.style.transform = `translate(${pointX}px, ${pointY}px) scale(${scale})`; }
+    function setTransform() { modalImage.style.transform = `translate(${pointX}px, ${pointY}px) scale(${scale})`; if (scale > 1.8 && modal.style.display === 'block') fetchHD().then(loadHD); }
+    // الزووم: أول ما الزائر يكبّر أكتر من 1.8 مرة (أو على طول لو الـ HD نزلت خلاص) بنبدّل الصورة بنسخة الـ HD في نفس المكان
+    function loadHD() {
+        const src = modalImage.dataset.want, u = src && hdSrc(src);
+        if (!u || modalImage.dataset.hd) return;
+        modalImage.dataset.hd = "loading";
+        const im = new Image(); im.crossOrigin = "anonymous"; im.decoding = "async";
+        im.onload = () => { if (modalImage.dataset.want === src && modal.style.display === 'block') { modalImage.crossOrigin = "anonymous"; modalImage.src = u; modalImage.dataset.hd = "on"; } else modalImage.dataset.hd = ""; };
+        im.onerror = () => { modalImage.dataset.hd = ""; };
+        im.src = u;
+    }
     function resetZoom() { scale = 1; pointX = 0; pointY = 0; setTransform(); }
     function trackIntentionalInteraction() { if (!isZoomTracked && artwork && typeof gtag === 'function') { if (Date.now() - zoomStartTime > 1500) { gtag('event', 'intentional_zoom_or_pan', { 'artifact_id': artwork.id }); isZoomTracked = true; } } }
 
     // التكبير: بيعرض الصورة اللي على الشاشة فورًا، وأول ما الأصل (الأكبر) يوصل بيتبدل بيه في نفس المكان
     function openModal(src, shown) {
         resetZoom(); modal.style.display = 'block'; document.body.style.overflow = 'hidden';
-        modalImage.dataset.want = src;
+        modalImage.dataset.want = src; modalImage.dataset.hd = ""; modalImage.removeAttribute("crossorigin");
         modalImage.src = shown || src;
-        if (shown) { let big = new Image(); big.onload = () => { if (modalImage.dataset.want === src && modal.style.display === 'block') modalImage.src = big.src; }; big.src = src; }
+        if (shown) { let big = new Image(); big.onload = () => { if (modalImage.dataset.want === src && modal.style.display === 'block' && modalImage.dataset.hd !== "on") modalImage.src = big.src; }; big.src = src; }
+        fetchHD().then(() => { if (HD_READY.has(hdSrc(src))) loadHD(); });
         history.pushState({modal: true}, ""); zoomStartTime = Date.now(); isZoomTracked = false;
     }
 
