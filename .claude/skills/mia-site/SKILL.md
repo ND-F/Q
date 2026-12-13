@@ -48,6 +48,10 @@ Short copy for claude.ai web sessions. The master is the owner's private skill `
 - c.html reads `files.json` with the data: asks only for files that exist (no slot/pair/cover guessing), loads a slot's
   photos together, reserves their space (`reserveSpace`), phones (short screen side <= 600) get `phone/...?v=<hash>`,
   zoom shows the copy at once then swaps to the original. No `files.json` = old behaviour (probe and see).
+- HD zoom (2026-12-13): 4096 px copies live on a separate free Cloudflare Worker `mia-hd` (https://mia-hd.ebraheem-shaar.workers.dev/,
+  `hd.json` + `i/<path>.webp?v=<hash>`, NOT in this repo). After all page photos load, c.html downloads the HD copies of the
+  page photos one by one; zoom past 1.8x shows HD. Off for Save-Data and automated browsers. Changing a photo here does
+  not update its HD copy: rebuild + upload it from the owner's PC (`C:\ClaudeWork\mia_hd\README.md`).
 - Everything from the same site: data, photos, logos (`images/logo-mia-web.webp` 39 KB in the header; `logo-mia.svg`
   980 KB stays for PDFs), Tajawal in `fonts/`, 4 Font Awesome icons as inline SVG. The `ndf-mia` Worker is no longer used
   by the page. Analytics (gtag) loads after the first photo or 8 s. `_headers`: `/phone /thumb /fonts` cached 1 year.
