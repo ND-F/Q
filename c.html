@@ -833,12 +833,14 @@
             .article-content { max-width: 1160px; }
             .article-header { top: 140px; }
 
-            /* الصورة اللي فوق: بتبدأ عند أول سطر بعد العنوان اللي في الجنب (الرقم بيتحسب في alignHeroToMeta)، ومسافة أقرب للكلام */
+            /* الصورة اللي فوق: بتبدأ عند آخر حروف السطر الأول من عنوان القطعة اللي في الجنب، أيًا كان طول العنوان (الرقمين بيتحسبوا في alignHeroToMeta)، ومسافة أقرب للكلام */
             .main-figure { margin-top: var(--hero-top, 88px); margin-bottom: 36px; }
             .main-figure.no-offset { margin-top: 0; } /* تحت فيديو/ريل فوق الصورة */
             .main-figure.no-media { margin-top: 0; margin-bottom: 60px; } /* مفيش ملف صورة (زي Preface وقطعة 4) */
             .main-figure .viewer { max-height: none; }
             .viewer img { max-height: 72vh; }
+            /* الصورة اللي فوق كلها جوه أول شاشة: القطع الطويلة بتصغر شوية لو محتاجة، العريضة زي ما هي */
+            .main-figure .viewer img { max-height: var(--hero-max-h, 72vh); }
             .pg-viewer { height: 62vh; }
             .video-container { margin-bottom: 56px; }
 
@@ -1239,6 +1241,8 @@
         let n = dims.length, gap = n > 1 ? (window.innerWidth <= 600 ? 10 : 20) : 0;
         let each = (cw - gap * (n - 1)) / n;
         let maxH = window.innerHeight * (window.innerWidth >= 1000 ? 0.72 : 0.65);
+        let heroMax = parseFloat(document.documentElement.style.getPropertyValue("--hero-max-h"));
+        if (window.innerWidth >= 1000 && heroMax && box.closest("#heroSection .main-figure")) maxH = heroMax;
         let h = Math.max.apply(null, dims.map(d => { let w = Math.min(d[0], each, maxH * d[0] / d[1]); return w * d[1] / d[0]; }));
         if (h > 0) box.style.minHeight = Math.round(h) + "px";
     }
@@ -1364,14 +1368,21 @@
         }
     }
 
-    // الصورة اللي فوق تبدأ عند أول سطر مكتوب بعد العنوان في العمود الجانبي (العنوان ممكن ياخد سطرين أو تلاتة)
+    // الصورة اللي فوق تبدأ عند آخر حروف السطر الأول من العنوان في العمود الجانبي (العنوان ممكن ياخد من سطر لـ 4)، وطولها على قد الشاشة
     function alignHeroToMeta() {
-        const side = document.getElementById("articleHeader");
-        if (!side || window.innerWidth < 1000) return;
-        const first = Array.from(side.querySelectorAll(".meta-group > *")).find(el => el.textContent.trim() !== "" && el.offsetHeight > 0);
-        if (!first) return;
-        const top = Math.round(first.getBoundingClientRect().top - side.getBoundingClientRect().top);
-        document.documentElement.style.setProperty("--hero-top", top + "px");
+        const side = document.getElementById("articleHeader"), h1 = document.getElementById("title"), root = document.documentElement;
+        if (!side || !h1 || window.innerWidth < 1000) return;
+        const cs = getComputedStyle(h1), lh = parseFloat(cs.lineHeight) || 45, fs = parseFloat(cs.fontSize) || 32;
+        const top = Math.round((lh - fs) / 2 + fs * 0.8); // آخر حروف السطر الأول في العنوان
+        root.style.setProperty("--hero-top", top + "px");
+        // أقصى طول للصورة: تخلص قبل آخر الشاشة بـ 24px (القطع الطويلة زي الأبواب والشبابيك تبان كلها من غير نزول)
+        const fig = document.querySelector("#heroSection .main-figure");
+        if (!fig || fig.classList.contains("no-offset")) { root.style.removeProperty("--hero-max-h"); return; }
+        const pageTop = document.getElementById("mainContainer").getBoundingClientRect().top + window.scrollY;
+        let capH = 0; // التعليق اللي تحت الصورة (لو فيه) يبان هو كمان
+        fig.querySelectorAll("figcaption").forEach(c => { const st = getComputedStyle(c); capH = Math.max(capH, c.offsetHeight + (parseFloat(st.marginTop) || 0) - (parseFloat(st.paddingBottom) || 0)); });
+        const room = window.innerHeight - pageTop - top - capH - 24;
+        root.style.setProperty("--hero-max-h", Math.round(Math.max(window.innerHeight * 0.5, Math.min(window.innerHeight * 0.72, room))) + "px");
     }
 
     // الصورة الأولى الأول: باقي صور الصفحة (اللي جوه الكلام وصور الأمشاط الصغيرة) بتبدأ تتحمّل أول ما الصورة الأولى
