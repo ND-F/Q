@@ -5,6 +5,7 @@
   "exclude": [
     "/c", "/c.html", "/", "/index.html",
     "/images/*", "/thumb/*", "/phone/*", "/fonts/*", "/data/*",
-    "/staff-ndf-mia-only-7k3q", "/staff-ndf-mia-only-7k3q/*"
+    "/staff-ndf-mia-only-7k3q", "/staff-ndf-mia-only-7k3q/*",
+    "/catalogue", "/catalogue/*"
   ]
 }
