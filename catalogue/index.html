@@ -51,7 +51,7 @@
     @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/tajawal-900-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
     @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/tajawal-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-    /* ألوان c.html. عنوان البطاقة تيل (وفى الليلى أبيض/بيج)، والقطعة اللى نصها غير نص الكتالوج المطبوع عنوانها برجاندى (وفى الليلى دهبى) */
+    /* ألوان c.html. عنوان البطاقة تيل (وفى الليلى أبيض/بيج) لكل القطع. القطعة اللى نصها غير نص الكتالوج المطبوع: نجمة بس (برجاندى، وفى الليلى دهبى) */
     :root {
         --teal: #06444C; --beige: #EAE8D8; --gold: #E1A93E; --aqua: #ADCAC9; --burgundy: #4A121C; --midnight: #07181D; --paper: #F5F1E8;
         --bg: var(--beige); --fg: var(--teal); --title: var(--burgundy); --hall: var(--teal); --muted: #47676a; --line: rgba(6,68,76,.16);
@@ -106,7 +106,7 @@
     .hero .lead { margin: 0; font-size: clamp(1rem, 1.4vw, 1.16rem); line-height: 1.75; color: var(--muted); }
 
     /* ===== stats: كل مربع كلامه فى النص، فمابيتحركش لما اللغة تتغير ===== */
-    .stats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
     .stats li { display: flex; }
     .stat { width: 100%; background: var(--panel); border: 1px solid transparent; border-radius: 4px; padding: 16px 12px 14px; min-height: 150px;
         display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; cursor: pointer; transition: border-color .2s ease; }
@@ -191,14 +191,13 @@
     .card .ln.dt span { display: block; overflow: visible; } /* التاريخ يظهر كامل دايمًا */
     .card .ft { margin-top: auto; padding-top: 11px; display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
     .card .hall { font-weight: 800; font-size: .92rem; color: var(--hall); }
-    .card.sp .t { color: var(--t-sp); }
     .card .inv { font-weight: 900; font-size: .8rem; color: var(--hall); direction: ltr; unicode-bidi: isolate; }
     .noimg { color: var(--muted); font-size: .85rem; text-align: center; }
     .empty { text-align: center; padding: 60px 0; font-size: 1.05rem; }
     .empty p { margin: 0 0 14px; }
     #loader { padding: 80px 0; text-align: center; color: var(--muted); }
 
-    /* القطعة اللى نصها غير نص الكتالوج المطبوع: عنوانها بلون تانى (فوق) ونجمة صغيرة فى ركن الصورة */
+    /* القطعة اللى نصها غير نص الكتالوج المطبوع: نجمة صغيرة فى ركن الصورة (العنوان بنفس لون باقى القطع) */
     .star { position: absolute; top: 12px; right: 12px; z-index: 2; width: 18px; height: 18px; color: var(--t-sp); line-height: 0; }
     .star svg { width: 100%; height: 100%; display: block; fill: currentColor; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
 
@@ -267,7 +266,7 @@
     }
 
     /* ===== responsive ===== */
-    @media (max-width: 1200px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } .stats li:last-child { grid-column: span 2; } }
+    @media (max-width: 1200px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 860px) { .hero { padding: 34px 0 28px; } }
     @media (max-width: 720px) {
         .top .in { padding: 8px 14px; gap: 8px; } .wrap { padding: 0 14px; }
@@ -298,23 +297,24 @@
 </head>
 <body>
 <script>
-    // نفس اختيار c.html: اللون المحفوظ (nadim_theme) الأول، وإلا إعداد الجهاز
+    // الصفحة بتفتح على الثيم الفاتح دايمًا، إلا لو الزائر نفسه اختار الليلى قبل كده (nadim_theme). إعداد الجهاز مابيغيرش حاجة
     (function () {
         var s = null; try { s = localStorage.getItem('nadim_theme'); } catch (e) {}
-        if (s === 'dark' || (!s && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) document.body.classList.add('dark');
+        if (s === 'dark') document.body.classList.add('dark');
     })();
 </script>
 
 <header class="top">
     <div class="in">
         <div class="logos">
-            <a href="https://nadimfoundation.org/"><img src="images/logo-v-teal-tight.svg" alt="NADIM Foundation"></a>
+            <a href="https://nadimfoundation.org/" target="_blank" rel="noopener"><img src="images/logo-v-teal-tight.svg" alt="NADIM Foundation"></a>
             <a href="https://www.miaegypt.org/ar-eg/museum/collection/Collection" target="_blank" rel="noopener"><img src="images/logo-mia-web.webp" alt="Museum of Islamic Art, Cairo"></a>
         </div>
         <div class="sp"></div>
         <button class="tbtn" id="langBtn" type="button">English</button>
         <button class="tbtn icon" id="themeBtn" type="button"></button>
-        <button class="tbtn solid" id="showBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm6 1.5 5 3-5 3v-6z"/></svg><span class="lbl" id="showLbl"></span></button>
+        <!-- عرض الشاشة متخبّى لحد ما يتصلح (2026-12-14): شيل hidden علشان يرجع. رابط شاشة المتحف ?screen=1 شغال زى ما هو -->
+        <button class="tbtn solid" id="showBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm6 1.5 5 3-5 3v-6z"/></svg><span class="lbl" id="showLbl"></span></button>
     </div>
 </header>
 
@@ -345,7 +345,7 @@
 
 <footer>
     <div class="wrap">
-        <div class="flinks"><a href="/Preface" id="fPref"></a><a href="https://qr.nadimfoundation.org/" id="fContact"></a></div>
+        <div class="flinks"><a href="/Preface" id="fPref" target="_blank" rel="noopener"></a><a href="https://qr.nadimfoundation.org/" id="fContact" target="_blank" rel="noopener"></a></div>
         <p class="copy">Nadim Foundation ©® 2026</p>
     </div>
 </footer>
@@ -367,7 +367,7 @@
     const SHOW_MS = 14000;            // مدة كل قطعة فى وضع الشاشة
     const KIOSK_IDLE_MS = 90000;      // ?screen=1: بعد دقيقة ونص من غير لمس، العرض يرجع لوحده
 
-    // القطع اللى نصها على الموقع غير نص الكتالوج المطبوع (عنوانها بلون تانى ونجمة صغيرة).
+    // القطع اللى نصها على الموقع غير نص الكتالوج المطبوع (عليها نجمة صغيرة؛ عنوانها بنفس لون الباقى).
     // اتحسبت يوم 2026-12-14 بمقارنة النص المعروض بنص الكتالوج (catalogue-import/mia-catalogue-rows.csv):
     // 1 2 3 4 5 6 8 gw gn. أى قطعة جديدة بنص خاص: ضيف رقمها هنا.
     // وكمان أى قطعة desc_ بتاعها فاضى وليها dsc_ مكتوب بتتحسب لوحدها (القطع المستوردة من الكتالوج نصها فى desc_ دايمًا).
@@ -661,7 +661,6 @@
         b.setAttribute("aria-label", dark ? t().light : t().dark); b.title = b.getAttribute("aria-label");
     }
     $("themeBtn").onclick = () => setTheme(!document.body.classList.contains("dark"), true);
-    try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { let s = null; try { s = localStorage.getItem("nadim_theme"); } catch (x) {} if (!s) setTheme(e.matches, false); }); } catch (e) {}
 
     $("langBtn").onclick = () => {
         lang = other(); try { localStorage.setItem("nadim_lang", lang); } catch (e) {}
@@ -727,8 +726,7 @@
             { n: S.photos, l: x.photos, s: [x.photosS], v: "photos", ic: ICON.cam },
             { n: S.vids, l: x.vids, s: [fmt(x.vidsS, { pages: pn(N.page, S.vidPages) })], v: "vid", ic: ICON.play },
             { n: S.halls, l: x.halls, s: [hallS], v: "halls", ic: ICON.arch },
-            { n: S.pers.length, l: x.per, s: [perS], v: "per", ic: ICON.glass },
-            { n: S.words, l: x.words, s: [fmt(x.wordsAr, { n: num(S.wordsAr) }), fmt(x.wordsEn, { n: num(S.wordsEn) })], v: "words", ic: ICON.book }
+            { n: S.pers.length, l: x.per, s: [perS], v: "per", ic: ICON.glass }
         ];
         const act = activeView();
         $("stats").innerHTML = items.map(it =>
@@ -906,7 +904,7 @@
         }
         const hall = fld(a, "hall");
         const star = i.special ? `<span class="star" role="img" aria-label="${esc(x.spTip)}" title="${esc(x.spTip)}">${STAR}</span>` : "";
-        return `<a class="card${i.special ? " sp" : ""}" href="${esc(i.href || "/" + encodeURIComponent(i.id))}">
+        return `<a class="card${i.special ? " sp" : ""}" href="${esc(i.href || "/" + encodeURIComponent(i.id))}" target="_blank" rel="noopener">
             <div class="ph">${photoBox(i)}${star}${chips.length ? `<div class="chs">${chips.join("")}</div>` : ""}</div>
             <div class="tx">${title}<div class="rl"></div>${lines}
                 <div class="ft">${hall.v ? `<span class="hall"${langAttr(hall)}>${esc(hall.v)}</span>` : "<span></span>"}${inv ? `<span class="inv">${esc(inv)}</span>` : ""}</div></div>
@@ -943,7 +941,7 @@
         }
         $("grid").innerHTML = body;
     }
-    // a piece opens its own page. On the museum screen (?screen=1) it opens on top of the catalogue,
+    // a piece opens its own page in a new tab. On the museum screen (?screen=1) it opens on top of the catalogue,
     // with a "back" button, so the screen can always return to the slideshow.
     $("grid").addEventListener("click", e => {
         const c = e.target.closest(".card"); if (!c) return;
