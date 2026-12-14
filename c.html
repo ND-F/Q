@@ -352,6 +352,14 @@
             opacity: 1; visibility: visible; transform: translateY(-50%) translateX(0); 
         }
 
+        /* وهو بيتنزل في الصفحة: حجمه الكبير بس بنفس شفافيته وهو صغير (صاحب الموقع، 2026-12-14) */
+        .info-toggle-btn.faint:not(.close) {
+            transform: scale(1);
+            opacity: 0.24;
+            background: rgba(225, 169, 62, 0.42);
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.08);
+        }
+
         .info-toggle-btn.mini:not(.close) {
             transform: scale(0.68);
             opacity: 0.24;
@@ -361,7 +369,8 @@
 
         /* بيكبر تاني بالكيبورد بس (الماوس بيشيل mini من الـ JS). كان فيه :hover و :focus-within: على الموبايل بعد اللمس
            الزرار بيفضل "متعلّم" فكان بيفضل كبير ومش بيختفي أبدًا (2026-12-14) */
-        .info-toggle-btn.mini:not(.close):focus-visible {
+        .info-toggle-btn.mini:not(.close):focus-visible,
+        .info-toggle-btn.faint:not(.close):focus-visible {
             transform: scale(1);
             opacity: 1;
             background: var(--gold);
@@ -1076,7 +1085,7 @@
     let infoMiniTimer;
 
     function expandInfoButton() {
-        infoBtn.classList.remove("mini");
+        infoBtn.classList.remove("mini", "faint");
         clearTimeout(infoMiniTimer);
     }
 
@@ -1085,6 +1094,7 @@
         expandInfoButton();
         infoMiniTimer = setTimeout(() => {
             if (!sidebar.classList.contains("open")) {
+                infoBtn.classList.remove("faint");
                 infoBtn.classList.add("mini");
             }
         }, 1500); // كان 2500: صاحب الموقع عايزه يختفي أسرع (2026-12-14)
@@ -1121,7 +1131,12 @@
     infoBtn.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") expandInfoButton(); });
     infoBtn.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") resetInfoButtonTimer(); });
     infoBtn.addEventListener("touchstart", resetInfoButtonTimer, { passive: true });
-    window.addEventListener("scroll", resetInfoButtonTimer, { passive: true });
+    // وهو بيتنزل في الصفحة يكبر لحجمه بس يفضل شفاف زي وهو صغير، ولما الصفحة تقف يصغر تاني بعد 1.5 ثانية
+    window.addEventListener("scroll", () => {
+        if (window.innerWidth >= 1000 || infoBtn.classList.contains("close") || infoBtn.classList.contains("show-tooltip")) return;
+        resetInfoButtonTimer();
+        infoBtn.classList.add("faint");
+    }, { passive: true });
     resetInfoButtonTimer();
 
     window.addEventListener("scroll", () => { 
