@@ -359,8 +359,9 @@
             box-shadow: -2px 2px 8px rgba(0,0,0,0.08);
         }
 
-        .info-toggle-btn.mini:not(.close):hover,
-        .info-toggle-btn.mini:not(.close):focus-within {
+        /* بيكبر تاني بالكيبورد بس (الماوس بيشيل mini من الـ JS). كان فيه :hover و :focus-within: على الموبايل بعد اللمس
+           الزرار بيفضل "متعلّم" فكان بيفضل كبير ومش بيختفي أبدًا (2026-12-14) */
+        .info-toggle-btn.mini:not(.close):focus-visible {
             transform: scale(1);
             opacity: 1;
             background: var(--gold);
@@ -1086,7 +1087,7 @@
             if (!sidebar.classList.contains("open")) {
                 infoBtn.classList.add("mini");
             }
-        }, 2500);
+        }, 1500); // كان 2500: صاحب الموقع عايزه يختفي أسرع (2026-12-14)
     }
 
     // طول الشريط اللي فوق الحقيقي (بيكبر لو خط الموبايل كبير): درج المعلومات بيبدأ تحته دايمًا
@@ -1116,8 +1117,9 @@
         setInfoDrawer(!sidebar.classList.contains("open"));
     };
 
-    infoBtn.addEventListener("mouseenter", expandInfoButton);
-    infoBtn.addEventListener("mouseleave", resetInfoButtonTimer);
+    // الماوس بس (مش اللمس): اللمس كان بيبعت mouseenter وهمي يوقف العداد، فالزرار يفضل كبير
+    infoBtn.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") expandInfoButton(); });
+    infoBtn.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") resetInfoButtonTimer(); });
     infoBtn.addEventListener("touchstart", resetInfoButtonTimer, { passive: true });
     window.addEventListener("scroll", resetInfoButtonTimer, { passive: true });
     resetInfoButtonTimer();
@@ -1145,12 +1147,13 @@
                 setInfoDrawer(false);
                 
                 setTimeout(() => {
+                    expandInfoButton(); // ما يصغرش وكلمة "معلومات القطعة" باينة جنبه
                     infoBtn.classList.add("show-tooltip");
                     setTimeout(() => {
                         infoBtn.classList.remove("show-tooltip");
                         resetInfoButtonTimer();
-                    }, 3000);
-                }, 600);
+                    }, 2000);
+                }, 400);
             }
         }, 2500); 
     }
@@ -1359,9 +1362,10 @@
         if (window.innerWidth < 1000) {
             const firstImg = document.querySelector('#heroSection img');
             if (firstImg && !firstImg.complete) {
-                const onLoad = () => { triggerMobilePeek(); firstImg.removeEventListener('load', onLoad); };
+                let peeked = false; // مرة واحدة بس: كانت بتتنده تاني بعد ثانيتين حتى لو الصورة وصلت، فالدرج يفضل مفتوح أطول
+                const onLoad = () => { if (peeked) return; peeked = true; triggerMobilePeek(); firstImg.removeEventListener('load', onLoad); };
                 firstImg.addEventListener('load', onLoad);
-                setTimeout(() => { firstImg.removeEventListener('load', onLoad); triggerMobilePeek(); }, 2000);
+                setTimeout(onLoad, 2000);
             } else {
                 setTimeout(triggerMobilePeek, 300);
             }
