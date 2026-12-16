@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<base href="/">
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>كتالوج من حياة التحفة | From the Life of an Artefact: Catalogue</title>
+<meta name="description" content="كتالوج كل قطع معرض من حياة التحفة: مؤسسة نديم فى متحف الفن الإسلامى بالقاهرة. The catalogue of every piece in From the Life of an Artefact: NADIM Foundation at the Museum of Islamic Art, Cairo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NADIM in the Museum of Islamic Art">
+<meta property="og:title" content="كتالوج من حياة التحفة | From the Life of an Artefact: Catalogue">
+<meta property="og:description" content="كل قطع المعرض فى مكان واحد. Every piece of the exhibition in one place.">
+<meta property="og:url" content="https://mia.nadimfoundation.org/catalogue">
+<!-- صورة المشاركة (واتساب وغيره): غلاف الكتاب + اسم الكتالوج، 1200x630. اتعملت 2026-12-14 من images/Preface.webp -->
+<meta property="og:image" content="https://mia.nadimfoundation.org/images/og-catalogue.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="غلاف كتالوج من حياة التحفة: الكتالوج الكامل | From the Life of an Artefact cover: The Full Catalogue">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mia.nadimfoundation.org/images/og-catalogue.jpg">
+<meta name="theme-color" content="#EAE8D8">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="images/icon-teal.svg?v=2">
+<link rel="apple-touch-icon" href="images/icon-gold.svg?v=2">
+<link rel="preload" href="data/artworks.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/files.json" as="fetch" crossorigin="anonymous">
+<script>
+  // Google Analytics: نفس طريقة c.html (بيتحمّل بعد ما الصفحة تفتح). شاشة المتحف (?screen=1) والأجهزة المعلّمة staff = internal
+  window.miaStartAnalytics = function () {
+    if (window.miaGaLoading) return; window.miaGaLoading = true;
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RWD0WHS7EV';
+    document.head.appendChild(s);
+  };
+  setTimeout(window.miaStartAnalytics, 6000);
+  window.addEventListener('load', function () { window.miaStartAnalytics(); });
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  (function () {
+    var g = { entry_source: 'catalogue' };
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.get('staff') === '1') localStorage.setItem('mia_staff', '1');
+      if (p.get('staff') === '0') localStorage.removeItem('mia_staff');
+      if (p.get('screen') === '1' || localStorage.getItem('mia_staff') === '1' || location.hostname !== 'mia.nadimfoundation.org') g.traffic_type = 'internal';
+    } catch (e) {}
+    gtag('set', g);
+    gtag('config', 'G-RWD0WHS7EV');
+  })();
+</script>
+<style>
+    /* خط Tajawal من الموقع نفسه (نفس ملفات c.html) */
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/tajawal-500-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/tajawal-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/tajawal-900-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/tajawal-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    /* ألوان c.html. عنوان البطاقة برجاندى (وفى الليلى دهبى) لكل القطع، وخط الماوس تحته دهبى (وفى الليلى بيج). القطعة اللى نصها غير نص الكتالوج المطبوع: نجمة بس */
+    :root {
+        --teal: #06444C; --beige: #EAE8D8; --gold: #E1A93E; --aqua: #ADCAC9; --burgundy: #4A121C; --midnight: #07181D; --paper: #F5F1E8;
+        --bg: var(--beige); --fg: var(--teal); --title: var(--burgundy); --hall: var(--teal); --muted: #47676a; --line: rgba(6,68,76,.16);
+        --t-card: var(--burgundy); --t-sp: var(--burgundy); --hov: var(--gold);
+        --panel: rgba(6,68,76,.05); --pop: #F7F5EC; --rule: rgba(225,169,62,.6); --chip: rgba(6,68,76,.88); --chip-fg: var(--beige);
+    }
+    body.dark {
+        --bg: var(--teal); --fg: var(--beige); --title: var(--gold); --hall: var(--aqua); --muted: var(--aqua); --line: rgba(234,232,216,.18);
+        --t-card: var(--gold); --t-sp: var(--gold); --hov: var(--beige);
+        --panel: rgba(234,232,216,.06); --pop: #164F56; --chip: rgba(7,24,29,.82); --chip-fg: var(--beige);
+    }
+    body { color-scheme: light; } body.dark { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: 'Tajawal', sans-serif; font-weight: 500; background: var(--bg); color: var(--fg);
+        -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background .35s ease, color .35s ease; }
+    body::before { content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url('images/pattern-teal.svg?v=2');
+        background-size: 80px 80px; opacity: .04; pointer-events: none; z-index: -1; }
+    body.dark::before { background-image: url('images/pattern-beige.svg?v=2'); opacity: .025; }
+    body.noscroll { overflow: hidden; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    i { font-style: italic; }
+    [hidden] { display: none !important; }
+    .ic { width: 1em; height: 1em; display: inline-block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* ===== header (2026-12-16): نفس شريط الموقع الجديد (test.nadimfoundation.org، ND-F/nadim-test-site: views.php + site.css + site.js):
+       أخضر غامق شفاف، اللوجو الكامل، قايمة صفحات الموقع، والدهبى للصفحة المفتوحة. بيصغر شوية لما الصفحة تنزل ويفضل فوق.
+       نقش الهيدر هو هو (NADIM+MIA-icon بنفس المقاس 80px)، بس فاتح علشان يبان على الأخضر ===== */
+    .top { --bar-h: 72px; position: sticky; top: 0; z-index: 30; color: #fff; background: rgba(6,68,76,.9);
+        backdrop-filter: saturate(160%) blur(16px); -webkit-backdrop-filter: saturate(160%) blur(16px);
+        border-bottom: 1px solid rgba(255,255,255,.08); transition: background .3s; }
+    .top.scrolled { background: rgba(6,68,76,.68); }
+    .top::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url('images/NADIM+MIA-icon.svg?v=6'); background-size: 80px auto; background-position: center; opacity: .05; filter: brightness(0) invert(1); pointer-events: none; }
+    .top .in { position: relative; min-height: var(--bar-h); padding: 8px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: min-height .3s, padding .3s; }
+    .top.is-small .in { min-height: 52px; padding-top: 4px; padding-bottom: 4px; }
+    .brands { flex: none; display: flex; align-items: center; gap: 14px; }
+    .brands a { display: inline-flex; align-items: center; line-height: 0; }
+    .site-logo { height: 54px; width: auto; display: block; transition: height .3s; }
+    .mia-logo { height: 44px; width: auto; display: block; filter: brightness(0) invert(.93) sepia(.12); transition: height .3s; } /* لوجو المتحف فاتح على الأخضر */
+    .brands .sep { width: 1px; height: 36px; background: rgba(255,255,255,.25); }
+    .top.is-small .site-logo { height: 38px; } .top.is-small .mia-logo { height: 30px; }
+    .top-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .top-nav .nav-link, .nav-menu-btn { color: rgba(245,245,247,.86); text-decoration: none; font: inherit; font-size: 14.5px; line-height: 1.6; padding: 6px 11px; border-radius: 8px;
+        background: none; border: 0; cursor: pointer; white-space: nowrap; transition: color .2s, background .2s; }
+    .top-nav .nav-link:hover, .nav-menu-btn:hover, .nav-menu.open .nav-menu-btn { color: #fff; background: rgba(255,255,255,.08); }
+    .top-nav .nav-link.is-on, .nav-menu.is-on .nav-menu-btn { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-menu { position: relative; }
+    .nav-menu-btn { display: inline-flex; align-items: center; gap: 7px; }
+    .nav-menu-btn::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); opacity: .7; transition: transform .2s, margin .2s; }
+    .nav-menu-list a { display: flex; align-items: center; gap: 8px; white-space: nowrap; color: rgba(245,245,247,.9); text-decoration: none; font-size: 14.5px; padding: 9px 14px; border-radius: 8px; }
+    .nav-menu-list a:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .nav-menu-list a.is-on { color: var(--gold); }
+    .nav-menu-list a svg { width: 13px; height: 13px; opacity: .7; fill: none; stroke: currentColor; stroke-width: 2; }
+    .top-tools { display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; }
+    .tbtn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3);
+        background: transparent; color: #fff; cursor: pointer; font-size: 14px; font-weight: 800; white-space: nowrap; text-decoration: none; }
+    .tbtn:hover { border-color: var(--gold); color: var(--gold); }
+    .tbtn svg { width: 17px; height: 17px; fill: currentColor; }
+    .tbtn.icon { width: 32px; padding: 0; justify-content: center; }
+    #langBtn { min-width: 80px; justify-content: center; background: var(--gold); border-color: var(--gold); color: #2b0b11; } /* زى زرار اللغة فى الموقع */
+    #langBtn:hover { background: #f0bd5c; color: #2b0b11; }
+    .tbtn.solid { background: var(--beige); color: var(--teal); border-color: var(--beige); }
+    #showBtn { min-width: 152px; justify-content: center; } /* نفس العرض فى اللغتين: الزراير مابتتحركش */
+    .nav-toggle { display: none; background: none; border: 0; padding: 10px; cursor: pointer; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; margin: 5px 0; background: #fff; border-radius: 2px; transition: transform .2s, opacity .2s; }
+    @media (min-width: 1101px) {
+        .nav-menu-list { position: absolute; top: calc(100% + 6px); left: 0; z-index: 60; min-width: 220px; padding: 8px; border-radius: 0 0 12px 12px;
+            background: #06343b; border: 1px solid rgba(255,255,255,.1); border-top: 2px solid var(--gold); box-shadow: 0 18px 40px rgba(0,0,0,.28);
+            visibility: hidden; opacity: 0; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s; }
+        .nav-menu-list[dir="rtl"] { left: auto; right: 0; }
+        .nav-menu.open .nav-menu-list { visibility: visible; opacity: 1; transform: none; }
+        .nav-menu.open .nav-menu-btn::after { transform: rotate(225deg); margin-top: 3px; }
+    }
+    @media (min-width: 1101px) and (hover: hover) { .nav-menu:hover .nav-menu-list { visibility: visible; opacity: 1; transform: none; } }
+    @media (min-width: 1101px) and (max-width: 1360px) {
+        .top .in { padding-left: 18px; padding-right: 18px; }
+        .top-nav .nav-link, .nav-menu-btn { font-size: 13.5px; padding: 6px 7px; }
+        .site-logo { height: 42px; } .mia-logo { height: 34px; }
+    }
+    @media (max-width: 1100px) {
+        .top { --bar-h: 64px; }
+        .top .in { flex-wrap: wrap; padding: 8px 16px; }
+        .site-logo { height: 42px; } .mia-logo { height: 34px; }
+        .top.is-small .site-logo { height: 34px; } .top.is-small .mia-logo { height: 27px; }
+        .nav-toggle { display: block; }
+        .top-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 6px 0 12px; max-height: calc(100vh - var(--bar-h)); overflow: auto; }
+        .top.open .top-nav { display: flex; }
+        .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
+        .top.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .top.open .nav-toggle span:nth-child(2) { opacity: 0; }
+        .top.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        .top-nav .nav-link, .nav-menu-btn { font-size: 16px; padding: 12px 6px; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.08); width: 100%; text-align: left; }
+        .top-nav .nav-link[dir="rtl"], .nav-menu-btn[dir="rtl"] { text-align: right; }
+        .nav-menu-btn { justify-content: space-between; }
+        .nav-menu-list { display: none; padding: 0 12px 8px; }
+        .nav-menu.open .nav-menu-list { display: block; }
+        .nav-menu.open .nav-menu-btn::after { transform: rotate(225deg); margin-top: 3px; }
+        .top-tools { margin: 12px 0 0; }
+    }
+    @media (prefers-reduced-transparency: reduce) { .top, .top.scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--teal); } }
+
+    /* ===== الكتالوج للتحميل (2026-12-16): نفس فكرة مربع "Downloadable Catalogue" فى صفحة Browse The Collection بتاعة الأرشيف
+       (Sh33ar/NDF-Sh3ar-WS، views/mia_collection.ejs + public/css/miacol.css)، جنب العنوان على اليمين بغلاف الكتاب.
+       اللون هنا درجة تانية (--dl) غير الأخضر اللى فى الأرشيف، علشان نقارن بين الاتنين: لتغييره غيّر --dl بس ===== */
+    :root { --dl: var(--teal); --dl-fg: var(--beige); --dl-panel: rgba(6,68,76,.05); --dl-line: rgba(6,68,76,.22); } /* catalogue3: الأخضر الغامق بتاع الأرشيف */
+    body.dark { --dl: var(--aqua); --dl-fg: var(--teal); --dl-panel: rgba(173,202,201,.06); --dl-line: rgba(173,202,201,.35); }
+    .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 32px; align-items: center; }
+    .catdl { display: flex; flex-direction: column; gap: 16px; padding: 18px; margin: 28px 0; border-radius: 6px; background: var(--dl-panel); border: 1px solid var(--dl-line); }
+    .catdl-cover { display: block; line-height: 0; border-radius: 3px; overflow: hidden; box-shadow: 0 12px 26px rgba(7,24,29,.18); }
+    .catdl-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform .5s ease; }
+    a.catdl-cover:hover img { transform: scale(1.03); }
+    .catdl h2 { margin: 0; color: var(--dl); font-size: 1.35rem; font-weight: 800; line-height: 1.3; }
+    .catdl-go { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .catdl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px;
+        border: 1.5px solid var(--dl); color: var(--dl); background: transparent; font-weight: 800; font-size: .95rem; text-decoration: none; text-align: center; }
+    .catdl-btn:hover { background: var(--dl-panel); }
+    .catdl-btn.main { background: var(--dl); color: var(--dl-fg); }
+    .catdl-btn.main:hover { opacity: .9; }
+    .catdl-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .catdl-btn small { font-weight: 500; opacity: .8; font-size: .8rem; }
+    .catdl-soon { margin: 10px 0 0; color: var(--muted); font-size: .98rem; line-height: 1.6; }
+    @media (max-width: 900px) {
+        .head { grid-template-columns: 1fr; gap: 0; padding-bottom: 32px; }
+        .catdl { flex-direction: row; align-items: center; max-width: 560px; width: 100%; margin: 0 auto; }
+        .catdl-cover { flex: 0 0 132px; }
+        .catdl-tx { flex: 1; min-width: 0; }
+    }
+    @media (max-width: 460px) { .catdl { flex-direction: column; } .catdl-cover { flex: none; width: 160px; align-self: center; } }
+
+    .wrap { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== hero: اسم المعرض والمتحف بس، فى النص (مابيتحركش لما اللغة تتغير) ===== */
+    .hero { text-align: center; padding: 54px 0 40px; }
+    .hero h1 { margin: 0; font-weight: 900; font-size: clamp(2.5rem, 5.6vw, 4.8rem); line-height: 1.12; color: var(--title); }
+    .hero .kick { margin: 14px 0 0; font-weight: 800; font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.45; }
+    .hero .hr { width: 56px; border: 0; border-top: 3px solid var(--rule); margin: 22px auto 18px; }
+    .hero .lead { margin: 0; font-size: clamp(1rem, 1.4vw, 1.16rem); line-height: 1.75; color: var(--muted); }
+
+    /* ===== stats: كل مربع كلامه فى النص، فمابيتحركش لما اللغة تتغير ===== */
+    .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .stats li { display: flex; }
+    .stat { width: 100%; background: var(--panel); border: 1px solid transparent; border-radius: 4px; padding: 16px 12px 14px; min-height: 150px;
+        display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; cursor: pointer; transition: border-color .2s ease; }
+    .stat:hover { border-color: var(--line); }
+    .stat.on { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+    .stat .ic { font-size: 24px; color: var(--gold); margin-bottom: 10px; }
+    .stat b { font-weight: 900; font-size: clamp(1.9rem, 2.7vw, 2.7rem); line-height: 1; }
+    .stat span { font-weight: 800; font-size: .95rem; line-height: 1.3; }
+    .stat small { font-size: .8rem; color: var(--muted); line-height: 1.45; }
+
+    /* ===== filters: البحث + قايمتين بتنزلوا جنبه (زى السلايسر) ===== */
+    .bar { position: relative; z-index: 20; background: var(--bg); margin: 32px -24px 0; padding: 14px 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .35s ease; }
+    .row1 { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .search { flex: 1 1 280px; position: relative; }
+    .search input { width: 100%; height: 46px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+        font: inherit; font-size: 1rem; padding-top: 0; padding-bottom: 0; padding-inline-start: 46px; padding-inline-end: 18px; }
+    .search .ic { position: absolute; top: 14px; inset-inline-start: 16px; font-size: 18px; color: var(--muted); pointer-events: none; }
+    .search input::placeholder { color: var(--muted); opacity: .85; }
+    .dd { position: relative; flex: 0 0 200px; } /* عرض ثابت: البحث مابيتحركش لما الاختيار أو اللغة تتغير */
+    .dd-btn { height: 46px; display: inline-flex; align-items: center; gap: 10px; padding: 0 16px 0 18px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--panel); color: var(--fg); cursor: pointer; font-size: .95rem; white-space: nowrap; width: 100%; justify-content: space-between; }
+    .dd-btn:hover { border-color: var(--fg); }
+    .dd-btn .dt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .dd-btn .dl { color: var(--muted); font-weight: 800; }
+    .dd-btn .dv { font-weight: 900; }
+    .dd-btn .chev { width: 16px; height: 16px; flex-shrink: 0; transition: transform .2s ease; }
+    .dd.open .dd-btn .chev { transform: rotate(180deg); }
+    .dd.on .dd-btn { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); } /* فيه اختيار غير "الكل" */
+    .dd-list { position: absolute; top: calc(100% + 6px); right: 0; z-index: 40; min-width: 100%; width: max-content; max-width: calc(100vw - 28px);
+        max-height: min(440px, 62vh); overflow-y: auto; margin: 0; padding: 6px; list-style: none; background: var(--pop); color: var(--fg);
+        border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 16px 36px rgba(7,24,29,.2); }
+    .dd-list li { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 40px; padding: 0 12px; border-radius: 6px;
+        cursor: pointer; font-weight: 800; font-size: .93rem; white-space: nowrap; }
+    .dd-list li em { font-style: normal; font-weight: 500; opacity: .7; }
+    .dd-list li:hover { background: var(--panel); }
+    .dd-list li:focus { outline: none; } .dd-list li:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+    .dd-list li.sel { background: var(--panel); font-weight: 900; }
+    .dd-list li.sel .o::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-inline-start: 9px; vertical-align: middle; }
+    .dd-list li[aria-disabled="true"] { opacity: .4; cursor: default; background: none; }
+    .linkbtn { background: none; border: 0; padding: 0; cursor: pointer; color: var(--fg); font-weight: 800; border-bottom: 2px solid var(--gold); }
+
+    /* ===== groups: only when a box shows the pieces by hall or by period ===== */
+    .sec { padding-top: 40px; }
+    .sec + .sec { margin-top: 18px; border-top: 1px solid var(--line); }
+    .sec-h { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .sec-h h3 { margin: 0; font-weight: 900; color: var(--fg); font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.25; }
+    .sec-h .n { font-weight: 800; color: var(--muted); font-size: .98rem; }
+    .sec .hr { width: 40px; border: 0; border-top: 2px solid var(--rule); margin: 14px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(222px, 1fr)); gap: 38px 24px; padding: 30px 0 8px; }
+    #grid { padding-bottom: 70px; }
+
+    /* ===== card: نفس ترتيب معلومات صفحة القطعة ===== */
+    .card { display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; min-width: 0; }
+    .card .ph { position: relative; aspect-ratio: 1; background: var(--panel); border-radius: 3px; display: flex; align-items: center; justify-content: center; padding: 8%; overflow: hidden; }
+    .card .ph > img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; transition: transform .5s ease; }
+    .mos { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; width: 100%; height: 100%; }
+    .mos.n1 { grid-template-columns: 1fr; } .mos.n2 { grid-template-rows: 1fr; }
+    .mos span { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; }
+    .mos img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    @media (hover: hover) {
+        .card .ph > img, .mos img { filter: drop-shadow(0 10px 12px rgba(6,68,76,.16)); }
+        body.dark .card .ph > img, body.dark .mos img { filter: drop-shadow(0 10px 14px rgba(0,0,0,.35)); }
+        /* الصورة على طبقة لوحدها من الأول، فالتكبير بيبدأ ناعم من غير رعشة
+           (الرعشة كانت من إن المتصفح بيعمل الطبقة دى لحظة ما الماوس يدخل، ويرجّعها لما التكبير يخلص) */
+        .card .ph > img, .mos { will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+        .card .chs, .card .star { will-change: transform; } /* اللى فوق الصورة (عدد الصور والنجمة) على طبقة من الأول برضو */
+        .card:hover .ph > img, .card:hover .mos { transform: scale(1.045); }
+        .mos { transition: transform .5s ease; }
+        .card:hover .t { text-decoration: underline; text-decoration-color: var(--hov); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+    }
+    .chs { position: absolute; bottom: 9px; left: 9px; display: flex; gap: 4px; flex-wrap: wrap; max-width: calc(100% - 18px); }
+    .ch { display: inline-flex; align-items: center; gap: 4px; background: var(--chip); color: var(--chip-fg); font-weight: 800; font-size: .74rem; line-height: 1;
+        padding: 5px 8px 4px; border-radius: 3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ch .ic { font-size: 12px; }
+    .ch.hl { background: var(--gold); color: var(--midnight); }
+    .card .tx { padding: 15px 2px 0; display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .card .t { font-weight: 900; color: var(--t-card); font-size: 1.07rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+    .card .rl { width: 32px; border-top: 2px solid var(--rule); margin: 11px 0 9px; flex-shrink: 0; }
+    .card .ln { display: flex; gap: 7px; align-items: flex-start; font-size: .86rem; line-height: 1.55; opacity: .92; margin-top: 3px; }
+    .card .ln .ic { font-size: 14px; margin-top: 3px; opacity: .6; }
+    .card .ln span { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; }
+    .card .ln.dt span { display: block; overflow: visible; } /* التاريخ يظهر كامل دايمًا */
+    .card .ft { margin-top: auto; padding-top: 11px; display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+    .card .hall { font-weight: 800; font-size: .92rem; color: var(--hall); }
+    .card .inv { font-weight: 900; font-size: .8rem; color: var(--hall); direction: ltr; unicode-bidi: isolate; }
+    .noimg { color: var(--muted); font-size: .85rem; text-align: center; }
+    .empty { text-align: center; padding: 60px 0; font-size: 1.05rem; }
+    .empty p { margin: 0 0 14px; }
+    #loader { padding: 80px 0; text-align: center; color: var(--muted); }
+
+    /* القطعة اللى نصها غير نص الكتالوج المطبوع: نجمة صغيرة فى ركن الصورة (العنوان بنفس لون باقى القطع) */
+    .star { position: absolute; top: 12px; right: 12px; z-index: 2; width: 18px; height: 18px; color: var(--t-sp); line-height: 0; }
+    .star svg { width: 100%; height: 100%; display: block; fill: currentColor; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
+
+    /* ===== اللغة: الصفحة ثابتة على ترتيب الإنجليزى فى اللغتين (مابتتقلبش).
+       كل حاجة فى مكانها، والكلام بس اللى بيتغير اتجاهه جوه مكانه ===== */
+    body.lang-ar .tx, body.lang-ar .stat, body.lang-ar .hero, body.lang-ar .search, body.lang-ar .dd-btn, body.lang-ar .dd-list,
+    body.lang-ar .tbtn, body.lang-ar .xbtn, body.lang-ar .empty, body.lang-ar #loader { direction: rtl; }
+    body.lang-ar .sec-h { direction: rtl; justify-content: flex-end; }
+
+    /* footer: تمهيد المعرض وتواصل معنا، وتحتهم حقوق الملكية زى صفحة القطعة */
+    footer { border-top: 1px solid var(--line); padding: 34px 0 44px; text-align: center; }
+    footer .flinks { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 30px; font-size: .95rem; }
+    footer a { color: var(--fg); font-weight: 800; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+    footer a:hover { border-bottom-color: var(--gold); }
+    footer .copy { margin: 28px 0 0; font-size: 13px; opacity: .4; }
+
+    /* ===== museum screen (?screen=1): the piece page opens on top, so the screen never gets stuck on it ===== */
+    .frame { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 60; background: var(--beige); }
+    .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .xbtn { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 61; height: 54px; padding: 0 22px; border-radius: 999px; border: 0;
+        background: var(--teal); color: var(--beige); cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; box-shadow: 0 6px 22px rgba(7,24,29,.3); }
+    .xbtn svg { width: 20px; height: 20px; }
+
+    /* ===== screen mode (شاشة المتحف) ===== */
+    .show { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 90; background: var(--teal); color: var(--beige); overflow: hidden; direction: ltr; }
+    .show::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url('images/pattern-beige.svg?v=2'); background-size: 90px 90px; opacity: .03; }
+    .show.nocur, .show.nocur * { cursor: none; }
+    .slide { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); opacity: 0; transition: opacity 1.2s ease; }
+    .slide.in { opacity: 1; }
+    .s-media { position: relative; display: flex; align-items: center; justify-content: center; padding: 6vh 3vw 6vh 4vw; min-height: 0; }
+    .s-media img.one { max-width: 100%; max-height: 86vh; object-fit: contain; filter: drop-shadow(0 18px 40px rgba(0,0,0,.28)); transform: scale(1); transition: transform 16s linear; }
+    .slide.in .s-media img.one { transform: scale(1.045); }
+    .mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2vw; width: 100%; max-height: 86vh; }
+    .mosaic div { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+    .mosaic img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(0,0,0,.25)); }
+    .s-text { display: flex; flex-direction: column; justify-content: center; gap: 3.2vh; padding: 9vh 4vw 13vh 1vw; min-height: 0; }
+    .s-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6vw; }
+    .s-col h2 { margin: 0; font-weight: 900; font-size: clamp(1.5rem, 2.35vw, 3rem); line-height: 1.18; color: var(--gold); }
+    .s-col .s-from { margin: 1.4vh 0 0; font-size: clamp(.95rem, 1.15vw, 1.4rem); line-height: 1.45; color: var(--beige); }
+    .s-col .s-date { margin: .8vh 0 0; font-size: clamp(.85rem, .98vw, 1.2rem); line-height: 1.45; color: var(--aqua); }
+    .s-col .s-ex { margin: 2vh 0 0; font-size: clamp(.85rem, .98vw, 1.2rem); line-height: 1.7; color: var(--beige); opacity: .92; }
+    .s-col[dir=rtl] { text-align: right; } .s-col[dir=ltr] { text-align: left; }
+    .s-foot { display: flex; align-items: center; gap: 1.6vw; padding-top: 2.6vh; border-top: 1px solid rgba(234,232,216,.22); }
+    .s-qr { width: clamp(110px, 9.2vw, 190px); height: clamp(110px, 9.2vw, 190px); background: var(--beige); border-radius: 8px; padding: .55vw; flex-shrink: 0; }
+    .s-qr svg { width: 100%; height: 100%; display: block; }
+    .s-scan { font-size: clamp(.9rem, 1.05vw, 1.3rem); line-height: 1.55; }
+    .s-scan .ar { direction: rtl; text-align: left; font-weight: 800; }
+    .s-scan .u { color: var(--gold); font-weight: 800; margin-top: .6vh; }
+    .s-scan .h { color: var(--aqua); margin-top: .4vh; }
+    .s-brand { position: absolute; top: 2.4vh; left: 2vw; z-index: 3; display: flex; gap: 10px; align-items: center; background: var(--beige); border-radius: 6px; padding: 8px 12px; }
+    .s-brand img { height: clamp(34px, 3.3vw, 62px); width: auto; display: block; }
+    .s-count { position: absolute; top: 3.4vh; right: 2.4vw; z-index: 3; font-weight: 800; color: var(--aqua); font-size: clamp(.9rem, 1vw, 1.2rem); font-variant-numeric: tabular-nums; }
+    .s-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(234,232,216,.12); z-index: 3; }
+    .s-prog i { display: block; height: 100%; width: 0; background: var(--gold); }
+    .s-prog i.run { animation: prog var(--dur, 14s) linear forwards; }
+    @keyframes prog { from { width: 0; } to { width: 100%; } }
+    .s-hint { position: absolute; bottom: 3vh; left: 50%; transform: translateX(-50%); z-index: 3; background: rgba(7,24,29,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+        padding: 8px 16px; border-radius: 999px; font-size: .95rem; transition: opacity .8s ease; white-space: nowrap; }
+    .s-hint.off { opacity: 0; }
+    @media (orientation: portrait) {
+        .slide { grid-template-columns: 1fr; grid-template-rows: minmax(0, 52fr) minmax(0, 48fr); }
+        .s-media { padding: 11vh 6vw 2vh; } .s-media img.one { max-height: 42vh; }
+        .s-text { padding: 2vh 6vw 7vh; justify-content: flex-start; }
+        .s-col h2 { font-size: clamp(1.4rem, 3.6vw, 3rem); } .s-col .s-from, .s-col .s-ex, .s-scan { font-size: clamp(.9rem, 1.9vw, 1.5rem); }
+        .s-qr { width: clamp(110px, 17vw, 220px); height: clamp(110px, 17vw, 220px); }
+    }
+
+    /* ===== responsive ===== */
+    @media (max-width: 1200px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 860px) { .hero { padding: 34px 0 28px; } }
+    @media (max-width: 720px) {
+        .wrap { padding: 0 14px; }
+        .tbtn .lbl { display: none; } .tbtn.solid { width: 32px; padding: 0; justify-content: center; } #showBtn { min-width: 0; }
+        .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .stat { min-height: 128px; padding: 12px; }
+        .bar { margin: 24px -14px 0; padding: 10px 14px; }
+        .row1 { gap: 8px; }
+        .search { flex-basis: 100%; }
+        .dd { flex: 1 1 0; min-width: 0; }
+        .dd-btn { height: 42px; padding: 0 12px 0 14px; font-size: .9rem; }
+        .dd-list { left: 0; right: 0; width: auto; max-width: none; }
+        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+        .card .t { font-size: .96rem; }
+        .card .ln { font-size: .8rem; }
+        .star { top: 9px; right: 9px; width: 15px; height: 15px; }
+    }
+    /* the filter bar stays on top only where there is room for it (desktop, museum screen) */
+    @media (min-width: 1000px) and (min-height: 820px) { .bar { position: sticky; top: var(--top-h, 73px); } }
+    @media (min-width: 1800px) { .grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+        .slide.in .s-media img.one { transform: none; }
+    }
+</style>
+</head>
+<body>
+<script>
+    // الصفحة بتفتح على الثيم الفاتح دايمًا، إلا لو الزائر نفسه اختار الليلى قبل كده (nadim_theme). إعداد الجهاز مابيغيرش حاجة
+    (function () {
+        var s = null; try { s = localStorage.getItem('nadim_theme'); } catch (e) {}
+        if (s === 'dark') document.body.classList.add('dark');
+    })();
+</script>
+
+<header class="top" id="top">
+    <div class="in">
+        <div class="brands">
+            <a id="brandLink" href="https://test.nadimfoundation.org/"><img class="site-logo" src="images/logo-nadim-full-light.png" width="186" height="54" alt="NADIM Foundation"></a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="https://www.miaegypt.org/ar-eg/museum/collection/Collection" target="_blank" rel="noopener"><img class="mia-logo" src="images/logo-mia-web.webp" alt="Museum of Islamic Art, Cairo"></a>
+        </div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="topNav"><span></span><span></span><span></span></button>
+        <nav class="top-nav" id="topNav">
+            <div class="nav-links" id="navLinks"></div>
+            <span class="top-tools">
+                <button class="tbtn" id="langBtn" type="button">English</button>
+                <button class="tbtn icon" id="themeBtn" type="button"></button>
+                <!-- عرض الشاشة متخبّى لحد ما يتصلح (2026-12-14): شيل hidden علشان يرجع. رابط شاشة المتحف ?screen=1 شغال زى ما هو -->
+                <button class="tbtn solid" id="showBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm6 1.5 5 3-5 3v-6z"/></svg><span class="lbl" id="showLbl"></span></button>
+            </span>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+    <div class="head">
+        <section class="hero">
+            <h1 id="hTitle"></h1>
+            <p class="kick" id="hKick"></p>
+            <hr class="hr">
+            <p class="lead" id="hLead"></p>
+        </section>
+        <aside class="catdl" id="download">
+            <span class="catdl-cover" id="dlCover"><img src="phone/Preface.webp" width="1200" height="1200" alt="" id="dlImg" onerror="this.parentNode.hidden=true"></span>
+            <div class="catdl-tx">
+                <h2 dir="ltr">Downloadable Catalogue</h2>
+                <div class="catdl-go" id="dlGo" hidden></div>
+                <p class="catdl-soon" id="dlSoon"></p>
+            </div>
+        </aside>
+    </div>
+
+    <ul class="stats" id="stats" aria-live="polite"></ul>
+
+    <div class="bar" id="bar">
+        <div class="row1">
+            <div class="search">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+                <input id="q" type="search" autocomplete="off" enterkeyhint="search">
+            </div>
+            <div class="dd" id="ddType"></div>
+            <div class="dd" id="ddPer"></div>
+        </div>
+    </div>
+
+    <div id="loader"></div>
+    <div id="grid"></div>
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="flinks"><a href="/Preface" id="fPref" target="_blank" rel="noopener"></a><a href="https://qr.nadimfoundation.org/" id="fContact" target="_blank" rel="noopener"></a></div>
+        <p class="copy">Nadim Foundation ©® 2026</p>
+    </div>
+</footer>
+
+<div class="frame" id="frame" hidden><iframe id="frameIf" title=""></iframe><button class="xbtn" id="frameClose" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span id="frameLbl"></span></button></div>
+
+<div class="show" id="show" hidden>
+    <div class="s-brand"><img src="images/logo-v-teal-tight.svg" alt="NADIM Foundation"><img src="images/logo-mia-web.webp" alt="Museum of Islamic Art, Cairo"></div>
+    <div class="s-count" id="sCount"></div>
+    <div id="slides"></div>
+    <div class="s-hint" id="sHint">المس الشاشة للخروج &nbsp;|&nbsp; Touch the screen to exit</div>
+    <div class="s-prog"><i id="sProg"></i></div>
+</div>
+
+<script>
+(function () {
+    "use strict";
+    const SITE = "https://mia.nadimfoundation.org/";
+    const SHOW_MS = 14000;            // مدة كل قطعة فى وضع الشاشة
+    const KIOSK_IDLE_MS = 90000;      // ?screen=1: بعد دقيقة ونص من غير لمس، العرض يرجع لوحده
+
+    // القطع اللى نصها على الموقع غير نص الكتالوج المطبوع (عليها نجمة صغيرة؛ عنوانها بنفس لون الباقى).
+    // اتحسبت يوم 2026-12-14 بمقارنة النص المعروض بنص الكتالوج (catalogue-import/mia-catalogue-rows.csv):
+    // 1 2 3 4 5 6 8 gw gn. أى قطعة جديدة بنص خاص: ضيف رقمها هنا.
+    // وكمان أى قطعة desc_ بتاعها فاضى وليها dsc_ مكتوب بتتحسب لوحدها (القطع المستوردة من الكتالوج نصها فى desc_ دايمًا).
+    const SPECIAL_IDS = ["1", "2", "3", "4", "5", "6", "8", "gw", "gn"];
+
+    // العصور بالترتيب الزمنى. الكلمة لازم تكون مكتوبة فى date_en (مفيش تخمين).
+    const PERIODS = [
+        ["byz", /\bbyzantine\b/i, "بيزنطى", "Byzantine"],
+        ["umy", /\bumayyad\b/i, "أموى", "Umayyad"],
+        ["abb", /\babbasid\b/i, "عباسى", "Abbasid"],
+        ["tul", /\btulunid\b/i, "طولونى", "Tulunid"],
+        ["ikh", /\bikhshidid\b/i, "إخشيدى", "Ikhshidid"],
+        ["fat", /\bfatimid\b/i, "فاطمى", "Fatimid"],
+        ["ayy", /\bayyubid\b/i, "أيوبى", "Ayyubid"],
+        ["mam", /\bmamluk\b/i, "مملوكى", "Mamluk"],
+        ["ott", /\bottoman\b/i, "عثمانى", "Ottoman"],
+        ["khe", /\bkhedival\b/i, "خديوى", "Khedival"]
+    ];
+
+    // الأعداد بالعربى صح: 1 قطعة واحدة، 2 قطعتان، 3-10 قطع، 11-99 قطعة، 100 قطعة (قواعد Intl.PluralRules)
+    const T = {
+        ar: {
+            doc: "كتالوج من حياة التحفة | From the Life of an Artefact: Catalogue",
+            title: "من حياة التحفة", kick: "كتالوج المعرض: كل القطع بصورها ونصوصها",
+            lead: "مؤسسة نديم فى متحف الفن الإسلامى بالقاهرة",
+            pref: "اقرأ تمهيد المعرض",
+            other: "English", show: "عرض الشاشة", dark: "الوضع الليلى", light: "الوضع النهارى",
+            st: {
+                pieces: { one: "قطعة فى الكتالوج", two: "قطعتان فى الكتالوج", few: "قطع فى الكتالوج", other: "قطعة فى الكتالوج" }, piecesS: "منها {combs}",
+                qr: { one: "صفحة لها كود QR", two: "صفحتان لهما كود QR", few: "صفحات لها كود QR", other: "صفحة لها كود QR" }, qrS: "منها {n} لمجموعات الأمشاط",
+                photos: { one: "صورة", two: "صورتان", few: "صور", other: "صورة" }, photosS: "للقطع والأمشاط",
+                vids: { one: "فيديو", two: "فيديوهان", few: "فيديوهات", other: "فيديو" }, vidsS: "فى {pages}",
+                halls: { one: "قاعة عرض", two: "قاعتا عرض", few: "قاعات عرض", other: "قاعة عرض" }, hallsS: "من {a} إلى {b}", hallS1: "قاعة {a}",
+                per: { one: "عصر تاريخى", two: "عصران تاريخيان", few: "عصور تاريخية", many: "عصرًا تاريخيًا", other: "عصر تاريخى" }, perS: "من ال{a} إلى ال{b}",
+                words: { one: "كلمة", two: "كلمتان", few: "كلمات", other: "كلمة" }, wordsAr: "{n} بالعربية", wordsEn: "{n} بالإنجليزية"
+            },
+            n: {
+                piece: { one: "قطعة واحدة", two: "قطعتان", few: "{n} قطع", many: "{n} قطعة", other: "{n} قطعة" },
+                comb: { one: "مشط واحد", two: "مشطان", few: "{n} أمشاط", many: "{n} مشطًا", other: "{n} مشط" },
+                group: { one: "مجموعة واحدة", two: "مجموعتان", few: "{n} مجموعات", many: "{n} مجموعة", other: "{n} مجموعة" },
+                photo: { one: "صورة واحدة", two: "صورتان", few: "{n} صور", many: "{n} صورة", other: "{n} صورة" },
+                video: { one: "فيديو واحد", two: "فيديوهان", few: "{n} فيديوهات", many: "{n} فيديو", other: "{n} فيديو" },
+                word: { one: "كلمة واحدة", two: "كلمتان", few: "{n} كلمات", many: "{n} كلمة", other: "{n} كلمة" },
+                page: { one: "صفحة واحدة", two: "صفحتان", few: "{n} صفحات", many: "{n} صفحة", other: "{n} صفحة" }
+            },
+            search: "ابحث باسم القطعة أو رقم الجرد أو المادة أو المكان", searchS: "ابحث بالاسم أو رقم الجرد",
+            typeL: "القطع", types: { all: "الكل", vid: "فيها فيديو", comb: "الأمشاط" },
+            per: "العصر", allPer: "الكل",
+            clear: "مسح الفلاتر", empty: "لا توجد قطع تطابق هذا البحث.",
+            noImg: "بدون صورة", loading: "جارٍ تحميل الكتالوج...", err: "تعذّر تحميل البيانات. أعد تحميل الصفحة.",
+            spTip: "نصها هنا غير نص الكتالوج المطبوع",
+            noPer: "بدون عصر مذكور", noHall: "بدون قاعة",
+            back: "رجوع للكتالوج", watch: "فيها فيديو", photosT: "عدد الصور", contact: "تواصل معنا",
+            menu: "القائمة", home: "مؤسسة نديم، الرئيسية",
+            cover: "غلاف كتالوج من حياة التحفة", dlPdf: "تحميل الكتالوج", dlBook: "تصفّح الكتالوج المطبوع",
+            dlSoon: "الكتالوج هيكون متاح للتحميل هنا قريب."
+        },
+        en: {
+            doc: "From the Life of an Artefact: Catalogue | كتالوج من حياة التحفة",
+            title: "From the Life of an Artefact", kick: "The exhibition catalogue: every piece, with its photographs and texts",
+            lead: "NADIM Foundation at the Museum of Islamic Art, Cairo",
+            pref: "Read the exhibition preface",
+            other: "العربية", show: "Screen mode", dark: "Dark mode", light: "Light mode",
+            st: {
+                pieces: { one: "piece in the catalogue", other: "pieces in the catalogue" }, piecesS: "including {combs}",
+                qr: { one: "page with a QR code", other: "pages with a QR code" }, qrS: "{n} of them for the comb groups",
+                photos: { one: "photograph", other: "photographs" }, photosS: "of the pieces and combs",
+                vids: { one: "video", other: "videos" }, vidsS: "on {pages}",
+                halls: { one: "exhibition hall", other: "exhibition halls" }, hallsS: "from {a} to {b}", hallS1: "Hall {a}",
+                per: { one: "historical period", other: "historical periods" }, perS: "from {a} to {b}",
+                words: { one: "word", other: "words" }, wordsAr: "{n} in Arabic", wordsEn: "{n} in English"
+            },
+            n: {
+                piece: { one: "{n} piece", other: "{n} pieces" }, comb: { one: "{n} comb", other: "{n} combs" }, group: { one: "{n} group", other: "{n} groups" },
+                photo: { one: "{n} photo", other: "{n} photos" }, video: { one: "{n} video", other: "{n} videos" }, word: { one: "{n} word", other: "{n} words" },
+                page: { one: "{n} page", other: "{n} pages" }
+            },
+            search: "Search by name, inventory number, material or place", searchS: "Search by name or inventory number",
+            typeL: "Pieces", types: { all: "All", vid: "With video", comb: "Combs" },
+            per: "Period", allPer: "All",
+            clear: "Clear filters", empty: "No pieces match this search.",
+            noImg: "No photo", loading: "Loading the catalogue...", err: "The data could not be loaded. Reload the page.",
+            spTip: "Its text here differs from the printed catalogue",
+            noPer: "No period stated", noHall: "No hall",
+            back: "Back to the catalogue", watch: "With video", photosT: "Photographs", contact: "Contact us",
+            menu: "Menu", home: "NADIM Foundation, home",
+            cover: "Cover of the From the Life of an Artefact catalogue", dlPdf: "Download the catalogue", dlBook: "Read the printed catalogue",
+            dlSoon: "The catalogue will be available to download here soon."
+        }
+    };
+
+    // ===== icons (خط رفيع، بياخد لون الكلام) =====
+    const svg = (d, cls) => `<svg class="ic${cls ? " " + cls : ""}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const ICON = {
+        vase: svg('<path d="M9 3h6"/><path d="M10 3v3.4C7.4 7.6 5.6 10.2 5.6 13.4c0 4.1 2.8 7.1 6.4 7.6 3.6-.5 6.4-3.5 6.4-7.6 0-3.2-1.8-5.8-4.4-7V3"/>'),
+        qr: svg('<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 19.5h.01M19.5 14h.01"/>'),
+        pen: svg('<path d="M4 20l1-4.2L15.6 5.2a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.2 19 4 20z"/><path d="M13.8 7l3.2 3.2"/>'),
+        cam: svg('<path d="M4.5 8h3l1.6-2.2h5.8L16.5 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-8A1.5 1.5 0 0 1 4.5 8z"/><circle cx="12" cy="13.2" r="3.4"/>'),
+        play: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.2 9.2l4.8 2.8-4.8 2.8z"/>'),
+        arch: svg('<path d="M5 21V10.5a7 7 0 0 1 14 0V21"/><path d="M9.2 21v-7.5a2.8 2.8 0 0 1 5.6 0V21"/><path d="M3 21h18"/>'),
+        glass: svg('<path d="M6.5 3h11M6.5 21h11"/><path d="M8 3c0 4.5 8 5 8 9s-8 4.5-8 9"/><path d="M16 3c0 4.5-8 5-8 9s8 4.5 8 9"/>'),
+        book: svg('<path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8V19c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z"/><path d="M12 6.3V19.8"/>'),
+        pin: svg('<path d="M12 21s-6.2-5.4-6.2-10.3a6.2 6.2 0 0 1 12.4 0C18.2 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.2"/>'),
+        layers: svg('<path d="M12 3.5 3.5 8 12 12.5 20.5 8z"/><path d="M3.5 12 12 16.5 20.5 12"/><path d="M3.5 16 12 20.5 20.5 16"/>'),
+        ruler: svg('<path d="M3.5 16.5 16.5 3.5l4 4-13 13z"/><path d="M7.5 12.5l1.8 1.8M10.5 9.5l1.8 1.8M13.5 6.5l1.8 1.8"/>'),
+        boxes: svg('<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/>')
+    };
+    // نجمة صغيرة على القطعة اللى نصها غير نص الكتالوج المطبوع (لونها من --t-sp)
+    const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+
+    // ===== helpers =====
+    const $ = id => document.getElementById(id);
+    const L = v => String(v == null ? "" : v).trim();
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    // tags typed in the sheet, same ones c.html shows: <i> <b>, <span style="font-size:..em"> (bibliography), <a href="https://...">
+    const escI = s => esc(s)
+        .replace(/&lt;(\/?)(i|b|em|strong)&gt;/gi, (m, c, g) => "<" + c + g.toLowerCase() + ">")
+        .replace(/&lt;span style=&quot;font-size:\s*([\d.]+)em;?&quot;&gt;/gi, (m, n) => `<span style="font-size:${Math.min(2, Math.max(.5, +n))}em">`)
+        .replace(/&lt;\/span&gt;/gi, "</span>")
+        .replace(/&lt;a href=&quot;(https?:\/\/(?:(?!&quot;)\S)+)&quot;(?:(?!&gt;).)*&gt;/gi, (m, u) => `<a href="${u}" target="_blank" rel="noopener">`)
+        .replace(/&lt;\/a&gt;/gi, "</a>");
+    const strip = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => o[k] != null ? o[k] : m);
+    const params = new URLSearchParams(location.search);
+    const KIOSK = params.get("screen") === "1";
+    const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lang = "ar";
+    try { lang = localStorage.getItem("nadim_lang") || ((navigator.language || "").startsWith("ar") ? "ar" : "en"); } catch (e) {}
+    if (params.get("lang") === "en" || params.get("lang") === "ar") lang = params.get("lang");
+    const t = () => T[lang];
+    const other = () => lang === "ar" ? "en" : "ar";
+    const num = n => Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-US");
+    const PR = {};
+    function plural(forms, n, lg) {
+        const l = (lg || lang) === "ar" ? "ar" : "en";
+        if (!PR[l]) { try { PR[l] = new Intl.PluralRules(l); } catch (e) { PR[l] = { select: x => x === 1 ? "one" : "other" }; } }
+        const c = PR[l].select(n);
+        return forms[c] != null ? forms[c] : forms.other;
+    }
+    const pn = (forms, n) => fmt(plural(forms, n), { n: num(n) });
+    // text in the current language, else the other one (with its language so the direction is right)
+    function fld(a, k) {
+        const v = L(a[k + "_" + lang]); if (v) return { v: v, l: lang };
+        const o = L(a[k + "_" + other()]); return { v: o, l: o ? other() : lang };
+    }
+    function langAttr(x) { return x.l !== lang ? ` lang="${x.l}" dir="${x.l === "ar" ? "rtl" : "ltr"}"` : ""; }
+    // search: one shape for Arabic letters and digits, so "١٠٦٥" = "1065" and "أمشاط" = "امشاط"
+    function norm(s) {
+        return String(s || "").toLowerCase().replace(/<[^>]+>/g, " ")
+            .replace(/[ً-ْٰـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+            .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632)).replace(/[’‘'`ʿʾ]/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    // ===== photos: same rules as c.html (only photos listed in data/files.json are shown) =====
+    let FILES = {}, FILES_OK = false;
+    function slotLetter(n) { return n === 1 ? "" : n <= 26 ? String.fromCharCode(96 + n) : "a" + String.fromCharCode(96 + n - 26); }
+    function slotCount(a) {
+        let n = 5;
+        Object.keys(a || {}).forEach(k => { const m = k.match(/^(?:image|info_(?:en|ar)|dsc_(?:en|ar))(\d+)$/); if (m) n = Math.max(n, +m[1]); });
+        return n;
+    }
+    function findFile(base) {
+        for (const e of [".webp", ".png", ".jpg", ".jpeg"]) if (FILES[base + e]) return base + e;
+        return null;
+    }
+    function phone(p) { const fi = FILES[p]; return fi && fi[3] ? "phone/" + p.replace(/^images\//, "").replace(/\.[^.]+$/, ".webp") + "?v=" + fi[2] : p; }
+    function thumb(p) { const fi = FILES[p]; return fi && fi[4] ? "thumb/" + p.replace(/^images\//, "").replace(/\.[^.]+$/, ".webp") + "?v=" + fi[2] : phone(p); }
+    function full(p) { const fi = FILES[p]; return fi ? p + "?v=" + fi[2] : p; }
+    function wh(p) { const fi = FILES[p]; return fi ? ` width="${fi[0]}" height="${fi[1]}"` : ""; }
+    function parseMedia(raw) {
+        let v = L(raw); if (!v) return null;
+        let slot = -1; const fc = v.charAt(0);
+        if (fc >= "a" && fc <= "z" && v.length > 1 && (v.charAt(1) === "h" || v.charAt(1) === "<")) { slot = fc.charCodeAt(0) - 97; v = v.slice(1); }
+        const m = v.match(/src=["']([^"']+)["']/); if (m) v = m[1];
+        const y = v.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|watch\?v=|shorts\/))([\w-]{6,})/);
+        return { slot: slot, url: v, yt: y ? y[1] : "" };
+    }
+    const invText = inv => L(inv).replace(/^Inv\.?\s*no\.?\s*/i, "");
+    const normInv = inv => invText(inv).replace(/\//g, "-");
+    const words = s => { s = strip(s); return s ? s.split(" ").length : 0; };
+    const periodsOf = d => PERIODS.filter(p => p[1].test(L(d))).map(p => p[0]);
+    // كل رقم جرد = قطعة: "4132, 4133" = 2، "467/1-2" = 2، "3555/1-5" = 5، "8367/2" = 1
+    function objectCount(inv) {
+        const s = invText(inv); if (!s) return 1;
+        const n = s.split(/\s*[,;،]\s*|\s+(?:and|&|و)\s+/).filter(Boolean).reduce((sum, part) => {
+            const m = part.match(/^(\d+)\/(\d+)\s*-\s*(\d+)$/);
+            return sum + (m && +m[3] >= +m[2] ? +m[3] - +m[2] + 1 : 1);
+        }, 0);
+        return n || 1;
+    }
+    // أرقام الكتالوج المطبوع (عمود catalogue_no): "7, 8" = 2، "51-55" = 5، "MIA.A.6" = ولا رقم (مش فى الكتالوج المطبوع)
+    function catNums(v) {
+        const out = [];
+        L(v).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).split(/\s*[,;،]\s*|\s+(?:and|&|و)\s+/).forEach(p => {
+            const m = p.match(/^(\d+)\s*-\s*(\d+)$/);
+            if (m && +m[2] >= +m[1] && +m[2] - +m[1] < 50) { for (let k = +m[1]; k <= +m[2]; k++) out.push(k); }
+            else if (/^\d+$/.test(p)) out.push(+p);
+        });
+        return out;
+    }
+    // فيه أرقام كتالوج للقطع فى البيانات؟ (السكريبت لازم يصدّر catalogue_no)
+    // لو موجودة: القطعة = رقم فى الكتالوج المطبوع، واللى مالهاش رقم (gw وgn) صفحة بس ومش داخلة فى العدد.
+    // لو مش موجودة: كل رقم جرد = قطعة، وأرقام الأرشيف (MIA.A.) مش قطع.
+    let HAS_CAT = false;
+    const isArchive = inv => /^MIA\.A\./i.test(invText(inv));
+
+    // ===== one artwork row -> what the catalogue needs =====
+    function analyse(a) {
+        const id = L(a.id);
+        const i = { a: a, id: id, group: Array.isArray(a.pieces), art: !!(L(a.inventory_number) || Array.isArray(a.pieces)),
+            combs: [], photos: 0, vids: [], words: 0, wordsAr: 0, wordsEn: 0, periods: [], special: false, cover: null, objects: 1, cat: [] };
+        ["video_url", "video_url2", "video_url3", "reel_url", "reel_url2", "reel_url3"].forEach(k => {
+            const m = parseMedia(a[k]); if (m) { m.reel = k.indexOf("reel") === 0; i.vids.push(m); }
+        });
+        if (i.group) {
+            a.pieces.forEach(p => {
+                const base = L(p.img), front = findFile(base), backs = [];
+                ["b", "c", "d", "e"].forEach(x => { const f = findFile(base + x); if (f) backs.push(f); });
+                i.combs.push({ p: p, front: front, backs: backs, periods: periodsOf(p.date_en) });
+                i.cat.push(...catNums(p.catalogue_no));
+                i.photos += (front ? 1 : 0) + backs.length;
+                i.wordsEn += words(p.desc_en); i.wordsAr += words(p.desc_ar);
+            });
+            i.words = i.wordsAr + i.wordsEn;
+            i.objects = i.combs.length;
+            i.periods = [...new Set(i.combs.flatMap(c => c.periods))];
+            const c = i.combs.find(c => c.front); i.cover = c ? c.front : null;
+        } else {
+            const n = slotCount(a);
+            for (let s = 1; s <= n; s++) {
+                const base = "images/" + id + slotLetter(s), file = findFile(base);
+                if (!file) continue;
+                const ch = s <= 26 ? String.fromCharCode(96 + s) : "";
+                const pair = ch ? findFile(base + ch) : null;
+                const pair3 = pair && s >= 2 && s <= 26 ? findFile(base + ch + ch) : null;
+                i.photos += 1 + (pair ? 1 : 0) + (pair3 ? 1 : 0);
+                if (!i.cover) i.cover = file;
+            }
+            ["en", "ar"].forEach(lg => {
+                let w = words(paras(a, lg).join(" ")); for (let s = 1; s <= n; s++) w += words(a["info_" + lg + s]);
+                if (lg === "ar") i.wordsAr = w; else i.wordsEn = w;
+            });
+            i.words = i.wordsAr + i.wordsEn;
+            // القطعة = رقم فى الكتالوج المطبوع (١٢ = ٧ و٨، و٦٦ = ٧٤ و٧٥: قطعتان)
+            i.cat = catNums(a.catalogue_no);
+            i.objects = HAS_CAT ? i.cat.length : isArchive(a.inventory_number) ? 0 : objectCount(a.inventory_number);
+            i.periods = periodsOf(a.date_en);
+        }
+        if (!FILES_OK && !i.cover && !i.group) i.cover = "images/" + id + ".webp"; // no photo list: try the main photo
+        const hasDsc = Object.keys(a).some(k => /^dsc_(en|ar)\d+$/.test(k) && L(a[k]));
+        i.special = !i.group && i.art && (SPECIAL_IDS.indexOf(id) >= 0 || (!L(a.desc_en) && !L(a.desc_ar) && hasDsc));
+        i.hay = norm([id, a.title_ar, a.title_en, a.inventory_number, a.material_en, a.material_ar, a.from_en, a.from_ar, a.date_en, a.date_ar,
+            i.combs.map(c => [c.p.inventory_number, c.p.material_en, c.p.material_ar, c.p.from_en, c.p.from_ar].join(" ")).join(" ")].join(" "));
+        return i;
+    }
+    // paragraphs shown on the piece page: dsc_ if any, else desc_ (same rule as c.html)
+    function paras(a, lg) {
+        const out = [], n = slotCount(a);
+        for (let s = 1; s <= n; s++) { const v = L(a["dsc_" + lg + s]); if (v) out.push(v); }
+        if (!out.length && L(a["desc_" + lg])) out.push(L(a["desc_" + lg]));
+        return out;
+    }
+
+    // ===== load =====
+    let INFO = [], ARTS = [];
+    // view = what a pressed stat box shows: "" (normal), objects, qr, photos, words, halls, per (sp and vid are type filters)
+    const F = { q: "", type: "all", per: "", view: "" };
+    $("loader").textContent = t().loading;
+    Promise.all([
+        fetch("data/artworks.json").then(r => { if (!r.ok) throw new Error("data " + r.status); return r.json(); }),
+        fetch("data/files.json").then(r => r.ok ? r.json() : null).then(j => (j && j.files) || null).catch(() => null)
+    ]).then(([data, files]) => {
+        if (files) { FILES = files; FILES_OK = true; }
+        const rows = Array.isArray(data) ? data : [];
+        HAS_CAT = rows.some(a => !Array.isArray(a.pieces) && L(a.catalogue_no));
+        INFO = rows.map(analyse);
+        const arts = INFO.filter(i => i.art);
+        // الترتيب: القطع اللى ليها نص خاص، بعدها مجموعات الأمشاط، بعدها باقى القطع بترتيب الكتالوج المطبوع
+        // (أول رقم كتالوج للقطعة؛ اللى مالهاش رقم تفضل بترتيب الشيت فى الآخر)
+        const firstCat = i => i.cat.length ? Math.min(...i.cat) : Infinity;
+        const rest = arts.filter(i => !i.special && !i.group).map((i, k) => [i, k])
+            .sort((x, y) => (firstCat(x[0]) - firstCat(y[0])) || (x[1] - y[1])).map(x => x[0]);
+        ARTS = arts.filter(i => i.special).concat(arts.filter(i => i.group), rest);
+        $("loader").hidden = true;
+        applyLang(true);
+        if (KIOSK) setTimeout(() => startShow(false), 1500);
+    }).catch(e => { $("loader").textContent = t().err; if (window.console) console.error(e); });
+
+
+    // ===== شريط الموقع (2026-12-16): نفس قايمة الموقع الجديد (ND-F/nadim-test-site، app/schema.php: القايمة اللى الموقع بيبدأ بيها).
+    // كل اللينكات بتروح للموقع على NDF_SITE: لما الموقع الجديد ينزل على nadimfoundation.org غيّر السطر ده بس.
+    const NDF_SITE = "https://test.nadimfoundation.org";
+    const NAV = [
+        { en: "Home", ar: "الرئيسية", href: "/" },
+        { en: "About", ar: "عن المؤسسة", href: "/about" },
+        { en: "Projects", ar: "المشاريع", href: "/projects" },
+        { en: "Narratives", ar: "حكايات", href: "/narratives" },
+        { en: "Initiatives", ar: "مبادرات", href: "/initiatives" },
+        { en: "News", ar: "أخبار", href: "/news" },
+        { en: "Collections", ar: "مجموعات أرشيفية", href: "/collections" },
+        { en: "Encyclopedia", ar: "الموسوعة", items: [
+            { en: "Wooden Objects Index", ar: "فهرس المنقولات الخشبية", href: "/encyclopedia" },
+            { en: "Mapping", ar: "الخرائط", href: "https://experience.arcgis.com/experience/2d10622c10804ad991941e19ff8da65b/", ext: true },
+            { en: "Glossary", ar: "مسرد المصطلحات", href: "/glossary" }] },
+        // الكتالوج ده جزء من المعرض، فـ"الفعاليات" دهبى زى الصفحة المفتوحة فى الموقع
+        { en: "Events", ar: "الفعاليات", on: true, items: [
+            { en: "From the Life of an Artefact", ar: "من حياة التحفة", href: "/events/mia", on: true }] }
+    ];
+    // ملف الـPDF والكتالوج المطبوع: لسه مش متاحين، فالمربع بيقول "قريب". لما يبقوا متاحين حط لينكاتهم هنا (والحجم بالميجا)
+    const CAT_PDF = "", CAT_PDF_MB = "", CAT_BOOK = "";
+    function siteUrl(it) { return it.ext ? it.href : NDF_SITE + it.href + (lang === "ar" ? "?lang=ar" : ""); }
+    const OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+    function renderNav() {
+        const L = it => esc(lang === "ar" ? it.ar : it.en), D = lang === "ar" ? ' dir="rtl"' : "";
+        $("navLinks").innerHTML = NAV.map((g, i) => !g.items
+            ? `<a class="nav-link${g.on ? " is-on" : ""}"${D} href="${esc(siteUrl(g))}"${g.on ? ' aria-current="page"' : ""}>${L(g)}</a>`
+            : `<div class="nav-menu${g.on ? " is-on" : ""}"><button type="button" class="nav-menu-btn"${D} aria-expanded="false" aria-controls="navM${i}">${L(g)}</button>`
+              + `<div class="nav-menu-list" id="navM${i}"${D}>` + g.items.map(it =>
+                `<a href="${esc(siteUrl(it))}"${it.on ? ' class="is-on"' : ""}${it.ext ? ' target="_blank" rel="noopener"' : ""}>${L(it)}${it.ext ? OUT : ""}</a>`).join("") + "</div></div>").join("");
+        $("brandLink").href = NDF_SITE + "/" + (lang === "ar" ? "?lang=ar" : "");
+        $("brandLink").setAttribute("aria-label", t().home);
+        $("navToggle").setAttribute("aria-label", t().menu);
+        $("topNav").setAttribute("aria-label", lang === "ar" ? "الموقع" : "Site");
+    }
+    function renderDl() {
+        const x = t(), D = lang === "ar" ? "rtl" : "ltr";
+        $("download").dir = D; $("dlImg").alt = x.cover;
+        const down = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+        const read = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></svg>';
+        const go = (CAT_PDF ? `<a class="catdl-btn main" href="${esc(CAT_PDF)}">${down}${esc(x.dlPdf)}${CAT_PDF_MB ? ` <small>PDF, ${esc(CAT_PDF_MB)} MB</small>` : ""}</a>` : "")
+            + (CAT_BOOK ? `<a class="catdl-btn" href="${esc(CAT_BOOK)}">${read}${esc(x.dlBook)}</a>` : "");
+        $("dlGo").innerHTML = go; $("dlGo").hidden = !go;
+        $("dlSoon").textContent = x.dlSoon; $("dlSoon").hidden = !!go;
+        // الغلاف بيفتح الـPDF (أو الكتالوج المطبوع) لما يكونوا متاحين
+        const c = $("dlCover"), link = CAT_PDF || CAT_BOOK;
+        if (link && c.tagName !== "A") { const a = document.createElement("a"); a.className = "catdl-cover"; a.id = "dlCover"; a.append(...c.childNodes); c.replaceWith(a); }
+        if (link) $("dlCover").href = link;
+    }
+    // الشريط: القايمة على الموبايل، القوايم اللى بتنزل (الموسوعة، الفعاليات)، وبيصغر لما الصفحة تنزل (نفس site.js)
+    (function () {
+        const bar = $("top"), tg = $("navToggle");
+        tg.addEventListener("click", () => { const o = !bar.classList.contains("open"); bar.classList.toggle("open", o); tg.setAttribute("aria-expanded", o ? "true" : "false"); });
+        const setH = () => document.documentElement.style.setProperty("--top-h", bar.offsetHeight + "px");
+        const onScroll = () => {
+            const y = window.scrollY;
+            bar.classList.toggle("scrolled", y > 24);
+            if (y > 80) bar.classList.add("is-small"); else if (y < 10) bar.classList.remove("is-small");
+        };
+        window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+        bar.addEventListener("transitionend", setH); window.addEventListener("resize", setH); setH();
+        const menus = () => [...document.querySelectorAll(".nav-menu")];
+        const set = (m, open) => { m.classList.toggle("open", open); m.querySelector(".nav-menu-btn").setAttribute("aria-expanded", open ? "true" : "false"); };
+        const closeAll = but => menus().forEach(m => { if (m !== but) set(m, false); });
+        $("navLinks").addEventListener("click", e => { const b = e.target.closest && e.target.closest(".nav-menu-btn"); if (!b) return; const m = b.parentNode; const o = !m.classList.contains("open"); closeAll(m); set(m, o); });
+        $("navLinks").addEventListener("mouseover", e => { const m = e.target.closest && e.target.closest(".nav-menu"); if (m && matchMedia("(min-width: 1101px)").matches) closeAll(m); });
+        document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest(".nav-menu")) closeAll(); });
+        document.addEventListener("keydown", e => { if (e.key !== "Escape") return; const m = document.querySelector(".nav-menu.open"); if (m) { set(m, false); m.querySelector(".nav-menu-btn").focus(); } });
+    })();
+    renderNav(); renderDl(); // من أول ما الصفحة تفتح، قبل ما الداتا توصل
+
+    // ===== language + theme =====
+    function setTheme(dark, save) {
+        document.body.classList.toggle("dark", dark);
+        if (save) try { localStorage.setItem("nadim_theme", dark ? "dark" : "light"); } catch (e) {}
+        const b = $("themeBtn");
+        b.innerHTML = dark
+            ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0-5 1 3h-2l1-3zm0 20-1-3h2l-1 3zM2 12l3-1v2l-3-1zm20 0-3 1v-2l3 1zM4.9 4.9l2.8 1.4-1.4 1.4-1.4-2.8zm14.2 14.2-2.8-1.4 1.4-1.4 1.4 2.8zM4.9 19.1l1.4-2.8 1.4 1.4-2.8 1.4zM19.1 4.9l-1.4 2.8-1.4-1.4 2.8-1.4z"/></svg>'
+            : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2.5A9.5 9.5 0 1 0 21.5 15 7.5 7.5 0 0 1 14.5 2.5z"/></svg>';
+        b.setAttribute("aria-label", dark ? t().light : t().dark); b.title = b.getAttribute("aria-label");
+    }
+    $("themeBtn").onclick = () => setTheme(!document.body.classList.contains("dark"), true);
+
+    $("langBtn").onclick = () => {
+        lang = other(); try { localStorage.setItem("nadim_lang", lang); } catch (e) {}
+        applyLang(false);
+        gtag("event", "toggle_language", { language_selected: lang, page: "catalogue" });
+    };
+    // اللغة بتغيّر الكلام بس: الصفحة على نفس ترتيبها (زى صفحة القطعة)، ومكانك فى الصفحة مابيتغيرش
+    function applyLang(first) {
+        const x = t();
+        document.documentElement.lang = lang;
+        document.body.classList.toggle("lang-en", lang === "en"); document.body.classList.toggle("lang-ar", lang === "ar");
+        document.title = x.doc;
+        $("hTitle").textContent = x.title; $("hKick").textContent = x.kick; $("hLead").textContent = x.lead;
+        $("langBtn").textContent = x.other; $("showLbl").textContent = x.show; $("showBtn").setAttribute("aria-label", x.show); $("showBtn").title = x.show;
+        setHint(); $("q").dir = lang === "ar" ? "rtl" : "ltr";
+        $("fPref").textContent = x.pref; $("fContact").textContent = x.contact;
+        $("frameLbl").textContent = x.back;
+        renderNav(); renderDl();
+        setTheme(document.body.classList.contains("dark"), false);
+        if (!INFO.length) return;
+        const keep = first ? null : anchor();
+        renderStats(first); renderFilters(); render();
+        if (keep) keep.el = [...$("grid").querySelectorAll(".card")].find(c => c.getAttribute("href") === keep.href);
+        if (keep && keep.el) window.scrollBy(0, keep.el.getBoundingClientRect().top - keep.y);
+    }
+    // search hint: the short one on phones, the full one stays as its label
+    const NARROW = window.matchMedia ? matchMedia("(max-width: 559px)") : null;
+    function setHint() { const x = t(); $("q").placeholder = NARROW && NARROW.matches ? x.searchS : x.search; $("q").setAttribute("aria-label", x.search); }
+    try { NARROW.addEventListener("change", setHint); } catch (e) {}
+    // the first card on screen, so it can stay at the same height after the language changes
+    function anchor() {
+        if (window.scrollY < 40) return null;
+        const top = document.querySelector(".top").offsetHeight + (getComputedStyle($("bar")).position === "sticky" ? $("bar").offsetHeight : 0);
+        const c = [...$("grid").querySelectorAll(".card")].find(el => { const r = el.getBoundingClientRect(); return r.bottom > top && r.top < innerHeight; });
+        return c ? { href: c.getAttribute("href"), y: c.getBoundingClientRect().top } : null;
+    }
+
+    // ===== stats (all counted from the data, nothing typed by hand) =====
+    function stats() {
+        const groups = ARTS.filter(i => i.group);
+        const combs = groups.reduce((s, g) => s + g.combs.length, 0);
+        const halls = new Set(ARTS.map(i => L(i.a.hall_en)).filter(Boolean));
+        const hallNums = [...new Set([...halls].map(h => +(h.match(/\d+/) || [0])[0]).filter(Boolean))].sort((a, b) => a - b);
+        const pers = PERIODS.filter(p => ARTS.some(i => i.periods.indexOf(p[0]) >= 0));
+        return {
+            pieces: ARTS.reduce((s, i) => s + i.objects, 0), combs: combs, qr: ARTS.length, qrGroups: groups.length,
+            photos: ARTS.reduce((s, i) => s + i.photos, 0),
+            vids: ARTS.reduce((s, i) => s + i.vids.length, 0), vidPages: ARTS.filter(i => i.vids.length).length,
+            halls: halls.size, hallNums: hallNums, pers: pers,
+            words: ARTS.reduce((s, i) => s + i.words, 0), wordsAr: ARTS.reduce((s, i) => s + i.wordsAr, 0), wordsEn: ARTS.reduce((s, i) => s + i.wordsEn, 0)
+        };
+    }
+    // which stat box is pressed now
+    const activeView = () => F.view || (F.type === "vid" ? "vid" : "");
+    function renderStats(animate) {
+        const S = stats(), x = t().st, N = t().n;
+        const a = S.pers[0], b = S.pers[S.pers.length - 1];
+        const perS = a ? fmt(x.perS, { a: lang === "ar" ? a[2] : a[3], b: lang === "ar" ? b[2] : b[3] }) : "";
+        const hn = S.hallNums;
+        const hallS = !hn.length ? "" : hn.length === 1 ? fmt(x.hallS1, { a: num(hn[0]) }) : fmt(x.hallsS, { a: num(hn[0]), b: num(hn[hn.length - 1]) });
+        const items = [
+            { n: S.pieces, l: x.pieces, s: [fmt(x.piecesS, { combs: pn(N.comb, S.combs) })], v: "objects", ic: ICON.vase },
+            { n: S.qr, l: x.qr, s: [fmt(x.qrS, { n: num(S.qrGroups) })], v: "qr", ic: ICON.qr },
+            { n: S.photos, l: x.photos, s: [x.photosS], v: "photos", ic: ICON.cam },
+            { n: S.vids, l: x.vids, s: [fmt(x.vidsS, { pages: pn(N.page, S.vidPages) })], v: "vid", ic: ICON.play },
+            { n: S.halls, l: x.halls, s: [hallS], v: "halls", ic: ICON.arch },
+            { n: S.pers.length, l: x.per, s: [perS], v: "per", ic: ICON.glass }
+        ];
+        const act = activeView();
+        $("stats").innerHTML = items.map(it =>
+            `<li><button type="button" class="stat${act === it.v ? " on" : ""}" data-v="${it.v}" aria-pressed="${act === it.v}">${it.ic}<b data-n="${it.n}">${num(animate && !REDUCED ? 0 : it.n)}</b><span>${esc(plural(it.l, it.n))}</span>${it.s.filter(Boolean).map(s => `<small>${esc(s)}</small>`).join("")}</button></li>`
+        ).join("");
+        $("stats").querySelectorAll("button.stat").forEach(btn => btn.onclick = () => setView(activeView() === btn.dataset.v ? "" : btn.dataset.v, true));
+        if (animate && !REDUCED) countUp();
+    }
+    // a stat box: start clean, then show the pieces the way that number counts them
+    function setView(v, scroll) {
+        F.q = ""; F.per = ""; $("q").value = "";
+        F.type = v === "vid" ? v : "all";
+        F.view = v === "vid" ? "" : v;
+        renderStats(false); renderFilters(); render();
+        if (scroll) scrollToGrid();
+        if (v) gtag("event", "catalogue_stat", { stat: v });
+    }
+    // one moment on load: the numbers count up together
+    function countUp() {
+        const els = [...$("stats").querySelectorAll("b[data-n]")], t0 = performance.now(), D = 1400;
+        function step(now) {
+            const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+            els.forEach(el => { el.textContent = num(Math.round(+el.dataset.n * e)); });
+            if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+    function scrollToGrid() {
+        const sticky = getComputedStyle($("bar")).position === "sticky" ? $("bar").offsetHeight : 0;
+        const y = $("grid").getBoundingClientRect().top + window.scrollY - sticky - document.querySelector(".top").offsetHeight - 6;
+        window.scrollTo({ top: Math.max(0, y), behavior: REDUCED ? "auto" : "smooth" });
+    }
+
+    // ===== what the wall lists: the 82 pages, or (box "pieces") the catalogue pieces, each comb on its own =====
+    function combItems(g) {
+        return g.combs.map(c => ({
+            comb: true, parent: g, a: g.a, p: c.p, id: g.id, href: "/" + encodeURIComponent(g.id) + "?p=" + encodeURIComponent(normInv(c.p.inventory_number)),
+            cover: c.front, special: false, group: true, vids: [], periods: c.periods, objects: 1, photos: (c.front ? 1 : 0) + c.backs.length,
+            words: words(c.p.desc_en) + words(c.p.desc_ar),
+            hay: norm([c.p.inventory_number, c.p.material_en, c.p.material_ar, c.p.from_en, c.p.from_ar, c.p.date_en, g.a.title_ar, g.a.title_en, g.id].join(" "))
+        }));
+    }
+    function items() { return F.view === "objects" ? ARTS.flatMap(i => i.group ? combItems(i) : i.objects ? [i] : []) : ARTS; }
+    // pieces a card counts (a comb group under a period filter counts only its combs of that period)
+    function objs(i, per) { return i.group && !i.comb && per ? i.combs.filter(c => c.periods.indexOf(per) >= 0).length : i.objects; }
+    const sumObjs = (list, per) => list.reduce((s, i) => s + objs(i, per), 0);
+    function matches(i, skip) {
+        if (F.q) { const ws = norm(F.q).split(" "); if (!ws.every(w => i.hay.indexOf(w) >= 0)) return false; }
+        if (skip !== "type") {
+            if (F.type === "vid" && !i.vids.length) return false;
+            if (F.type === "comb" && !i.group) return false;
+        }
+        if (skip !== "per" && F.per && i.periods.indexOf(F.per) < 0) return false;
+        return true;
+    }
+    function hallName(en) { const r = ARTS.find(i => L(i.a.hall_en) === en); return r ? fld(r.a, "hall").v : en; }
+    const hallList = () => [...new Set(ARTS.map(i => L(i.a.hall_en)).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    // ===== the two filters next to the search: a button with the choice, its list drops down under it (like a slicer) =====
+    const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    function dropdown(el, label, opts, cur) {
+        const sel = opts.find(o => o.v === cur) || opts[0], open = el.classList.contains("open"), lid = el.id + "L";
+        el.classList.toggle("on", sel !== opts[0]);
+        el.innerHTML = `<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="${open}" aria-controls="${lid}"><span class="dt"><span class="dl">${esc(label)}:</span> <span class="dv">${esc(sel.l)}</span></span>${CHEV}</button>`
+            + `<ul class="dd-list" id="${lid}" role="listbox" aria-label="${esc(label)}"${open ? "" : " hidden"}>` + opts.map(o =>
+                `<li role="option" tabindex="-1" data-v="${esc(o.v)}" aria-selected="${o === sel}"${o.off ? ' aria-disabled="true"' : ""}${o === sel ? ' class="sel"' : ""}><span class="o">${esc(o.l)}</span><em>${num(o.c)}</em></li>`).join("") + `</ul>`;
+    }
+    function renderFilters() {
+        const x = t(), all = items();
+        // pieces under the other filters (a comb group under a period counts only its combs of that period)
+        const cnt = (skip, test, per) => sumObjs(all.filter(i => matches(i, skip) && test(i)), per === undefined ? F.per : per);
+        dropdown($("ddType"), x.typeL, Object.keys(x.types).map(k => {
+            const c = cnt("type", i => k === "all" || (k === "vid" ? i.vids.length : i.group));
+            return { v: k, l: x.types[k], c: c, off: !c && k !== "all" };
+        }), F.type);
+        const pers = PERIODS.filter(p => ARTS.some(i => i.periods.indexOf(p[0]) >= 0));
+        dropdown($("ddPer"), x.per, [{ v: "", l: x.allPer, c: cnt("per", () => true, "") }].concat(pers.map(p => {
+            const c = cnt("per", i => i.periods.indexOf(p[0]) >= 0, p[0]);
+            return { v: p[0], l: lang === "ar" ? p[2] : p[3], c: c, off: !c };
+        })), F.per);
+    }
+    function closeDD(keep) {
+        document.querySelectorAll(".dd.open").forEach(d => {
+            if (d === keep) return;
+            d.classList.remove("open"); d.querySelector(".dd-btn").setAttribute("aria-expanded", "false"); d.querySelector(".dd-list").hidden = true;
+        });
+    }
+    function openDD(d, focusSel) {
+        closeDD(d);
+        d.classList.add("open"); d.querySelector(".dd-btn").setAttribute("aria-expanded", "true");
+        const list = d.querySelector(".dd-list"); list.hidden = false;
+        if (focusSel) (list.querySelector("li.sel") || list.querySelector('li:not([aria-disabled="true"])')).focus();
+    }
+    function pickDD(d, li, kb) {
+        if (!li || li.getAttribute("aria-disabled") === "true") return;
+        closeDD();
+        if (d.id === "ddType") { F.type = li.dataset.v; changed("type"); } else { F.per = li.dataset.v; changed("period"); }
+        if (kb) d.querySelector(".dd-btn").focus();
+    }
+    $("bar").addEventListener("click", e => {
+        const b = e.target.closest(".dd-btn");
+        if (b) { const d = b.parentElement; if (d.classList.contains("open")) closeDD(); else openDD(d, false); return; }
+        const li = e.target.closest(".dd-list li"); if (li) pickDD(li.closest(".dd"), li, false);
+    });
+    document.addEventListener("click", e => { if (!e.target.closest(".dd")) closeDD(); });
+    $("bar").addEventListener("keydown", e => {
+        const d = e.target.closest(".dd"); if (!d) return;
+        if (e.target.classList.contains("dd-btn")) {
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openDD(d, true); }
+            else if (e.key === "Escape") closeDD();
+            return;
+        }
+        const opts = [...d.querySelectorAll('.dd-list li:not([aria-disabled="true"])')], k = opts.indexOf(e.target);
+        if (e.key === "ArrowDown") { e.preventDefault(); (opts[k + 1] || opts[0]).focus(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); (opts[k - 1] || opts[opts.length - 1]).focus(); }
+        else if (e.key === "Home") { e.preventDefault(); opts[0].focus(); }
+        else if (e.key === "End") { e.preventDefault(); opts[opts.length - 1].focus(); }
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickDD(d, e.target, true); }
+        else if (e.key === "Escape") { e.preventDefault(); closeDD(); d.querySelector(".dd-btn").focus(); }
+        else if (e.key === "Tab") closeDD();
+    });
+    function changed(kind) {
+        renderStats(false); renderFilters(); render();
+        if (kind) gtag("event", "catalogue_filter", { filter_kind: kind, type: F.type, period: F.per });
+    }
+    let qT = null;
+    $("q").addEventListener("input", () => { F.q = $("q").value.trim(); clearTimeout(qT); qT = setTimeout(() => { renderFilters(); render(); }, 120); });
+
+    // ===== the wall =====
+    let eager = 0; // the first photos on screen load at once, the rest when scrolled to
+    const imgTag = (src, big) => `<img src="${esc(big ? phone(src) : thumb(src))}"${wh(src)} alt="" ${eager++ < 10 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.style.visibility='hidden'">`;
+    function photoBox(i) {
+        if (i.group && !i.comb) { // a comb group: up to 4 of its combs
+            const fr = i.combs.filter(c => c.front).slice(0, 4);
+            if (fr.length === 1) return imgTag(fr[0].front, true);
+            if (fr.length) return `<div class="mos n${fr.length}">${fr.map(c => `<span>${imgTag(c.front, false)}</span>`).join("")}</div>`;
+        }
+        return i.cover ? imgTag(i.cover, true) : `<span class="noimg">${esc(t().noImg)}</span>`;
+    }
+    const line = (ic, f) => f && f.v ? `<div class="ln">${ic}<span${langAttr(f)} title="${esc(strip(f.v))}">${escI(f.v)}</span></div>` : "";
+    // التاريخ كامل (هجرى وميلادى)، بس الميلادى على سطر لوحده بعد "/" علشان يتقرى ومايتقصش
+    function dateLine(f) {
+        if (!f || !f.v) return "";
+        const parts = f.v.split(/\s+\/\s+/);
+        const open = parts.length === 2 && (parts[0].match(/\(/g) || []).length > (parts[0].match(/\)/g) || []).length;
+        // قطعة بوجهين (زى ٧٧): الوجه الخلفى يبدأ سطر جديد، وأى سطر جديد فى الخلية يفضل سطر جديد
+        const html = (parts.length === 2 && !open ? escI(parts[0]) + "<br>" + escI(parts[1]) : escI(f.v))
+            .replace(/\n/g, "<br>").replace(/\s+(?=(?:الوجه الخلفى|Reverse):)/g, "<br>");
+        return `<div class="ln dt">${ICON.glass}<span${langAttr(f)} title="${esc(strip(f.v))}">${html}</span></div>`;
+    }
+    function card(i, hl) {
+        const x = t(), N = x.n, a = i.a;
+        const chips = [];
+        if (!i.group && i.objects > 1) chips.push(`<span class="ch${hl === "objects" ? " hl" : ""}">${esc(pn(N.piece, i.objects))}</span>`);
+        if (hl === "qr") chips.push(`<span class="ch hl"><span dir="ltr">/${esc(i.id)}</span></span>`);
+        if (hl === "words") chips.push(`<span class="ch hl">${esc(pn(N.word, i.words))}</span>`);
+        if (i.photos && !(i.group && !i.comb)) chips.push(`<span class="ch${hl === "photos" ? " hl" : ""}" title="${esc(x.photosT)}">${ICON.cam}${num(i.photos)}</span>`);
+        else if (hl === "photos") chips.push(`<span class="ch hl">${esc(pn(N.photo, i.photos))}</span>`);
+        if (i.vids.length) chips.push(`<span class="ch${hl === "vid" ? " hl" : ""}" title="${esc(x.watch)}">${ICON.play}${hl === "vid" || i.vids.length > 1 ? num(i.vids.length) : ""}</span>`);
+        let title, lines, inv;
+        if (i.comb) { // one comb on its own card: the group it belongs to, then its own details
+            const gt = fld(a, "title");
+            title = `<div class="t"${langAttr(gt)}>${escI(gt.v)}</div>`;
+            lines = line(ICON.pin, fld(i.p, "from")) + dateLine(fld(i.p, "date")) + line(ICON.ruler, fld(i.p, "dimensions"));
+            inv = L(i.p.inventory_number);
+        } else if (i.group) {
+            const ti = fld(a, "title");
+            title = `<div class="t"${langAttr(ti)}>${escI(ti.v)}</div>`;
+            lines = line(ICON.boxes, { v: pn(N.comb, i.combs.length), l: lang });
+            inv = "";
+        } else {
+            const ti = fld(a, "title");
+            title = `<div class="t"${langAttr(ti)}>${escI(ti.v || i.id)}</div>`;
+            lines = line(ICON.pin, fld(a, "from")) + dateLine(fld(a, "date"));
+            inv = L(a.inventory_number);
+        }
+        const hall = fld(a, "hall");
+        const star = i.special ? `<span class="star" role="img" aria-label="${esc(x.spTip)}" title="${esc(x.spTip)}">${STAR}</span>` : "";
+        return `<a class="card${i.special ? " sp" : ""}" href="${esc(i.href || "/" + encodeURIComponent(i.id))}" target="_blank" rel="noopener">
+            <div class="ph">${photoBox(i)}${star}${chips.length ? `<div class="chs">${chips.join("")}</div>` : ""}</div>
+            <div class="tx">${title}<div class="rl"></div>${lines}
+                <div class="ft">${hall.v ? `<span class="hall"${langAttr(hall)}>${esc(hall.v)}</span>` : "<span></span>"}${inv ? `<span class="inv">${esc(inv)}</span>` : ""}</div></div>
+        </a>`;
+    }
+    // a group of cards with its name and count: only in the "by hall" and "by period" views
+    function section(key, name, list, countText) {
+        if (!list.length) return "";
+        return `<section class="sec" data-sec="${key}"><div class="sec-h"><h3>${esc(name)}</h3><span class="n">${esc(countText)}</span></div>
+            <hr class="hr"><div class="grid">${list.map(i => card(i, hlKey())).join("")}</div></section>`;
+    }
+    function hlKey() { return F.view === "objects" || F.view === "qr" || F.view === "photos" || F.view === "words" ? F.view : F.type === "vid" ? "vid" : ""; }
+    function render() {
+        const x = t(), N = x.n, all = items();
+        let list = all.filter(i => matches(i));
+        eager = 0;
+        if (!list.length) {
+            $("grid").innerHTML = `<div class="empty"><p>${esc(x.empty)}</p><button type="button" class="linkbtn" id="clear2">${esc(x.clear)}</button></div>`;
+            $("clear2").onclick = () => setView("", false); return;
+        }
+        let body = "";
+        if (F.view === "photos" || F.view === "words") { // one list, sorted by the number on the cards
+            const k = F.view;
+            list = list.map((i, n) => [i, n]).sort((p, q) => q[0][k] - p[0][k] || p[1] - q[1]).map(p => p[0]);
+            body = `<div class="grid">${list.map(i => card(i, k)).join("")}</div>`;
+        } else if (F.view === "halls") {
+            body = hallList().map(h => { const l = list.filter(i => L(i.a.hall_en) === h); return section("hall", hallName(h), l, pn(N.piece, sumObjs(l, F.per))); }).join("")
+                + (l => section("hall", x.noHall, l, pn(N.piece, sumObjs(l, F.per))))(list.filter(i => !L(i.a.hall_en)));
+        } else if (F.view === "per") {
+            body = PERIODS.map(p => { const l = list.filter(i => i.periods.indexOf(p[0]) >= 0); return section("per", lang === "ar" ? p[2] : p[3], l, pn(N.piece, sumObjs(l, p[0]))); }).join("")
+                + (l => section("per", x.noPer, l, pn(N.piece, sumObjs(l))))(list.filter(i => !i.periods.length));
+        } else { // one wall, no headings: the pieces with their own text first, then the combs, then the catalogue in its printed order
+            body = `<div class="grid">${list.map(i => card(i, hlKey())).join("")}</div>`;
+        }
+        $("grid").innerHTML = body;
+    }
+    // a piece opens its own page in a new tab. On the museum screen (?screen=1) it opens on top of the catalogue,
+    // with a "back" button, so the screen can always return to the slideshow.
+    $("grid").addEventListener("click", e => {
+        const c = e.target.closest(".card"); if (!c) return;
+        gtag("event", "catalogue_open_piece", { piece_link: c.getAttribute("href") });
+        if (!KIOSK || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault(); openFrame(c.getAttribute("href"));
+    });
+    function openFrame(href) {
+        const f = $("frameIf");
+        f.onload = () => { try { ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(ev => f.contentWindow.addEventListener(ev, armIdle, { passive: true, capture: true })); } catch (e) {} };
+        f.src = href; $("frame").hidden = false; document.body.classList.add("noscroll"); armIdle();
+    }
+    function closeFrame() {
+        if ($("frame").hidden) return;
+        $("frame").hidden = true; $("frameIf").src = "about:blank"; document.body.classList.remove("noscroll");
+    }
+    $("frameClose").onclick = closeFrame;
+
+    // ===== QR (same look as the printed labels: square modules, rounded eyes) =====
+    let qrLoad = null;
+    function loadQR() {
+        if (window.qrcode) return Promise.resolve();
+        if (!qrLoad) qrLoad = new Promise((res, rej) => {
+            const s = document.createElement("script");
+            s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
+            s.onload = res; s.onerror = () => { qrLoad = null; rej(new Error("qr lib")); };
+            document.head.appendChild(s);
+        });
+        return qrLoad;
+    }
+    function rr(x, y, w, h, r) {
+        return `M${x + r},${y}H${x + w - r}A${r},${r} 0 0 1 ${x + w},${y + r}V${y + h - r}A${r},${r} 0 0 1 ${x + w - r},${y + h}H${x + r}A${r},${r} 0 0 1 ${x},${y + h - r}V${y + r}A${r},${r} 0 0 1 ${x + r},${y}Z`;
+    }
+    function qrSvg(link) {
+        if (!window.qrcode) return "";
+        const q = qrcode(0, "M"); q.addData(link, "Byte"); q.make();
+        const n = q.getModuleCount(), Q = 2, u = 10, P = (n + Q * 2) * u;
+        const eye = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+        const on = (r, c) => q.isDark(r, c) && !eye(r, c);
+        let body = "";
+        for (let r = 0; r < n; r++) for (let c = 0; c < n;) {
+            if (!on(r, c)) { c++; continue; }
+            let e = c; while (e + 1 < n && on(r, e + 1)) e++;
+            body += `M${(c + Q) * u},${(r + Q) * u}h${(e - c + 1) * u}v${u}h${-(e - c + 1) * u}Z`; c = e + 1;
+        }
+        let fr = "", ba = "";
+        [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([er, ec]) => {
+            const x = (ec + Q) * u, y = (er + Q) * u;
+            fr += rr(x, y, 7 * u, 7 * u, 2.35 * u) + rr(x + u, y + u, 5 * u, 5 * u, 1.35 * u);
+            ba += rr(x + 2 * u, y + 2 * u, 3 * u, 3 * u, 0.8 * u);
+        });
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${P} ${P}" role="img" aria-label="QR"><path fill="#06444C" d="${body}"/><path fill="#4A121C" fill-rule="evenodd" d="${fr}"/><path fill="#4A121C" d="${ba}"/></svg>`;
+    }
+    const pageUrl = (id, from) => SITE + encodeURIComponent(id) + "?q=1&from=" + from;
+    const shortUrl = id => "mia.nadimfoundation.org/" + id;
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !SH.on) closeFrame(); });
+
+    // ===== screen mode: one piece at a time, Arabic + English together, QR to continue on the phone =====
+    const SH = { on: false, i: -1, list: [], t: null, fs: false, lock: null, cur: null, hideT: null, idleT: null };
+    function excerpt(a, lg, max) {
+        // first paragraph only, plain text (no bibliography, no tags)
+        const s = strip(String(paras(a, lg)[0] || "").replace(/\r/g, "").split(/\n\s*\n/)[0]); if (s.length <= max) return esc(s);
+        const cut = s.slice(0, max); return esc(cut.slice(0, cut.lastIndexOf(" ")).replace(/[،,;:.\s]+$/, "")) + "...";
+    }
+    const num2 = (n, lg) => Number(n).toLocaleString(lg === "ar" ? "ar-EG" : "en-US");
+    function slideHtml(i) {
+        const a = i.a;
+        const media = i.group
+            ? `<div class="mosaic">${i.combs.filter(c => c.front).slice(0, 6).map(c => `<div><img src="${esc(phone(c.front))}" alt=""></div>`).join("")}</div>`
+            : `<img class="one" src="${esc(full(i.cover))}" alt="">`;
+        const col = lg => {
+            const g = k => L(a[k + "_" + lg]);
+            const ex = i.group ? "" : excerpt(a, lg, lg === "ar" ? 300 : 330);
+            const cnt = i.group ? `<p class="s-date">${lg === "ar" ? fmt(plural(T.ar.n.comb, i.combs.length, "ar"), { n: num2(i.combs.length, "ar") }) : i.combs.length + " combs"}</p>` : "";
+            return `<div class="s-col" dir="${lg === "ar" ? "rtl" : "ltr"}" lang="${lg}"><h2>${escI(g("title"))}</h2>${g("from") ? `<p class="s-from">${escI(g("from"))}</p>` : ""}${g("date") ? `<p class="s-date">${escI(g("date"))}</p>` : ""}${cnt}${ex ? `<p class="s-ex">${ex}</p>` : ""}</div>`;
+        };
+        const hall = [L(a.hall_ar), L(a.hall_en)].filter(Boolean).join("  |  ");
+        return `<div class="s-media">${media}</div><div class="s-text">
+            <div class="s-cols">${col("en")}${col("ar")}</div>
+            <div class="s-foot"><div class="s-qr">${qrSvg(pageUrl(i.id, "screen"))}</div><div class="s-scan">
+                <div class="ar">امسح الكود واقرأ القطعة كاملة على هاتفك</div><div>Scan the code to read the full page on your phone</div>
+                <div class="u">${esc(shortUrl(i.id))}</div>${hall ? `<div class="h">${esc(hall)}</div>` : ""}</div></div></div>`;
+    }
+    function nextSlide() {
+        if (!SH.on || !SH.list.length) return;
+        SH.i = (SH.i + 1) % SH.list.length;
+        const i = SH.list[SH.i], el = document.createElement("div");
+        el.className = "slide"; el.innerHTML = slideHtml(i);
+        $("slides").appendChild(el);
+        const old = SH.cur; SH.cur = el;
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
+        if (old) setTimeout(() => old.remove(), 1300);
+        $("sCount").textContent = num2(SH.i + 1, "en") + " / " + num2(SH.list.length, "en");
+        const pr = $("sProg"); pr.classList.remove("run"); void pr.offsetWidth; pr.style.setProperty("--dur", SHOW_MS + "ms"); pr.classList.add("run");
+        const n = SH.list[(SH.i + 1) % SH.list.length]; // warm the next photo
+        if (n) (n.group ? n.combs.filter(c => c.front).slice(0, 6).map(c => phone(c.front)) : [full(n.cover)]).forEach(u => { const im = new Image(); im.src = u; });
+        clearTimeout(SH.t); SH.t = setTimeout(nextSlide, SHOW_MS);
+    }
+    async function wake() { try { if ("wakeLock" in navigator) SH.lock = await navigator.wakeLock.request("screen"); } catch (e) {} }
+    document.addEventListener("visibilitychange", () => { if (SH.on && document.visibilityState === "visible") wake(); });
+    function startShow(user) {
+        if (SH.on || !ARTS.length) return;
+        SH.list = ARTS.filter(i => i.cover);
+        if (!SH.list.length) return;
+        SH.on = true; clearTimeout(SH.idleT);
+        closeFrame();
+        $("show").hidden = false; document.body.classList.add("noscroll");
+        if (user && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().then(() => { SH.fs = true; }).catch(() => {});
+        wake();
+        const h = $("sHint"); h.classList.remove("off"); setTimeout(() => h.classList.add("off"), 4000);
+        hideCursorSoon();
+        loadQR().catch(() => {}).then(() => { if (SH.on) nextSlide(); });
+        gtag("event", "catalogue_screen_mode", { kiosk: KIOSK ? 1 : 0 });
+    }
+    function stopShow() {
+        if (!SH.on) return;
+        SH.on = false; clearTimeout(SH.t);
+        $("show").hidden = true; $("slides").innerHTML = ""; SH.cur = null;
+        if ($("frame").hidden) document.body.classList.remove("noscroll");
+        if (SH.lock) { try { SH.lock.release(); } catch (e) {} SH.lock = null; }
+        if (SH.fs && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        SH.fs = false;
+        armIdle();
+    }
+    function hideCursorSoon() { $("show").classList.remove("nocur"); clearTimeout(SH.hideT); SH.hideT = setTimeout(() => $("show").classList.add("nocur"), 2500); }
+    $("show").addEventListener("mousemove", hideCursorSoon);
+    // touch = leave the slideshow; the same touch must not also open the piece under the finger
+    let swallow = 0;
+    $("show").addEventListener("pointerdown", e => { e.preventDefault(); swallow = Date.now(); stopShow(); });
+    document.addEventListener("click", e => { if (Date.now() - swallow < 700) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    document.addEventListener("keydown", e => { if (SH.on) { e.preventDefault(); e.stopImmediatePropagation(); stopShow(); } }, true);
+    $("showBtn").onclick = () => startShow(true);
+    // museum screen (?screen=1): back to the slideshow after a quiet minute and a half
+    function armIdle() {
+        if (!KIOSK) return;
+        clearTimeout(SH.idleT);
+        SH.idleT = setTimeout(() => {
+            closeFrame();
+            setView("", false);
+            window.scrollTo(0, 0); startShow(false);
+        }, KIOSK_IDLE_MS);
+    }
+    ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(ev => window.addEventListener(ev, () => { if (!SH.on) armIdle(); }, { passive: true, capture: true }));
+})();
+</script>
+</body>
+</html>
