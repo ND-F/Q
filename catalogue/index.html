@@ -104,10 +104,11 @@
     .brands .sep { width: 1px; height: 36px; background: rgba(255,255,255,.25); }
     .top.is-small .site-logo { height: 38px; } .top.is-small .mia-logo { height: 30px; }
     .top-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
-    .top-nav > .nav-link, .nav-menu-btn { color: rgba(245,245,247,.86); text-decoration: none; font: inherit; font-size: 14.5px; line-height: 1.6; padding: 6px 11px; border-radius: 8px;
+    .top-nav .nav-link, .nav-menu-btn { color: rgba(245,245,247,.86); text-decoration: none; font: inherit; font-size: 14.5px; line-height: 1.6; padding: 6px 11px; border-radius: 8px;
         background: none; border: 0; cursor: pointer; white-space: nowrap; transition: color .2s, background .2s; }
-    .top-nav > .nav-link:hover, .nav-menu-btn:hover, .nav-menu.open .nav-menu-btn { color: #fff; background: rgba(255,255,255,.08); }
-    .top-nav > .nav-link.is-on, .nav-menu.is-on .nav-menu-btn { color: var(--gold); }
+    .top-nav .nav-link:hover, .nav-menu-btn:hover, .nav-menu.open .nav-menu-btn { color: #fff; background: rgba(255,255,255,.08); }
+    .top-nav .nav-link.is-on, .nav-menu.is-on .nav-menu-btn { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
     .nav-menu { position: relative; }
     .nav-menu-btn { display: inline-flex; align-items: center; gap: 7px; }
     .nav-menu-btn::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); opacity: .7; transition: transform .2s, margin .2s; }
@@ -138,7 +139,7 @@
     @media (min-width: 1101px) and (hover: hover) { .nav-menu:hover .nav-menu-list { visibility: visible; opacity: 1; transform: none; } }
     @media (min-width: 1101px) and (max-width: 1360px) {
         .top .in { padding-left: 18px; padding-right: 18px; }
-        .top-nav > .nav-link, .nav-menu-btn { font-size: 13.5px; padding: 6px 7px; }
+        .top-nav .nav-link, .nav-menu-btn { font-size: 13.5px; padding: 6px 7px; }
         .site-logo { height: 42px; } .mia-logo { height: 34px; }
     }
     @media (max-width: 1100px) {
@@ -149,11 +150,12 @@
         .nav-toggle { display: block; }
         .top-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 6px 0 12px; max-height: calc(100vh - var(--bar-h)); overflow: auto; }
         .top.open .top-nav { display: flex; }
+        .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
         .top.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
         .top.open .nav-toggle span:nth-child(2) { opacity: 0; }
         .top.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-        .top-nav > .nav-link, .nav-menu-btn { font-size: 16px; padding: 12px 6px; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.08); width: 100%; text-align: left; }
-        .top-nav > .nav-link[dir="rtl"], .nav-menu-btn[dir="rtl"] { text-align: right; }
+        .top-nav .nav-link, .nav-menu-btn { font-size: 16px; padding: 12px 6px; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.08); width: 100%; text-align: left; }
+        .top-nav .nav-link[dir="rtl"], .nav-menu-btn[dir="rtl"] { text-align: right; }
         .nav-menu-btn { justify-content: space-between; }
         .nav-menu-list { display: none; padding: 0 12px 8px; }
         .nav-menu.open .nav-menu-list { display: block; }
@@ -405,7 +407,7 @@
         </div>
         <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="topNav"><span></span><span></span><span></span></button>
         <nav class="top-nav" id="topNav">
-            <span id="navLinks" style="display: contents"></span>
+            <div class="nav-links" id="navLinks"></div>
             <span class="top-tools">
                 <button class="tbtn" id="langBtn" type="button">English</button>
                 <button class="tbtn icon" id="themeBtn" type="button"></button>
