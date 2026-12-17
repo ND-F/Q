@@ -652,7 +652,12 @@
         const firstCat = i => i.cat.length ? Math.min(...i.cat) : Infinity;
         const rest = arts.filter(i => !i.special && !i.group).map((i, k) => [i, k])
             .sort((x, y) => (firstCat(x[0]) - firstCat(y[0])) || (x[1] - y[1])).map(x => x[0]);
-        ARTS = arts.filter(i => i.special).concat(arts.filter(i => i.group), rest);
+        // the order of the printed catalogue (the sheet "ترتيب القطع في كتالوج المتحف", 2026-12-17): every piece in its place, then the
+        // comb groups and the pages with no catalogue number in the sheet's order; the Preface and combs pages are not on the wall
+        const CAT_ORDER = ["5", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "3", "17", "18", "19", "20", "77", "21", "22", "23", "24", "25", "26", "27", "28", "30", "29", "31", "32", "33", "34", "35", "80", "36", "37", "38", "39", "40", "41", "42", "45", "44", "43", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "4", "59", "60", "61", "62", "63", "64", "65", "66", "6", "2", "1", "68", "SSC", "DSC", "DLC", "DEP", "DRK", "DGD", "DGR", "DGO", "DVG", "DZM", "DAC", "gw", "gn"];
+        const hidePage = i => /^(combs|preface)$/i.test(String(i.id));
+        const at = i => { const k = CAT_ORDER.indexOf(String(i.id)); return k < 0 ? 1e6 : k; };
+        ARTS = arts.filter(i => !hidePage(i)).map((i, k) => [i, k]).sort((x, y) => (at(x[0]) - at(y[0])) || (x[1] - y[1])).map(x => x[0]);
         $("loader").hidden = true;
         applyLang(true);
         if (KIOSK) setTimeout(() => startShow(false), 1500);
