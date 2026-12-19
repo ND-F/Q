@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<base href="/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>الأمشاط | Combs: From the Life of an Artefact</title>
+<meta name="description" content="الأمشاط: زينة وحرف لكل يد. كل أقسام الأمشاط فى معرض من حياة التحفة، مؤسسة نديم فى متحف الفن الإسلامى بالقاهرة. Combs: Adornment and Craft for Every Hand.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NADIM in the Museum of Islamic Art">
+<meta property="og:title" content="الأمشاط | Combs: Adornment and Craft for Every Hand">
+<meta property="og:description" content="نظرة عن قرب على أمشاط المعرض. A closer look at the combs in the exhibition.">
+<meta property="og:image" content="https://mia.nadimfoundation.org/images/logo-h-teal.png">
+<meta name="theme-color" content="#EAE8D8">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="images/icon-teal.svg?v=2">
+<link rel="apple-touch-icon" href="images/icon-gold.svg?v=2">
+<link rel="preload" href="data/artworks.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/files.json" as="fetch" crossorigin="anonymous">
+<script>
+  // Google Analytics: نفس طريقة c.html (بيتحمّل بعد ما الصفحة تفتح). شاشة المتحف (?screen=1) والأجهزة المعلّمة staff = internal
+  window.miaStartAnalytics = function () {
+    if (window.miaGaLoading) return; window.miaGaLoading = true;
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RWD0WHS7EV';
+    document.head.appendChild(s);
+  };
+  setTimeout(window.miaStartAnalytics, 6000);
+  window.addEventListener('load', function () { window.miaStartAnalytics(); });
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  (function () {
+    var g = { entry_source: (new URLSearchParams(location.search).get('q') === '1' ? 'qr' : 'combs'), page_id: 'combs' };
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.get('staff') === '1') localStorage.setItem('mia_staff', '1');
+      if (p.get('staff') === '0') localStorage.removeItem('mia_staff');
+      if (p.get('screen') === '1' || localStorage.getItem('mia_staff') === '1' || location.hostname !== 'mia.nadimfoundation.org') g.traffic_type = 'internal';
+    } catch (e) {}
+    gtag('set', g);
+    gtag('config', 'G-RWD0WHS7EV');
+  })();
+</script>
+<style>
+    /* خط Tajawal من الموقع نفسه (نفس ملفات c.html) */
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/tajawal-500-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/tajawal-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/tajawal-900-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/tajawal-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    /* ألوان c.html. عنوان البطاقة برجاندى (وفى الليلى دهبى) لكل القطع، وخط الماوس تحته دهبى (وفى الليلى بيج). القطعة اللى نصها غير نص الكتالوج المطبوع: نجمة بس */
+    :root {
+        --teal: #06444C; --beige: #EAE8D8; --gold: #E1A93E; --aqua: #ADCAC9; --burgundy: #4A121C; --midnight: #07181D; --paper: #F5F1E8;
+        --bg: var(--beige); --fg: var(--teal); --title: var(--burgundy); --hall: var(--teal); --muted: #47676a; --line: rgba(6,68,76,.16);
+        --t-card: var(--burgundy); --t-sp: var(--burgundy); --hov: var(--gold);
+        --panel: rgba(6,68,76,.05); --pop: #F7F5EC; --rule: rgba(225,169,62,.6); --chip: rgba(6,68,76,.88); --chip-fg: var(--beige);
+    }
+    body.dark {
+        --bg: var(--teal); --fg: var(--beige); --title: var(--gold); --hall: var(--aqua); --muted: var(--aqua); --line: rgba(234,232,216,.18);
+        --t-card: var(--gold); --t-sp: var(--gold); --hov: var(--beige);
+        --panel: rgba(234,232,216,.06); --pop: #164F56; --chip: rgba(7,24,29,.82); --chip-fg: var(--beige);
+    }
+    body { color-scheme: light; } body.dark { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: 'Tajawal', sans-serif; font-weight: 500; background: var(--bg); color: var(--fg);
+        -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background .35s ease, color .35s ease; }
+    body::before { content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url('images/pattern-teal.svg?v=2');
+        background-size: 80px 80px; opacity: .04; pointer-events: none; z-index: -1; }
+    body.dark::before { background-image: url('images/pattern-beige.svg?v=2'); opacity: .025; }
+    body.noscroll { overflow: hidden; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    i { font-style: italic; }
+    [hidden] { display: none !important; }
+    .ic { width: 1em; height: 1em; display: inline-block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* ===== header: بيج دايمًا ومعاه نقش الهيدر بتاع c.html ===== */
+    .top { position: sticky; top: 0; z-index: 30; background: var(--beige); border-bottom: 1px solid var(--gold); color: var(--teal); box-shadow: 0 2px 15px rgba(0,0,0,.08); overflow: hidden; }
+    .top::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url('images/NADIM+MIA-icon.svg?v=6'); background-size: 80px auto; background-position: center; opacity: .04; pointer-events: none; }
+    .top .in { position: relative; max-width: 1480px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 14px; }
+    .logos { display: flex; align-items: center; gap: 10px; }
+    .logos a { display: flex; line-height: 0; }
+    .logos img { height: 52px; width: auto; display: block; }
+    .top .sp { flex: 1; }
+    .tbtn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(6,68,76,.25);
+        background: transparent; color: var(--teal); cursor: pointer; font-size: .95rem; font-weight: 800; white-space: nowrap; text-decoration: none; }
+    .tbtn:hover { border-color: var(--teal); }
+    .tbtn svg { width: 18px; height: 18px; fill: currentColor; }
+    .tbtn.icon { width: 40px; padding: 0; justify-content: center; }
+    .tbtn.solid { background: var(--teal); color: var(--beige); border-color: var(--teal); }
+    .tbtn.solid:hover { background: #0a5761; }
+    #langBtn { min-width: 80px; justify-content: center; } #showBtn { min-width: 152px; justify-content: center; } /* نفس العرض فى اللغتين: الزراير مابتتحركش */
+
+    .wrap { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== hero: اسم المعرض والمتحف بس، فى النص (مابيتحركش لما اللغة تتغير) ===== */
+    .hero { text-align: center; padding: 54px 0 40px; }
+    .hero h1 { margin: 0; font-weight: 900; font-size: clamp(2.5rem, 5.6vw, 4.8rem); line-height: 1.12; color: var(--title); }
+    .hero .kick { margin: 14px 0 0; font-weight: 800; font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.45; }
+    .hero .hr { width: 56px; border: 0; border-top: 3px solid var(--rule); margin: 22px auto 18px; }
+    .hero .lead { margin: 0; font-size: clamp(1rem, 1.4vw, 1.16rem); line-height: 1.75; color: var(--muted); }
+
+    /* ===== stats: كل مربع كلامه فى النص، فمابيتحركش لما اللغة تتغير ===== */
+    .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .stats li { display: flex; }
+    .stat { width: 100%; background: var(--panel); border: 1px solid transparent; border-radius: 4px; padding: 16px 12px 14px; min-height: 150px;
+        display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; cursor: pointer; transition: border-color .2s ease; }
+    .stat:hover { border-color: var(--line); }
+    .stat.on { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+    .stat .ic { font-size: 24px; color: var(--gold); margin-bottom: 10px; }
+    .stat b { font-weight: 900; font-size: clamp(1.9rem, 2.7vw, 2.7rem); line-height: 1; }
+    .stat span { font-weight: 800; font-size: .95rem; line-height: 1.3; }
+    .stat small { font-size: .8rem; color: var(--muted); line-height: 1.45; }
+
+    /* ===== groups: only when a box shows the pieces by hall or by period ===== */
+    .sec { padding-top: 40px; }
+    .sec + .sec { margin-top: 18px; border-top: 1px solid var(--line); }
+    .sec-h { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .sec-h h3 { margin: 0; font-weight: 900; color: var(--fg); font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.25; }
+    .sec-h .n { font-weight: 800; color: var(--muted); font-size: .98rem; }
+    .sec .hr { width: 40px; border: 0; border-top: 2px solid var(--rule); margin: 14px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(222px, 1fr)); gap: 38px 24px; padding: 30px 0 8px; }
+    #grid { padding-bottom: 70px; }
+
+    /* ===== card: نفس ترتيب معلومات صفحة القطعة ===== */
+    .card { display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; min-width: 0; }
+    .card .ph { position: relative; aspect-ratio: 1; background: var(--panel); border-radius: 3px; display: flex; align-items: center; justify-content: center; padding: 8%; overflow: hidden; }
+    .card .ph > img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; transition: transform .5s ease; }
+    .mos { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; width: 100%; height: 100%; }
+    .mos.n1 { grid-template-columns: 1fr; } .mos.n2 { grid-template-rows: 1fr; }
+    .mos span { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; }
+    .mos img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    @media (hover: hover) {
+        .card .ph > img, .mos img { filter: drop-shadow(0 10px 12px rgba(6,68,76,.16)); }
+        body.dark .card .ph > img, body.dark .mos img { filter: drop-shadow(0 10px 14px rgba(0,0,0,.35)); }
+        /* الصورة على طبقة لوحدها من الأول، فالتكبير بيبدأ ناعم من غير رعشة
+           (الرعشة كانت من إن المتصفح بيعمل الطبقة دى لحظة ما الماوس يدخل، ويرجّعها لما التكبير يخلص) */
+        .card .ph > img, .mos { will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+        .card .chs, .card .star { will-change: transform; } /* اللى فوق الصورة (عدد الصور والنجمة) على طبقة من الأول برضو */
+        .card:hover .ph > img, .card:hover .mos { transform: scale(1.045); }
+        .mos { transition: transform .5s ease; }
+        .card:hover .t { text-decoration: underline; text-decoration-color: var(--hov); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+    }
+    .chs { position: absolute; bottom: 9px; left: 9px; display: flex; gap: 4px; flex-wrap: wrap; max-width: calc(100% - 18px); }
+    .ch { display: inline-flex; align-items: center; gap: 4px; background: var(--chip); color: var(--chip-fg); font-weight: 800; font-size: .74rem; line-height: 1;
+        padding: 5px 8px 4px; border-radius: 3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ch .ic { font-size: 12px; }
+    .ch.hl { background: var(--gold); color: var(--midnight); }
+    .card .tx { padding: 15px 2px 0; display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .card .t { font-weight: 900; color: var(--t-card); font-size: 1.07rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+    .card .rl { width: 32px; border-top: 2px solid var(--rule); margin: 11px 0 9px; flex-shrink: 0; }
+    .card .ln { display: flex; gap: 7px; align-items: flex-start; font-size: .86rem; line-height: 1.55; opacity: .92; margin-top: 3px; }
+    .card .ln .ic { font-size: 14px; margin-top: 3px; opacity: .6; }
+    .card .ln span { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; }
+    .card .ln.dt span { display: block; overflow: visible; } /* التاريخ يظهر كامل دايمًا */
+    .card .ft { margin-top: auto; padding-top: 11px; display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+    .card .hall { font-weight: 800; font-size: .92rem; color: var(--hall); }
+    .card .inv { font-weight: 900; font-size: .8rem; color: var(--hall); direction: ltr; unicode-bidi: isolate; }
+    .noimg { color: var(--muted); font-size: .85rem; text-align: center; }
+    .empty { text-align: center; padding: 60px 0; font-size: 1.05rem; }
+    .empty p { margin: 0 0 14px; }
+    #loader { padding: 80px 0; text-align: center; color: var(--muted); }
+
+    /* footer: تمهيد المعرض وتواصل معنا، وتحتهم حقوق الملكية زى صفحة القطعة */
+    footer { border-top: 1px solid var(--line); padding: 34px 0 44px; text-align: center; }
+    footer .flinks { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 30px; font-size: .95rem; }
+    footer a { color: var(--fg); font-weight: 800; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+    footer a:hover { border-bottom-color: var(--gold); }
+    footer .copy { margin: 28px 0 0; font-size: 13px; opacity: .4; }
+
+
+    /* ===== صفحة الأمشاط: نفس شكل الكتالوج، والاتجاه بيتقلب مع اللغة (مقال طويل) ===== */
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 860px; margin: 0 auto; }
+    .stat { cursor: default; min-height: 128px; }
+    .stat:hover { border-color: transparent; }
+    .hero .jump { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-weight: 800; color: var(--fg); text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 3px; }
+    .sec { padding-top: 54px; }
+    .sec-h { justify-content: center; text-align: center; flex-direction: column; gap: 6px; }
+    .sec .hr { margin: 14px auto 0; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .card .tx { text-align: start; }
+
+    /* المقال */
+    .essay { max-width: 860px; margin: 0 auto; padding: 64px 0 40px; }
+    .essay .kicker { text-align: center; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--muted); margin: 0 0 8px; }
+    .essay h2 { text-align: center; margin: 0; font-weight: 900; font-size: clamp(1.6rem, 3vw, 2.3rem); color: var(--title); }
+    .essay > .hr { width: 56px; border: 0; border-top: 3px solid var(--rule); margin: 20px auto 26px; }
+    .essay h3 { font-weight: 900; font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.4; color: var(--title); margin: 40px 0 14px; }
+    .essay p { font-size: 20px; line-height: 2; margin: 0 0 22px; text-align: justify; }
+    body.lang-ar .essay p { line-height: 1.95; text-justify: inter-word; }
+    .essay p a.inv { color: inherit; font-weight: 800; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; white-space: nowrap; }
+    .essay p a.inv:hover { color: var(--title); }
+    .fig { margin: 34px 0 34px; }
+    .fig .row { display: flex; gap: 18px; align-items: flex-end; justify-content: center; }
+    .fig .one { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+    .fig .im { display: flex; align-items: center; justify-content: center; background: var(--panel); border-radius: 3px; padding: 4%; cursor: zoom-in; }
+    .fig img { max-width: 100%; max-height: 62vh; width: auto; height: auto; object-fit: contain; display: block; }
+    .fig figcaption { font-size: .86rem; line-height: 1.6; color: var(--muted); margin-top: 10px; padding-inline-start: 12px; border-inline-start: 3px solid var(--gold); }
+    .zoom { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 80; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 3vh 3vw; cursor: zoom-out; }
+    .zoom img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .zoom .x { position: fixed; top: 16px; right: 16px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--teal); color: var(--beige); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .zoom .x svg { width: 20px; height: 20px; }
+    @media (max-width: 720px) {
+        .top .in { padding: 8px 14px; gap: 8px; } .wrap { padding: 0 14px; }
+        .logos { gap: 6px; } .logos img { height: 38px; }
+        .tbtn { height: 36px; padding: 0 11px; font-size: .86rem; } .tbtn.icon { width: 36px; } #langBtn { min-width: 0; }
+        .stats { gap: 8px; } .stat { min-height: 110px; padding: 12px 6px; }
+        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+        .card .t { font-size: .96rem; } .card .ln { font-size: .8rem; }
+        .essay { padding-top: 44px; } .essay p { font-size: 18px; line-height: 1.85; margin-bottom: 18px; }
+        .fig .row { flex-direction: column; align-items: stretch; gap: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<script>
+    (function () {
+        var s = null; try { s = localStorage.getItem('nadim_theme'); } catch (e) {}
+        if (s === 'dark') document.body.classList.add('dark');
+    })();
+</script>
+
+<header class="top">
+    <div class="in">
+        <div class="logos">
+            <a href="https://nadimfoundation.org/"><img src="images/logo-v-teal-tight.svg" alt="NADIM Foundation"></a>
+            <a href="https://www.miaegypt.org/ar-eg/museum/collection/Collection" target="_blank" rel="noopener"><img src="images/logo-mia-web.webp" alt="Museum of Islamic Art, Cairo"></a>
+        </div>
+        <div class="sp"></div>
+        <button class="tbtn" id="langBtn" type="button">English</button>
+        <button class="tbtn icon" id="themeBtn" type="button"></button>
+    </div>
+</header>
+
+<main class="wrap">
+    <section class="hero">
+        <h1 id="hTitle"></h1>
+        <p class="kick" id="hKick"></p>
+        <hr class="hr">
+        <p class="lead" id="hLead"></p>
+        <a class="jump" id="hJump" href="#essay"></a>
+    </section>
+    <ul class="stats" id="stats" aria-live="polite"></ul>
+    <div id="loader"></div>
+    <section class="sec" id="secs" hidden>
+        <div class="sec-h"><h3 id="secTitle"></h3><span class="n" id="secN"></span></div>
+        <hr class="hr">
+        <div class="grid" id="grid"></div>
+    </section>
+    <article class="essay" id="essay" hidden></article>
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="flinks"><a href="/Preface" id="fPref"></a><a href="/catalogue" id="fCat"></a><a href="https://qr.nadimfoundation.org/" id="fContact"></a></div>
+        <p class="copy">Nadim Foundation ©® 2026</p>
+    </div>
+</footer>
+<div class="zoom" id="zoom" hidden><img id="zoomImg" alt=""><button class="x" id="zoomX" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+
+<script>
+(function () {
+    "use strict";
+    // الصفحة دى بتقرا صف combs من تاب data فى الشيت (العنوان + المقال + صور المقال images/combs<حرف>.webp)
+    // وكروت الأقسام = صفوف مجموعات الأمشاط (id حروف كبيرة وفيها pieces) + المراية (68) اللى فى نفس الفاترينة.
+    const PAGE_ID = "combs", EXTRA_IDS = ["68"];
+    const T = {
+        ar: {
+            doc: "الأمشاط | من حياة التحفة", other: "English", dark: "الوضع الليلى", light: "الوضع النهارى",
+            lead: "مؤسسة نديم فى متحف الفن الإسلامى بالقاهرة", jump: "اقرأ: نظرة عن قرب على المعروضات",
+            secs: "تصفّح الأمشاط قسمًا قسمًا",
+            st: { combs: { one: "مشط", two: "مشطان", few: "أمشاط", other: "مشط" }, groups: { one: "قسم", two: "قسمان", few: "أقسام", other: "قسمًا" }, photos: { one: "صورة", two: "صورتان", few: "صور", other: "صورة" } },
+            n: { comb: { one: "مشط واحد", two: "مشطان", few: "{n} أمشاط", many: "{n} مشطًا", other: "{n} مشط" }, piece: { one: "قطعة واحدة", two: "قطعتان", few: "{n} قطع", other: "{n} قطعة" } },
+            noImg: "بدون صورة", loading: "جارٍ التحميل...", err: "تعذّر تحميل البيانات. أعد تحميل الصفحة.",
+            pref: "تمهيد المعرض", cat: "كتالوج المعرض", contact: "تواصل معنا", close: "إغلاق"
+        },
+        en: {
+            doc: "Combs | From the Life of an Artefact", other: "العربية", dark: "Dark mode", light: "Light mode",
+            lead: "NADIM Foundation at the Museum of Islamic Art, Cairo", jump: "Read: a closer look at the objects",
+            secs: "Explore the combs, section by section",
+            st: { combs: { one: "comb", other: "combs" }, groups: { one: "section", other: "sections" }, photos: { one: "photograph", other: "photographs" } },
+            n: { comb: { one: "{n} comb", other: "{n} combs" }, piece: { one: "{n} piece", other: "{n} pieces" } },
+            noImg: "No photo", loading: "Loading...", err: "The data could not be loaded. Reload the page.",
+            pref: "Exhibition preface", cat: "Exhibition catalogue", contact: "Contact us", close: "Close"
+        }
+    };
+    const svg = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const ICON = {
+        comb: svg('<path d="M4 9h16v3H4z"/><path d="M6 12v7M9 12v7M12 12v7M15 12v7M18 12v7M6 9V5M9 9V5M12 9V5M15 9V5M18 9V5"/>'),
+        boxes: svg('<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/>'),
+        cam: svg('<path d="M4.5 8h3l1.6-2.2h5.8L16.5 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-8A1.5 1.5 0 0 1 4.5 8z"/><circle cx="12" cy="13.2" r="3.4"/>')
+    };
+    const $ = id => document.getElementById(id);
+    const L = v => String(v == null ? "" : v).trim();
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    // نص الشيت: نفس الوسوم اللى c.html بيعرضها (i, b, h3, span, a) من غير أى سكريبت
+    const safe = s => String(s || "").replace(/<\s*\/?\s*(script|iframe|object|embed|style)[^>]*>/gi, "").replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+    const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => o[k] != null ? o[k] : m);
+    const params = new URLSearchParams(location.search);
+    let lang = "ar";
+    try { lang = localStorage.getItem("nadim_lang") || ((navigator.language || "").startsWith("ar") ? "ar" : "en"); } catch (e) {}
+    if (params.get("lang") === "en" || params.get("lang") === "ar") lang = params.get("lang");
+    const t = () => T[lang];
+    const other = () => lang === "ar" ? "en" : "ar";
+    const num = n => Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-US");
+    const PR = {};
+    function plural(forms, n) {
+        if (!PR[lang]) { try { PR[lang] = new Intl.PluralRules(lang); } catch (e) { PR[lang] = { select: x => x === 1 ? "one" : "other" }; } }
+        const c = PR[lang].select(n); return forms[c] != null ? forms[c] : forms.other;
+    }
+    const pn = (forms, n) => fmt(plural(forms, n), { n: num(n) });
+    const fld = (a, k) => L(a[k + "_" + lang]) || L(a[k + "_" + other()]);
+
+    // ===== الصور: نفس قواعد c.html (اللى مش فى data/files.json مابتظهرش) =====
+    let FILES = {}, FILES_OK = false;
+    const slotLetter = n => n === 1 ? "" : n <= 26 ? String.fromCharCode(96 + n) : "a" + String.fromCharCode(96 + n - 26);
+    function slotCount(a) { let n = 5; Object.keys(a || {}).forEach(k => { const m = k.match(/^(?:image|info_(?:en|ar)|dsc_(?:en|ar))(\d+)$/); if (m) n = Math.max(n, +m[1]); }); return n; }
+    function findFile(base) {
+        for (const e of [".webp", ".png", ".jpg", ".jpeg"]) if (FILES[base + e]) return base + e;
+        return FILES_OK ? null : base + ".webp";
+    }
+    const ver = p => { const fi = FILES[p]; return fi ? "?v=" + fi[2] : ""; };
+    const phone = p => { const fi = FILES[p]; return fi && fi[3] ? "phone/" + p.replace(/^images\//, "").replace(/\.[^.]+$/, ".webp") + ver(p) : p + ver(p); };
+    const thumb = p => { const fi = FILES[p]; return fi && fi[4] ? "thumb/" + p.replace(/^images\//, "").replace(/\.[^.]+$/, ".webp") + ver(p) : phone(p); };
+    const wh = p => { const fi = FILES[p]; return fi ? ` width="${fi[0]}" height="${fi[1]}"` : ""; };
+    const invText = inv => L(inv).replace(/^Inv\.?\s*no\.?\s*/i, "");
+    const normInv = inv => invText(inv).replace(/\//g, "-");
+
+    let PAGE = null, GROUPS = [], EXTRAS = [], INV = {};
+    $("loader").textContent = t().loading;
+    Promise.all([
+        fetch("data/artworks.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("data " + r.status); return r.json(); }),
+        fetch("data/files.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => (j && j.files) || null).catch(() => null)
+    ]).then(([data, files]) => {
+        if (files) { FILES = files; FILES_OK = true; }
+        const rows = Array.isArray(data) ? data : [];
+        PAGE = rows.find(a => L(a.id) === PAGE_ID) || {};
+        GROUPS = rows.filter(a => Array.isArray(a.pieces) && a.pieces.length).map(a => {
+            const combs = a.pieces.map(p => {
+                const base = L(p.img); const front = findFile(base); let backs = 0;
+                ["b", "c", "d", "e"].forEach(x => { if (FILES[base + x + ".webp"] || FILES[base + x + ".png"] || FILES[base + x + ".jpg"]) backs++; });
+                INV[invText(p.inventory_number)] = "/" + encodeURIComponent(a.id) + "?p=" + encodeURIComponent(normInv(p.inventory_number));
+                return { front: front, photos: (front ? 1 : 0) + backs };
+            });
+            return { a: a, combs: combs };
+        });
+        EXTRAS = EXTRA_IDS.map(id => rows.find(a => L(a.id) === id)).filter(Boolean);
+        EXTRAS.forEach(a => { invText(a.inventory_number).split(/\s*[,;]\s*/).forEach(n => { if (n) INV[n] = "/" + encodeURIComponent(a.id); }); });
+        $("loader").hidden = true;
+        render();
+    }).catch(e => { $("loader").textContent = t().err; if (window.console) console.error(e); });
+
+    // ===== اللغة + الثيم =====
+    function setTheme(dark, save) {
+        document.body.classList.toggle("dark", dark);
+        if (save) try { localStorage.setItem("nadim_theme", dark ? "dark" : "light"); } catch (e) {}
+        const b = $("themeBtn");
+        b.innerHTML = dark
+            ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0-5 1 3h-2l1-3zm0 20-1-3h2l-1 3zM2 12l3-1v2l-3-1zm20 0-3 1v-2l3 1zM4.9 4.9l2.8 1.4-1.4 1.4-1.4-2.8zm14.2 14.2-2.8-1.4 1.4-1.4 1.4 2.8zM4.9 19.1l1.4-2.8 1.4 1.4-2.8 1.4zM19.1 4.9l-1.4 2.8-1.4-1.4 2.8-1.4z"/></svg>'
+            : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2.5A9.5 9.5 0 1 0 21.5 15 7.5 7.5 0 0 1 14.5 2.5z"/></svg>';
+        b.setAttribute("aria-label", dark ? t().light : t().dark); b.title = b.getAttribute("aria-label");
+    }
+    $("themeBtn").onclick = () => setTheme(!document.body.classList.contains("dark"), true);
+    $("langBtn").onclick = () => {
+        lang = other(); try { localStorage.setItem("nadim_lang", lang); } catch (e) {}
+        render();
+        if (typeof gtag === "function") gtag("event", "toggle_language", { language_selected: lang, page: "combs" });
+    };
+
+    // ===== رقم الجرد فى المقال (No. 8323 / رقم 8323) = لينك للمشط نفسه فى قسمه =====
+    function linkInv(html) {
+        return html.replace(/((?:No\.|Nos\.|رقم(?: القيد)?)\s*)(\d{3,5}(?:\/\d{1,2})?)/g, (m, pre, n) =>
+            INV[n] ? `${pre}<a class="inv" href="${INV[n]}" dir="ltr">${n}</a>` : m);
+    }
+    function paras(text) {
+        return String(text || "").replace(/\r/g, "").split(/\n\s*\n+/).map(s => s.trim()).filter(Boolean)
+            .map(s => /^<h3[\s>]/i.test(s) ? safe(s) : "<p>" + linkInv(safe(s)).replace(/\n/g, "<br>") + "</p>").join("");
+    }
+    function figure(slot) {
+        const a = PAGE, letter = slotLetter(slot), base = "images/" + PAGE_ID + letter;
+        const f1 = findFile(base); if (!f1 || !FILES[f1]) return "";
+        const list = [f1];
+        if (slot >= 2 && slot <= 26) { const f2 = FILES_OK && findFile(base + letter); if (f2) { list.push(f2); const f3 = findFile(base + letter + letter); if (f3) list.push(f3); } }
+        const caps = L(a["info_" + lang + slot] || a["info_" + other() + slot]).split(/\s*\|\|\s*/);
+        return `<figure class="fig"><div class="row">${list.map((p, k) => `<div class="one"><div class="im" data-full="${esc(p + ver(p))}"><img src="${esc(phone(p))}"${wh(p)} alt="${esc((caps[k] || "").replace(/<[^>]+>/g, ""))}" loading="${slot > 2 ? "lazy" : "eager"}" decoding="async"></div>${caps[k] ? `<figcaption>${safe(caps[k])}</figcaption>` : ""}</div>`).join("")}</div></figure>`;
+    }
+    function card(g) {
+        const a = g.a, fr = g.combs.filter(c => c.front).slice(0, 4);
+        const ph = fr.length === 1 ? `<img src="${esc(thumb(fr[0].front))}"${wh(fr[0].front)} alt="" loading="lazy">`
+            : fr.length ? `<div class="mos n${fr.length}">${fr.map(c => `<span><img src="${esc(thumb(c.front))}"${wh(c.front)} alt="" loading="lazy"></span>`).join("")}</div>`
+            : `<span class="noimg">${esc(t().noImg)}</span>`;
+        const photos = g.combs.reduce((s, c) => s + c.photos, 0);
+        return `<a class="card" href="/${encodeURIComponent(a.id)}"><div class="ph">${ph}<div class="chs"><span class="ch">${ICON.cam}${num(photos)}</span></div></div>
+            <div class="tx"><div class="t">${safe(fld(a, "title"))}</div><div class="rl"></div>
+            <div class="ln">${ICON.boxes}<span>${esc(pn(t().n.comb, g.combs.length))}</span></div>
+            <div class="ft"><span class="hall">${esc(fld(a, "hall"))}</span></div></div></a>`;
+    }
+    function extraCard(a) {
+        const f = findFile("images/" + L(a.id));
+        const ph = f && FILES[f] ? `<img src="${esc(thumb(f))}"${wh(f)} alt="" loading="lazy">` : `<span class="noimg">${esc(t().noImg)}</span>`;
+        return `<a class="card" href="/${encodeURIComponent(a.id)}"><div class="ph">${ph}</div>
+            <div class="tx"><div class="t">${safe(fld(a, "title"))}</div><div class="rl"></div>
+            <div class="ln">${ICON.boxes}<span>${esc(pn(t().n.piece, 1))}</span></div>
+            <div class="ft"><span class="hall">${esc(fld(a, "hall"))}</span><span class="inv" dir="ltr">${esc(L(a.inventory_number))}</span></div></div></a>`;
+    }
+    function render() {
+        const x = t(), a = PAGE || {};
+        document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.body.classList.toggle("lang-en", lang === "en"); document.body.classList.toggle("lang-ar", lang === "ar");
+        document.title = (fld(a, "title") ? fld(a, "title").replace(/<[^>]+>/g, "") + " | " : "") + x.doc.split(" | ").pop();
+        $("langBtn").textContent = x.other;
+        setTheme(document.body.classList.contains("dark"), false);
+        $("fPref").textContent = x.pref; $("fCat").textContent = x.cat; $("fContact").textContent = x.contact;
+        $("zoomX").setAttribute("aria-label", x.close);
+        $("hTitle").innerHTML = safe(fld(a, "title"));
+        $("hKick").innerHTML = safe(fld(a, "from"));
+        $("hLead").textContent = x.lead;
+        $("hJump").textContent = x.jump;
+        if (!PAGE) return;
+        const nCombs = GROUPS.reduce((s, g) => s + g.combs.length, 0);
+        const nPhotos = GROUPS.reduce((s, g) => s + g.combs.reduce((q, c) => q + c.photos, 0), 0);
+        $("stats").innerHTML = [[ICON.comb, nCombs, x.st.combs], [ICON.boxes, GROUPS.length, x.st.groups], [ICON.cam, nPhotos, x.st.photos]]
+            .map(s => `<li><div class="stat">${s[0]}<b>${num(s[1])}</b><span>${esc(plural(s[2], s[1]))}</span></div></li>`).join("");
+        $("secTitle").textContent = x.secs;
+        $("secN").textContent = pn(x.n.comb, nCombs);
+        $("grid").innerHTML = GROUPS.map(card).join("") + EXTRAS.map(extraCard).join("");
+        $("secs").hidden = false;
+        // المقال: slot 1 من غير صورة (العنوان فوق بداله)، وبعد كده صورة الخانة ثم نصها
+        let h = "";
+        const kick = fld(a, "section");
+        if (kick) h += `<h2>${safe(kick)}</h2><hr class="hr">`;
+        const n = slotCount(a);
+        for (let s = 1; s <= n; s++) {
+            if (s > 1) h += figure(s);
+            h += paras(a["dsc_" + lang + s] || "");
+        }
+        if (!L(h.replace(/<[^>]+>/g, ""))) { $("essay").hidden = true; $("hJump").hidden = true; }
+        else { $("essay").innerHTML = h; $("essay").hidden = false; $("hJump").hidden = false; }
+    }
+
+    // ===== تكبير صور المقال =====
+    $("essay").addEventListener("click", e => {
+        const im = e.target.closest(".im"); if (!im) return;
+        $("zoomImg").src = im.getAttribute("data-full"); $("zoom").hidden = false; document.body.style.overflow = "hidden";
+        if (typeof gtag === "function") gtag("event", "image_zoom", { page: "combs" });
+    });
+    const closeZoom = () => { $("zoom").hidden = true; $("zoomImg").removeAttribute("src"); document.body.style.overflow = ""; };
+    $("zoom").addEventListener("click", closeZoom);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("zoom").hidden) closeZoom(); });
+})();
+</script>
+</body>
+</html>

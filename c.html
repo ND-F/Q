@@ -597,6 +597,10 @@
             .image-pair-container { margin: 22px 0; }
         }
         body.dark .article-body p { color: var(--beige); }
+        /* عنوان فرعى جوه النص (<h3> فى الشيت، فقرة لوحده) */
+        .article-body h3 { font-size: 23px; font-weight: 800; line-height: 1.5; color: var(--burgundy); margin: 34px 0 14px; }
+        body.dark .article-body h3 { color: var(--gold); }
+        @media (max-width: 600px) { .article-body h3 { font-size: 21px; margin-top: 28px; } }
         body.lang-en .article-body { direction: ltr; }
         body.lang-ar .article-body { direction: rtl; }
 
@@ -1052,7 +1056,7 @@
     // نص الشيت: سطر فاضي = فقرة جديدة (مسافة ثابتة) بدل <br><br>، والسطر الواحد = <br>
     function paras(text) {
         return String(text || "").replace(/\r/g, "").split(/\n\s*\n+/).map(s => s.trim()).filter(Boolean)
-            .map(s => "<p>" + s.replace(/\n/g, "<br>") + "</p>").join("");
+            .map(s => /^<h3[\s>]/i.test(s) ? s : "<p>" + s.replace(/\n/g, "<br>") + "</p>").join(""); // <h3>عنوان فرعى</h3> فى فقرة لوحده = عنوان
     }
     function imageList(a) { return Array.from({ length: slotCount(a) }, (_, i) => a["image" + (i + 1)]); }
     const LINK_PREFIX = ""; // c.html: mia.nadimfoundation.org/<id>   (scan-b: q<id>)
