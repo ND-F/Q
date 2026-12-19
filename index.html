@@ -6,15 +6,15 @@
 <title>NADIM in The Museum of Islamic Art</title>
 <link rel="icon" type="image/svg+xml" href="images/icon-teal.svg?v=2">
 <script>
-    /* Fast Redirect: /?<path> -> /<path> (old links); otherwise the exhibition brief */
-    /* أمان: بنقبل بس رقم/كود قطعة (حروف وأرقام وشرطة)؛ أي حاجة تانية (//موقع-تاني أو javascript:) بتروح للتمهيد */
+    /* Fast Redirect: /?<path> -> /<path> (old links); otherwise the exhibition catalogue (Preface hidden since 2026-12-19) */
+    /* أمان: بنقبل بس رقم/كود قطعة (حروف وأرقام وشرطة)؛ أي حاجة تانية (//موقع-تاني أو javascript:) بتروح للكتالوج */
     const query = window.location.search.substring(1);
     const safePath = /^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*$/.test(query);
-    window.location.replace(safePath ? "/" + query : "/Preface" + (query && query.indexOf("=") > -1 ? "?" + query : ""));
+    window.location.replace(safePath ? "/" + query : "/catalogue/" + (query && query.indexOf("=") > -1 ? "?" + query : ""));
 </script>
-<meta http-equiv="refresh" content="0; url=/Preface">
+<meta http-equiv="refresh" content="0; url=/catalogue/">
 </head>
 <body style="background:#EAE8D8">
-<a href="/Preface">من حياة التحفة / From the Life of an Artefact</a>
+<a href="/catalogue/">من حياة التحفة / From the Life of an Artefact</a>
 </body>
 </html>

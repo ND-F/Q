@@ -3,7 +3,7 @@
 // _routes.json بيخلّي صفحة c والصور والخطوط والداتا ما تعدّيش عليه، عشان ما تستهلكش طلبات Functions.
 const BLOCKED_DIRS = [".git", ".github", ".claude", "tools", "catalogue-import", "node_modules", "functions", "api"];
 const BLOCKED_FILES = ["wrangler.jsonc", "vercel.json", "readme.md", ".assetsignore", "_routes.json", "_headers", "app.js", "style.css"]; // app.js و style.css اتشالوا، بس Cloudflare كان لسه محتفظ بنسخ قديمة منهم
-const ALLOWED = ["/api/feedback"]; // فانكشن ملاحظات الستاف
+const ALLOWED = ["/api/feedback", "/api/suggest"]; // ملاحظات الستاف + «اقترح تعديلًا» للزوار (2026-12-19)
 
 export async function onRequest({ request, next }) {
   let path = new URL(request.url).pathname;

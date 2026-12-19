@@ -983,6 +983,7 @@
         <div class="video-container" id="videoContainer"></div>
         <div class="reel-container" id="reelContainer"></div>
         <div id="heroSection"></div>
+        <div id="combTypes"></div>
         <div class="article-body" id="articleBody"></div>
     </main>
 
@@ -1340,18 +1341,18 @@
             || allArtworks.find(a => a.inventory_number && String(a.inventory_number).replace(/^\s*inv\.?\s*(no\.?)?/i, "").split(/[;,]/).some(part => normInv(part) === key));
     }
 
-    // أي لينك أو رقم مش موجود -> صفحة التمهيد (Preface). بنسيب بس باراميترات التتبّع (q, s, staff)
+    // أي لينك أو رقم مش موجود (وكمان التمهيد، متخبّى من 2026-12-19) -> كتالوج المعرض /catalogue/. بنسيب بس باراميترات التتبّع (q, s, staff)
     function goPreface() {
         const q = new URLSearchParams(location.search);
         q.delete("id"); q.delete("p");
         const rest = q.toString();
-        location.replace((location.hostname.includes("github.io") ? "/Q" : "") + "/Preface" + (rest ? "?" + rest : ""));
+        location.replace((location.hostname.includes("github.io") ? "/Q" : "") + "/catalogue/" + (rest ? "?" + rest : ""));
     }
 
     function initPiece(id) {
         if (!allArtworks || allArtworks.length === 0) return;
         artwork = findArtwork(id);
-        if (!artwork && String(id).trim().toUpperCase() !== "PREFACE") { goPreface(); return; }
+        if (!artwork || String(id).trim().toUpperCase() === "PREFACE") { artwork = null; goPreface(); return; }
         if(!artwork) artwork = allArtworks[0];
         if(!artwork) return;
 
@@ -1587,6 +1588,7 @@
         
         const infoBtnEl = document.getElementById("infoToggleBtn");
         if(infoBtnEl) infoBtnEl.setAttribute('data-tooltip', infoBtnEl.getAttribute(`data-${lang}`) || '');
+        if (window.miaAfterArticle) window.miaAfterArticle(); // أقسام الأمشاط (/combs) + زرار اقترح تعديلًا
         alignHeroToMeta();
         document.querySelectorAll("#heroSection .viewer, #articleBody .image-pair-wrapper").forEach(reserveSpace);
         // مفيش صورة أولى بتتحمّل (فيديو فوق، أو صفحة كلام بس): باقي الصور تبدأ على طول
@@ -2413,5 +2415,301 @@
     btn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } });
 })();
 </script>
+<!-- ===== 2026-12-19: (1) صفحة الأمشاط /combs: أقسام الأمشاط صور جنب بعض بعد أول قطعة، وكل قسم بيفتح كارت (زى Index Guidelines فى الويبسايت) و Explore More بتروح للقسم
+     (2) «اقترح تعديلًا» فى كل صفحات الكيو آر (زى الويبسايت): بيتبعت لـ /api/suggest ومنها لتاب feedback فى شيت QR ===== -->
+<style>
+    /* --- أقسام الأمشاط --- */
+    #combTypes { display: none; }
+    body.page-combs #combTypes { display: block; margin: 6px 0 46px; }
+    .ct-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+    .ct-head h2 { margin: 0; font-size: 22px; font-weight: 800; color: var(--burgundy); }
+    body.dark .ct-head h2 { color: var(--gold); }
+    .ct-head span { font-size: 14px; font-weight: 700; color: var(--teal); opacity: .75; }
+    body.dark .ct-head span { color: var(--beige); }
+    .ct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+    .ct-tile { display: flex; flex-direction: column; text-align: start; cursor: pointer; border: 1px solid rgba(6,68,76,.14); border-radius: 10px; background: #F4F1E6; padding: 0; overflow: hidden; color: var(--teal); font: inherit; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    body.dark .ct-tile { background: #0d5158; border-color: rgba(234,232,216,.16); color: var(--beige); }
+    .ct-tile:hover, .ct-tile:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(7,24,29,.16); border-color: var(--gold); outline: none; }
+    .ct-ph { position: relative; display: block; width: 100%; padding-bottom: 100%; background: #FBFAF5; }
+    body.dark .ct-ph { background: #EAE8D8; }
+    .ct-ph img { position: absolute; top: 10%; left: 10%; width: 80%; height: 80%; object-fit: contain; display: block; filter: drop-shadow(0 6px 8px rgba(6,68,76,.18)); }
+    .ct-tx { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .ct-t { font-weight: 800; font-size: 15px; line-height: 1.4; }
+    .ct-more { margin-top: auto; font-size: 13px; font-weight: 800; color: var(--burgundy); display: inline-flex; gap: 6px; align-items: center; }
+    body.dark .ct-more { color: var(--gold); }
+    .ct-more b { font-weight: 800; border-bottom: 1.5px solid currentColor; padding-bottom: 1px; }
+    body.page-combs #inv { font-size: 12.5px; line-height: 1.75; font-weight: 600; opacity: .85; letter-spacing: 0; direction: ltr; text-align: start; }
+    body.page-combs #articleBody p a.inv-link { color: inherit; font-weight: 800; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; white-space: nowrap; }
+    @media (min-width: 1000px) { body.page-combs #heroSection .viewer img { max-height: min(48vh, var(--hero-max-h, 72vh)) !important; } }
+    @media (max-width: 999px) { body.page-combs #heroSection .viewer img { max-height: 42vh !important; } }
+    @media (max-width: 600px) { .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ct-t { font-size: 14px; } }
+
+    /* --- الكروت المنبثقة (القسم + اقترح تعديل): نفس شكل الويبسايت --- */
+    .nd-pop { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 3000; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(7,24,29,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    .nd-pop.open { display: flex; }
+    .nd-card { position: relative; width: min(940px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: #F8F6F1; color: #1b2a2c; border-radius: 30px; padding: 40px 40px 30px; box-shadow: 0 24px 60px rgba(7,24,29,.35); font-family: 'Tajawal', sans-serif; }
+    body.dark .nd-card { background: #F3F0E6; }
+    .nd-x { position: absolute; top: 20px; inset-inline-end: 20px; width: 50px; height: 50px; border-radius: 50%; border: 0; background: #ECE8DD; color: #1b2a2c; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .nd-x svg { width: 20px; height: 20px; }
+    .nd-card h2 { margin: 0 0 18px; padding-inline-end: 56px; font-size: 34px; font-weight: 500; line-height: 1.25; color: #E1A93E; }
+    .nd-card p { margin: 0 0 14px; font-size: 17px; line-height: 1.85; }
+    .nd-card ul { margin: 0 0 16px; padding-inline-start: 22px; font-size: 17px; line-height: 1.9; }
+    .nd-card ul b, .nd-card .lbl { color: #5A1A23; font-weight: 800; }
+    .nd-thumbs { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; margin: 4px 0 12px; scrollbar-width: thin; }
+    .nd-thumbs a { flex: 0 0 auto; width: 92px; height: 92px; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 8px; border: 1px solid rgba(6,68,76,.12); }
+    .nd-thumbs a:hover { border-color: #E1A93E; }
+    .nd-thumbs img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .nd-invs { font-size: 13.5px; line-height: 1.8; color: #3a4a4c; direction: ltr; text-align: start; }
+    .nd-more { display: flex; justify-content: flex-end; margin-top: 18px; }
+    .nd-more a { color: #5A1A23; font-weight: 800; font-size: 20px; text-decoration: none; border-bottom: 2px solid #5A1A23; padding-bottom: 2px; }
+    .nd-more a:hover { color: #E1A93E; border-color: #E1A93E; }
+
+    /* --- اقترح تعديلًا --- */
+    .sg-open { display: inline-flex; align-items: center; gap: 10px; margin: 18px 0 40px; padding: 11px 22px; border: 0; border-radius: 999px; background: #5A1A23; color: #fff; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(90,26,35,.22); }
+    .sg-open:hover { background: #6e2530; }
+    .sg-open svg { width: 18px; height: 18px; }
+    .sg-card { border-radius: 6px; padding: 14px; width: min(1080px, 100%); background: #fff; }
+    .sg-in { border: 2px dashed #06444C; border-radius: 6px; padding: 34px 36px 30px; }
+    .sg-card .nd-x { top: 26px; inset-inline-end: 26px; background: #06444C; color: #fff; }
+    .sg-card h2 { color: #5A1A23; font-weight: 900; font-size: 36px; margin-bottom: 10px; }
+    .sg-sub { font-size: 18px; margin: 0 0 26px; }
+    .sg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+    .sg-f { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .sg-f label { font-size: 18px; color: #1b2a2c; }
+    .sg-f input, .sg-f textarea { font: inherit; font-size: 17px; padding: 14px 16px; border: 1px solid #06444C; border-radius: 0; background: #fff; color: #1b2a2c; width: 100%; box-sizing: border-box; }
+    .sg-f textarea { min-height: 130px; resize: vertical; }
+    .sg-f input:focus, .sg-f textarea:focus { outline: 3px solid #E1A93E; outline-offset: 0; }
+    .sg-drop { border: 2px dashed #06444C; padding: 26px 16px; text-align: center; font-size: 18px; cursor: pointer; }
+    .sg-drop.over { background: #F4F1E6; }
+    .sg-drop .up { width: 32px; height: 32px; border-radius: 50%; background: #06444C; color: #fff; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .sg-drop u { color: #06444C; }
+    .sg-files { font-size: 14px; color: #3a4a4c; margin-top: 8px; }
+    .sg-decl { display: flex; gap: 16px; align-items: flex-start; margin: 14px 0 26px; font-size: 16px; line-height: 1.7; color: #3a4a4c; }
+    .sg-decl input { width: 30px; height: 30px; flex-shrink: 0; margin-top: 2px; accent-color: #06444C; }
+    .sg-send { text-align: center; }
+    .sg-send button { font: inherit; font-size: 19px; font-weight: 800; background: #E1A93E; color: #06444C; border: 0; padding: 14px 52px; cursor: pointer; }
+    .sg-send button[disabled] { opacity: .6; cursor: wait; }
+    .sg-err { color: #a2242f; font-weight: 700; text-align: center; margin: 0 0 14px; min-height: 1em; }
+    .sg-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    @media (max-width: 760px) {
+        .nd-card { padding: 30px 20px 22px; border-radius: 22px; } .nd-card h2 { font-size: 27px; }
+        .nd-card p, .nd-card ul { font-size: 16px; }
+        .sg-card { padding: 8px; border-radius: 6px; } .sg-in { padding: 26px 16px 20px; } .sg-card h2 { font-size: 28px; }
+        .sg-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="nd-pop" id="ctPop" role="dialog" aria-modal="true" aria-labelledby="ctTitle">
+    <div class="nd-card">
+        <button class="nd-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <h2 id="ctTitle"></h2>
+        <div id="ctBody"></div>
+        <div class="nd-more"><a id="ctMore" href="#"></a></div>
+    </div>
+</div>
+
+<div class="nd-pop" id="sgPop" role="dialog" aria-modal="true" aria-labelledby="sgTitle">
+    <div class="nd-card sg-card"><div class="sg-in">
+        <button class="nd-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <form id="sgForm" novalidate>
+            <h2 id="sgTitle"></h2>
+            <p class="sg-sub" id="sgSub"></p>
+            <p class="sg-sub" id="sgPers" style="margin-bottom:16px"></p>
+            <div class="sg-grid">
+                <div>
+                    <div class="sg-f"><label for="sgName" id="sgNameL"></label><input id="sgName" name="name" autocomplete="name" maxlength="120" required></div>
+                    <div class="sg-f"><label for="sgEmail" id="sgEmailL"></label><input id="sgEmail" name="email" type="email" autocomplete="email" maxlength="160" required dir="ltr"></div>
+                    <div class="sg-f"><label for="sgPhone" id="sgPhoneL"></label><input id="sgPhone" name="phone" type="tel" autocomplete="tel" maxlength="40" dir="ltr"></div>
+                </div>
+                <div>
+                    <div class="sg-f"><label for="sgItem" id="sgItemL"></label><input id="sgItem" name="item" maxlength="80" required dir="ltr"></div>
+                    <div class="sg-f"><label for="sgMsg" id="sgMsgL"></label><textarea id="sgMsg" name="message" maxlength="4000" required></textarea></div>
+                    <div class="sg-f"><span id="sgFilesL" style="font-size:18px"></span>
+                        <div class="sg-drop" id="sgDrop" tabindex="0" role="button"><span class="up"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><div id="sgDropT"></div></div>
+                        <input type="file" id="sgFile" multiple accept="image/*,application/pdf" hidden>
+                        <div class="sg-files" id="sgFiles"></div>
+                    </div>
+                </div>
+            </div>
+            <label class="sg-hp" aria-hidden="true">Website <input id="sgHp" tabindex="-1" autocomplete="off"></label>
+            <label class="sg-decl"><input type="checkbox" id="sgDecl" required><span id="sgDeclT"></span></label>
+            <p class="sg-err" id="sgErr" role="alert"></p>
+            <div class="sg-send"><button type="submit" id="sgSend"></button></div>
+        </form>
+        <div id="sgDone" hidden style="text-align:center;padding:30px 0"><h2 id="sgDoneT" style="padding:0"></h2><p id="sgDoneP"></p><div class="sg-send"><button type="button" data-close id="sgDoneB"></button></div></div>
+    </div></div>
+</div>
+
+<script>
+(function () {
+    "use strict";
+    const AR = () => lang === "ar";
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const invText = s => String(s || "").replace(/^\s*Inv\.?\s*(nos?\.?)?\s*/i, "").trim();
+
+    // ===== الكروت المنبثقة: فتح / قفل (Esc، الضغط بره الكارت، زرار X) =====
+    let lastFocus = null;
+    function openPop(el) { lastFocus = document.activeElement; el.classList.add("open"); document.body.style.overflow = "hidden"; const f = el.querySelector("input:not([type=hidden]):not(.sg-hp input), .nd-x"); if (f) setTimeout(() => f.focus(), 30); }
+    function closePop(el) { el.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+    document.querySelectorAll(".nd-pop").forEach(p => {
+        p.addEventListener("click", e => { if (e.target === p || e.target.closest("[data-close]")) closePop(p); });
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".nd-pop.open").forEach(closePop); });
+
+    // ===== (1) أقسام الأمشاط فى صفحة /combs =====
+    // صورة كل قسم = مشط مميز منه (لو مالوش صورة: أول مشط ليه صورة)
+    const FEATURED = { SSC: "18858/1", DSC: "7054", DLC: "18860/1", DEP: "20660/1", DRK: "4926", DGD: "18766/2", DGR: "18860/5", DGO: "4938", DVG: "4948", DZM: "4955", DAC: "37773" };
+    const front = p => p && p.img ? p.img + ".webp" : "";
+    const okImg = src => src && (typeof hasFile !== "function" || hasFile(src));
+    const thumb = src => typeof thumbSrc === "function" ? thumbSrc(src) : src;
+    function groups() { return (allArtworks || []).filter(a => Array.isArray(a.pieces) && a.pieces.length); }
+    function pick(g) {
+        const want = FEATURED[g.id];
+        const p = g.pieces.find(x => invText(x.inventory_number) === want && okImg(front(x))) || g.pieces.find(x => okImg(front(x)));
+        return p ? front(p) : "";
+    }
+    function renderTypes() {
+        let box = $("combTypes");
+        const on = artwork && String(artwork.id) === "combs";
+        document.body.classList.toggle("page-combs", !!on);
+        if (!box) return;
+        if (!on) { box.innerHTML = ""; return; }
+        const gs = groups(), ar = AR();
+        const n = gs.reduce((s, g) => s + g.pieces.length, 0);
+        box.innerHTML = `<div class="ct-head"><h2>${ar ? "أنواع الأمشاط فى المعرض" : "The comb types in this exhibition"}</h2><span>${ar ? gs.length.toLocaleString("ar-EG") + " قسمًا · " + n.toLocaleString("ar-EG") + " مشطًا" : gs.length + " sections · " + n + " combs"}</span></div>
+            <div class="ct-grid">${gs.map(g => { const im = pick(g); const t = (ar ? g.title_ar : g.title_en) || g.title_en || g.id;
+                return `<button type="button" class="ct-tile" data-g="${esc(g.id)}"><span class="ct-ph">${im ? `<img src="${esc(thumb(im))}" alt="" loading="lazy" decoding="async">` : ""}</span>
+                <span class="ct-tx"><span class="ct-t">${t}</span><span class="ct-more"><b>${ar ? "اكتشف المزيد" : "Explore More"}</b><span aria-hidden="true">${ar ? "←" : "→"}</span></span></span></button>`; }).join("")}</div>`;
+        box.querySelectorAll(".ct-tile").forEach(b => b.addEventListener("click", () => openType(b.getAttribute("data-g"))));
+        linkInvs();
+    }
+    function uniq(list) { const seen = new Set(); return list.filter(x => x && !seen.has(x) && seen.add(x)); }
+    function openType(id) {
+        const g = groups().find(x => x.id === id); if (!g) return;
+        const ar = AR(), L = ar ? "ar" : "en", ps = g.pieces;
+        const title = g["title_" + L] || g.title_en;
+        const mats = uniq(ps.map(p => p["material_" + L] || p.material_en));
+        const dates = uniq(ps.map(p => p["date_" + L] || p.date_en)).slice(0, 4);
+        const acq = uniq(ps.map(p => p["acquisition_" + L] || p.acquisition_en)).slice(0, 4);
+        const num = x => ar ? Number(x).toLocaleString("ar-EG") : x;
+        let h = `<ul>
+            <li><b>${ar ? "عدد الأمشاط:" : "Combs:"}</b> ${num(ps.length)}</li>
+            ${mats.length ? `<li><b>${ar ? "المادة:" : "Material:"}</b> ${mats.join(ar ? "، " : ", ")}</li>` : ""}
+            ${dates.length ? `<li><b>${ar ? "التاريخ:" : "Date:"}</b> ${dates.join(" · ")}</li>` : ""}
+            ${acq.length ? `<li><b>${ar ? "طريقة الوصول للمتحف:" : "How they reached the museum:"}</b> ${acq.join(" · ")}</li>` : ""}
+            <li><b>${ar ? "القاعة:" : "Hall:"}</b> ${(ar ? g.hall_ar : g.hall_en) || ""}</li>
+        </ul>
+        <div class="nd-thumbs">${ps.filter(p => okImg(front(p))).map(p => `<a href="/${encodeURIComponent(g.id)}?p=${encodeURIComponent(invText(p.inventory_number).replace(/\//g, "-"))}" title="${esc(p.inventory_number)}"><img src="${esc(thumb(front(p)))}" alt="${esc(p.inventory_number)}" loading="lazy"></a>`).join("")}</div>
+        <p class="nd-invs"><span class="lbl">${ar ? "أرقام التسجيل:" : "Inventory numbers:"}</span> ${ps.map(p => esc(invText(p.inventory_number))).join(", ")}</p>`;
+        $("ctTitle").innerHTML = title;
+        $("ctBody").innerHTML = h;
+        $("ctBody").setAttribute("dir", ar ? "rtl" : "ltr"); $("ctTitle").setAttribute("dir", ar ? "rtl" : "ltr");
+        $("ctMore").textContent = ar ? "اكتشف المزيد..." : "Explore More...";
+        $("ctMore").href = "/" + encodeURIComponent(g.id);
+        $("ctPop").querySelector(".nd-card").setAttribute("dir", ar ? "rtl" : "ltr");
+        openPop($("ctPop"));
+        if (typeof gtag === "function") gtag("event", "comb_type_open", { group_id: g.id });
+    }
+    // رقم مشط فى المقال (No. 8323 / رقم 8323) = لينك للمشط نفسه فى قسمه
+    function linkInvs() {
+        const map = {};
+        groups().forEach(g => g.pieces.forEach(p => { map[invText(p.inventory_number)] = "/" + encodeURIComponent(g.id) + "?p=" + encodeURIComponent(invText(p.inventory_number).replace(/\//g, "-")); }));
+        document.querySelectorAll("#articleBody p").forEach(p => {
+            if (p.querySelector("a.inv-link")) return;
+            p.innerHTML = p.innerHTML.replace(/((?:No\.|رقم)\s*)(\d{3,5}(?:\/\d{1,2})?)(?![\d\/])/g, (m, pre, n) => map[n] ? `${pre}<a class="inv-link" href="${map[n]}" dir="ltr">${n}</a>` : m);
+        });
+    }
+
+    // ===== (2) اقترح تعديلًا: فى آخر كل صفحة =====
+    const SG_MAX_FILES = 3, SG_MAX_BYTES = 4 * 1024 * 1024;
+    let sgFiles = [];
+    function sgTexts() {
+        const ar = AR();
+        const T = ar ? {
+            btn: "اقترح تعديلًا", title: "اقترح تعديلًا", sub: "ساعدنا فى تدقيق معلومات هذه الصفحة", pers: "بياناتك الشخصية",
+            name: "الاسم بالكامل *", email: "البريد الإلكترونى *", phone: "رقم الموبايل", item: "رقم القطعة *", msg: "التعديل المقترح *",
+            files: "رفع ملفات", drop: 'اسحب الملفات هنا أو <u>تصفّح</u>', decl: "أقر بأن المعلومات الواردة فى هذا الطلب صحيحة ودقيقة على حد علمى، وأتحمل المسؤولية إذا ثبت أن أيًا منها غير صحيح.",
+            send: "إرسال", sending: "جارٍ الإرسال...", done: "شكرًا لك", doneP: "وصلنا اقتراحك، وسيراجعه فريقنا.", close: "إغلاق",
+            ph: { name: "اكتب اسمك", email: "اكتب بريدك الإلكترونى", phone: "اكتب رقمك", msg: "اكتب رسالتك..." },
+            eReq: "من فضلك املأ الخانات المطلوبة (*) ووافق على الإقرار.", eMail: "البريد الإلكترونى غير صحيح.", eFile: "حتى ٣ ملفات، كل ملف حتى ٤ ميجابايت.", eSend: "لم يصل الاقتراح. حاول مرة أخرى بعد قليل."
+        } : {
+            btn: "Suggest a change", title: "Suggest a Change", sub: "Help us refine the information on this page", pers: "Your personal information",
+            name: "Full Name *", email: "Email *", phone: "Mobile Number", item: "Item ID *", msg: "Suggest a change in *",
+            files: "Upload Files", drop: 'Drag and drop or <u>Browse</u>', decl: "I hereby declare that the information given in this application is true and correct to the best of my knowledge and belief. In case any information given in this application proves to be false or incorrect, I shall be responsible for the consequences.",
+            send: "Submit", sending: "Sending...", done: "Thank you", doneP: "Your suggestion has reached us. Our team will review it.", close: "Close",
+            ph: { name: "Type your name", email: "Type your email", phone: "Type your number", msg: "Type your message..." },
+            eReq: "Please fill in the required fields (*) and tick the declaration.", eMail: "The email address is not valid.", eFile: "Up to 3 files, 4 MB each.", eSend: "The suggestion did not go through. Please try again in a moment."
+        };
+        return T;
+    }
+    function renderSuggest() {
+        const body = $("articleBody"); if (!body || !artwork) return;
+        let btn = $("sgOpen");
+        if (!btn) { btn = document.createElement("button"); btn.type = "button"; btn.id = "sgOpen"; btn.className = "sg-open"; btn.addEventListener("click", openSuggest); }
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.2L15.6 5.2a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.2 19 4 20z"/></svg>${sgTexts().btn}`;
+        body.appendChild(btn);
+    }
+    function openSuggest() {
+        const T = sgTexts(), ar = AR();
+        const card = $("sgPop").querySelector(".nd-card"); card.setAttribute("dir", ar ? "rtl" : "ltr");
+        $("sgTitle").textContent = T.title; $("sgSub").textContent = T.sub; $("sgPers").textContent = T.pers;
+        $("sgNameL").textContent = T.name; $("sgEmailL").textContent = T.email; $("sgPhoneL").textContent = T.phone;
+        $("sgItemL").textContent = T.item; $("sgMsgL").textContent = T.msg; $("sgFilesL").textContent = T.files;
+        $("sgDropT").innerHTML = T.drop; $("sgDeclT").textContent = T.decl; $("sgSend").textContent = T.send;
+        $("sgName").placeholder = T.ph.name; $("sgEmail").placeholder = T.ph.email; $("sgPhone").placeholder = T.ph.phone; $("sgMsg").placeholder = T.ph.msg;
+        $("sgDoneT").textContent = T.done; $("sgDoneP").textContent = T.doneP; $("sgDoneB").textContent = T.close;
+        const p = typeof currentPiece === "function" ? currentPiece() : null;
+        if (!$("sgItem").dataset.touched) $("sgItem").value = artwork.id + (p ? " (" + invText(p.inventory_number) + ")" : (artwork.inventory_number && String(artwork.id) !== "combs" ? " (" + invText(artwork.inventory_number) + ")" : ""));
+        $("sgErr").textContent = ""; $("sgForm").hidden = false; $("sgDone").hidden = true;
+        openPop($("sgPop"));
+        if (typeof gtag === "function") gtag("event", "suggest_open", { artifact_id: artwork.id });
+    }
+    $("sgItem").addEventListener("input", () => { $("sgItem").dataset.touched = "1"; });
+    function showFiles() { $("sgFiles").textContent = sgFiles.map(f => f.name).join(" · "); }
+    function addFiles(list) {
+        for (const f of list) {
+            if (sgFiles.length >= SG_MAX_FILES || f.size > SG_MAX_BYTES) { $("sgErr").textContent = sgTexts().eFile; continue; }
+            sgFiles.push(f);
+        }
+        showFiles();
+    }
+    const drop = $("sgDrop");
+    drop.addEventListener("click", () => $("sgFile").click());
+    drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("sgFile").click(); } });
+    $("sgFile").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+    ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+    ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+    drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+    const toB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = no; r.readAsDataURL(f); });
+    $("sgForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const T = sgTexts(), v = id => $(id).value.trim();
+        if (!v("sgName") || !v("sgEmail") || !v("sgItem") || !v("sgMsg") || !$("sgDecl").checked) { $("sgErr").textContent = T.eReq; return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("sgEmail"))) { $("sgErr").textContent = T.eMail; return; }
+        $("sgErr").textContent = ""; $("sgSend").disabled = true; $("sgSend").textContent = T.sending;
+        try {
+            const files = [];
+            for (const f of sgFiles) files.push({ name: f.name.slice(0, 120), type: f.type || "application/octet-stream", data: await toB64(f) });
+            const p = typeof currentPiece === "function" ? currentPiece() : null;
+            const r = await fetch("/api/suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+                page: artwork.id, piece: p ? p.inventory_number : "", item: v("sgItem"), name: v("sgName"), email: v("sgEmail"), phone: v("sgPhone"),
+                message: v("sgMsg"), lang: lang, url: location.href, website: $("sgHp").value, files: files,
+                req_id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()) }) });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+            $("sgForm").reset(); sgFiles = []; showFiles(); delete $("sgItem").dataset.touched;
+            $("sgForm").hidden = true; $("sgDone").hidden = false;
+            if (typeof gtag === "function") gtag("event", "suggest_sent", { artifact_id: artwork.id });
+        } catch (err) {
+            $("sgErr").textContent = T.eSend;
+        } finally { $("sgSend").disabled = false; $("sgSend").textContent = T.send; }
+    });
+
+    window.miaAfterArticle = function () { try { renderTypes(); renderSuggest(); } catch (e) { if (window.console) console.error(e); } };
+    if (typeof artwork !== "undefined" && artwork) window.miaAfterArticle();
+})();
+</script>
+
 </body>
 </html>
