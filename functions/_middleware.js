@@ -12,7 +12,7 @@ const ALLOWED = ["/api/feedback", "/api/suggest"]; // ملاحظات الستا�
 // الصور والداتا والخطوط والـ API وصفحة الاستاف وشاشة المتحف (?screen=1 والقطعة اللى بتفتح جوه الشاشة) بيفضلوا هنا.
 // للرجوع فى دقيقة: MOVE_TO_SITE = false والموقع ده يرجع يعرض الصفحات بنفسه زى الأول.
 // التحويل 302 (مؤقت) عن قصد: الموبايل ما يحفظهوش، فلو رجعنا فى أى وقت كل الكودات ترجع هنا على طول.
-const MOVE_TO_SITE = false;
+const MOVE_TO_SITE = true;
 const SITE = "https://nadimfoundation.org";
 const MOVE_HOSTS = ["mia.nadimfoundation.org"];
 const STAY_FIRST = ["images", "phone", "thumb", "fonts", "data", "api", "staff-ndf-mia-only-7k3q", "catalogue2", "catalogue3"];
