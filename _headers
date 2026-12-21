@@ -30,14 +30,19 @@
   Cache-Control: public, max-age=300
 
 # نسخ الموبايل والصور الصغيرة: اللينك فيه بصمة الصورة (?v=)، فالموبايل يحتفظ بيها سنة؛ لو الصورة اتغيرت البصمة بتتغير لوحدها
+# الويبسايت (2026-12-21) بيعرض الصفحة على nadimfoundation.org/events/mia/<id> والصور والخطوط بتيجي من هنا: الخطوط لازم
+# تسمح بموقع تاني (المتصفح بيرفض خط من دومين تاني من غيرها)، ونسخ الموبايل والصغيرة كمان علشان التحميل (fetch) يشتغل
 /phone/*
+  Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=31536000, immutable
 
 /thumb/*
+  Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=31536000, immutable
 
 # الخط (Tajawal) مش بيتغير
 /fonts/*
+  Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=31536000, immutable
 
 # صفحة الاستاف: ما تظهرش في جوجل

@@ -27,6 +27,15 @@
     <link rel="preload" href="data/files.json" as="fetch" crossorigin="anonymous">
 
     <script>
+      // الويبسايت (2026-12-21): نفس الصفحة بتفتح كمان على nadimfoundation.org/events/mia/<id>. الويبسايت بياخد نسخة منها
+      // وبيحط <base href="https://mia.nadimfoundation.org/">، فالصور والداتا والخطوط بتيجي من هنا (Cloudflare) زي ما هي.
+      // اللينكات وعنوان الصفحة لازم يفضلوا على الويبسايت: miaLink("/DEP?p=1") = https://nadimfoundation.org/events/mia/DEP?p=1
+      // هنا على mia الدالة بترجّع اللينك زي ما هو.
+      window.MIA_PAGE_ROOT = (function () { var m = location.pathname.match(/^(.*\/events\/mia\/)/); return m ? location.origin + m[1] : ''; })();
+      window.miaLink = function (p) { return window.MIA_PAGE_ROOT ? window.MIA_PAGE_ROOT + String(p).replace(/^\//, '') : p; };
+    </script>
+
+    <script>
       // Google Analytics: بيتحمّل بعد ما الصورة الأولى تظهر (أو بعد 8 ثواني)، عشان ما ياخدش من سرعة النت أول ما الصفحة تفتح.
       // الأحداث اللي بتحصل قبله بتستنى في dataLayer وبتتبعت لما يتحمّل، فمفيش حاجة بتضيع.
       window.miaStartAnalytics = function () {
@@ -56,7 +65,7 @@
         var st = new URLSearchParams(location.search).get('staff');
         if (st === '1') localStorage.setItem('mia_staff', '1');
         if (st === '0') localStorage.removeItem('mia_staff');
-        if (localStorage.getItem('mia_staff') === '1' || location.hostname !== 'mia.nadimfoundation.org') miaGa.traffic_type = 'internal';
+        if (localStorage.getItem('mia_staff') === '1' || !/^(mia\.)?nadimfoundation\.org$/.test(location.hostname)) miaGa.traffic_type = 'internal';
       } catch (e) {}
       gtag('set', miaGa);
       gtag('config', 'G-RWD0WHS7EV');
@@ -1219,7 +1228,7 @@
     const HD_OFF = navigator.webdriver || (navigator.connection && navigator.connection.saveData); // أدوات الـ PDF والاختبار، و"توفير البيانات"
     function fetchHD() { return hdAsked || (hdAsked = (HD_OFF ? Promise.resolve(null) : fetch(HD_BASE + "hd.json").then(r => r.ok ? r.json() : null)).then(j => (HD = (j && j.files) || {})).catch(() => (HD = {}))); }
     // اسم الصورة من أي شكل لينك (كامل، أو نسخة الموبايل phone/، أو الصغيرة thumb/) -> images/...
-    function hdKey(src) { let k = String(src || ""); try { k = new URL(k, location.href).pathname; } catch (e) {} k = decodeURIComponent(k).replace(/^[/]/, "").replace(/[?].*$/, ""); return k.replace(/^(phone|thumb)[/]/, "images/"); }
+    function hdKey(src) { let k = String(src || ""); try { k = new URL(k, document.baseURI).pathname; } catch (e) {} k = decodeURIComponent(k).replace(/^[/]/, "").replace(/[?].*$/, ""); return k.replace(/^(phone|thumb)[/]/, "images/"); }
     function hdSrc(src) { const k = hdKey(src), h = HD && HD[k]; return h ? HD_BASE + "i/" + k.replace(/^images\//, "") + "?v=" + h[2] : null; }
     function hdPageBusy() { return Array.from(document.images).some(i => i.getAttribute("src") && !i.complete); }
     // بعد ما كل صور الصفحة تخلص: بننزّل في الخلفية HD لكل صور الصفحة، واحدة ورا التانية (قرار 2026-12-13: لكل الزوار).
@@ -1298,7 +1307,7 @@
             if (!artwork) return; // جاري التحويل لصفحة التمهيد
             if (artwork && artwork.pieces) syncPieceUrl();
             else if (window.location.search.includes("id=")) {
-                window.history.replaceState({id: finalId}, '', finalId);
+                window.history.replaceState({id: finalId}, '', miaLink(finalId));
             }
         } catch(e) { console.error(e); showLoadError(e); }
     }
@@ -1346,7 +1355,8 @@
         const q = new URLSearchParams(location.search);
         q.delete("id"); q.delete("p");
         const rest = q.toString();
-        location.replace((location.hostname.includes("github.io") ? "/Q" : "") + "/catalogue/" + (rest ? "?" + rest : ""));
+        const root = MIA_PAGE_ROOT ? MIA_PAGE_ROOT.replace(/events\/mia\/$/, "") : (location.hostname.includes("github.io") ? "/Q/" : "/");
+        location.replace(root + "catalogue/" + (rest ? "?" + rest : ""));
     }
 
     function initPiece(id) {
@@ -1857,7 +1867,7 @@
     function syncPieceUrl() {
         let p = currentPiece();
         let url = LINK_PREFIX + artwork.id + (p && pieceIdx > 0 ? "?p=" + encodeURIComponent(normInv(p.inventory_number)) : "");
-        window.history.replaceState({ id: artwork.id }, "", url);
+        window.history.replaceState({ id: artwork.id }, "", miaLink(url));
     }
 
     document.addEventListener("keydown", (e) => {
@@ -2195,7 +2205,7 @@
     function closeDownloadMenu(){ let m = document.getElementById("dlMenu"); if (m) m.remove(); }
 
     // ===== أدوات مشتركة للتحميل =====
-    function absURL(u){ try { return new URL(u, location.href).href; } catch(e){ return u; } }
+    function absURL(u){ try { return new URL(u, document.baseURI).href; } catch(e){ return u; } }
     function dlFilename(){
         let n = (artwork.inventory_number ? artwork.inventory_number + " - " : "") + (artwork.title_en || artwork.title_ar || String(artwork.id));
         n = n.replace(/<[^>]*>/g, "").replace(/[\/\\:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim();
@@ -2600,13 +2610,13 @@
             ${acq.length ? `<li><b>${ar ? "طريقة الوصول للمتحف:" : "How they reached the museum:"}</b> ${acq.join(" · ")}</li>` : ""}
             <li><b>${ar ? "القاعة:" : "Hall:"}</b> ${(ar ? g.hall_ar : g.hall_en) || ""}</li>
         </ul>
-        <div class="nd-thumbs">${ps.filter(p => okImg(front(p))).map(p => `<a href="/${encodeURIComponent(g.id)}?p=${encodeURIComponent(invText(p.inventory_number).replace(/\//g, "-"))}" title="${esc(p.inventory_number)}"><img src="${esc(thumb(front(p)))}" alt="${esc(p.inventory_number)}" loading="lazy"></a>`).join("")}</div>
+        <div class="nd-thumbs">${ps.filter(p => okImg(front(p))).map(p => `<a href="${miaLink("/" + encodeURIComponent(g.id) + "?p=" + encodeURIComponent(invText(p.inventory_number).replace(/\//g, "-")))}" title="${esc(p.inventory_number)}"><img src="${esc(thumb(front(p)))}" alt="${esc(p.inventory_number)}" loading="lazy"></a>`).join("")}</div>
         <p class="nd-invs"><span class="lbl">${ar ? "أرقام التسجيل:" : "Inventory numbers:"}</span> ${ps.map(p => esc(invText(p.inventory_number))).join(", ")}</p>`;
         $("ctTitle").innerHTML = title;
         $("ctBody").innerHTML = h;
         $("ctBody").setAttribute("dir", ar ? "rtl" : "ltr"); $("ctTitle").setAttribute("dir", ar ? "rtl" : "ltr");
         $("ctMore").textContent = ar ? "اكتشف المزيد..." : "Explore More...";
-        $("ctMore").href = "/" + encodeURIComponent(g.id);
+        $("ctMore").href = miaLink("/" + encodeURIComponent(g.id));
         $("ctPop").querySelector(".nd-card").setAttribute("dir", ar ? "rtl" : "ltr");
         openPop($("ctPop"));
         if (typeof gtag === "function") gtag("event", "comb_type_open", { group_id: g.id });
@@ -2614,7 +2624,7 @@
     // رقم مشط فى المقال (No. 8323 / رقم 8323) = لينك للمشط نفسه فى قسمه
     function linkInvs() {
         const map = {};
-        groups().forEach(g => g.pieces.forEach(p => { map[invText(p.inventory_number)] = "/" + encodeURIComponent(g.id) + "?p=" + encodeURIComponent(invText(p.inventory_number).replace(/\//g, "-")); }));
+        groups().forEach(g => g.pieces.forEach(p => { map[invText(p.inventory_number)] = miaLink("/" + encodeURIComponent(g.id)) + "?p=" + encodeURIComponent(invText(p.inventory_number).replace(/\//g, "-")); }));
         document.querySelectorAll("#articleBody p").forEach(p => {
             if (p.querySelector("a.inv-link")) return;
             p.innerHTML = p.innerHTML.replace(/((?:No\.|رقم)\s*)(\d{3,5}(?:\/\d{1,2})?)(?![\d\/])/g, (m, pre, n) => map[n] ? `${pre}<a class="inv-link" href="${map[n]}" dir="ltr">${n}</a>` : m);

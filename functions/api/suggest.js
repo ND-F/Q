@@ -5,12 +5,17 @@
 // الملفات (لحد 3، كل واحد لحد 4 ميجا) بتتبعت للسكريبت فى files؛ السكريبت بيحفظها فى Drive لو نسخته فيها fbSaveFiles_
 // (feedback.gs بعد 2026-12-19). النسخة القديمة بتتجاهلها والكلام بيتسجل عادى.
 
-const ORIGINS = /^https:\/\/((mia\.nadimfoundation\.org)|(([\w-]+\.)?ndf-mia-site\.pages\.dev))$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+// الويبسايت (2026-12-21): الصفحة بتفتح كمان على nadimfoundation.org/events/mia/<id> وبتبعت الاقتراح هنا من دومين تاني (CORS)
+const ORIGINS = /^https:\/\/((mia\.|test\.)?nadimfoundation\.org|(([\w-]+\.)?ndf-mia-site\.pages\.dev))$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const MAX_FILES = 3, MAX_FILE_B64 = Math.ceil(4 * 1024 * 1024 * 4 / 3) + 8, MAX_BODY = 17 * 1024 * 1024;
 const FILE_TYPES = /^(image\/(jpeg|png|webp|gif|heic|heif)|application\/pdf)$/;
 
-function json(o, status) {
-  return new Response(JSON.stringify(o), { status: status || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+// الرد بيسمح بس للدومين اللى بعت الطلب لو هو من ORIGINS
+function cors(origin) {
+  return ORIGINS.test(origin || "") ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin" } : {};
+}
+function json(o, status, origin) {
+  return new Response(JSON.stringify(o), { status: status || 200, headers: Object.assign({ "Content-Type": "application/json", "Cache-Control": "no-store" }, cors(origin)) });
 }
 const cut = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").slice(0, n).trim();
 
@@ -27,25 +32,25 @@ function tooMany(ip) {
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!env.FEEDBACK_URL || !env.FEEDBACK_KEY) return json({ ok: false, error: "not configured" }, 503);
   const origin = request.headers.get("Origin") || "";
-  if (!ORIGINS.test(origin)) return json({ ok: false, error: "origin" }, 403);
-  if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY) return json({ ok: false, error: "too large" }, 413);
-  if (tooMany(request.headers.get("CF-Connecting-IP") || "?")) return json({ ok: false, error: "too many requests" }, 429);
+  if (!env.FEEDBACK_URL || !env.FEEDBACK_KEY) return json({ ok: false, error: "not configured" }, 503, origin);
+  if (!ORIGINS.test(origin)) return json({ ok: false, error: "origin" }, 403, origin);
+  if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY) return json({ ok: false, error: "too large" }, 413, origin);
+  if (tooMany(request.headers.get("CF-Connecting-IP") || "?")) return json({ ok: false, error: "too many requests" }, 429, origin);
 
   let b;
-  try { b = await request.json(); } catch (e) { return json({ ok: false, error: "bad json" }, 400); }
-  if (cut(b.website, 50)) return json({ ok: true }); // خانة مخفية: البوتات بس اللى بتملاها
+  try { b = await request.json(); } catch (e) { return json({ ok: false, error: "bad json" }, 400, origin); }
+  if (cut(b.website, 50)) return json({ ok: true }, 200, origin); // خانة مخفية: البوتات بس اللى بتملاها
 
   const page = cut(b.page, 40), name = cut(b.name, 120), email = cut(b.email, 160), phone = cut(b.phone, 40);
   const item = cut(b.item, 80), message = cut(b.message, 4000), piece = cut(b.piece, 60), url = cut(b.url, 300), lang = b.lang === "en" ? "en" : "ar";
-  if (!page || !name || !item || !message) return json({ ok: false, error: "missing" }, 400);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: "email" }, 400);
+  if (!page || !name || !item || !message) return json({ ok: false, error: "missing" }, 400, origin);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: "email" }, 400, origin);
 
   const files = [];
   for (const f of (Array.isArray(b.files) ? b.files : []).slice(0, MAX_FILES)) {
     const data = String(f && f.data || ""), type = cut(f && f.type, 60);
-    if (!data || data.length > MAX_FILE_B64 || !FILE_TYPES.test(type) || !/^[A-Za-z0-9+/=]+$/.test(data)) return json({ ok: false, error: "file" }, 400);
+    if (!data || data.length > MAX_FILE_B64 || !FILE_TYPES.test(type) || !/^[A-Za-z0-9+/=]+$/.test(data)) return json({ ok: false, error: "file" }, 400, origin);
     files.push({ name: cut(f.name, 120) || "file", type: type, data: data });
   }
 
@@ -65,11 +70,18 @@ export async function onRequestPost({ request, env }) {
     const r = await fetch(env.FEEDBACK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), redirect: "follow" });
     const txt = await r.text();
     let out;
-    try { out = JSON.parse(txt); } catch (e) { return json({ ok: false, error: "script reply not JSON" }, 502); }
-    return json({ ok: !!out.ok, ref: out.ref || "" }, out.ok ? 200 : 502);
+    try { out = JSON.parse(txt); } catch (e) { return json({ ok: false, error: "script reply not JSON" }, 502, origin); }
+    return json({ ok: !!out.ok, ref: out.ref || "" }, out.ok ? 200 : 502, origin);
   } catch (e) {
-    return json({ ok: false, error: "script unreachable" }, 502);
+    return json({ ok: false, error: "script unreachable" }, 502, origin);
   }
+}
+
+// المتصفح بيسأل الأول (preflight) قبل ما يبعت JSON من دومين تاني
+export function onRequestOptions({ request }) {
+  const origin = request.headers.get("Origin") || "";
+  if (!ORIGINS.test(origin)) return new Response(null, { status: 403 });
+  return new Response(null, { status: 204, headers: Object.assign({ "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" }, cors(origin)) });
 }
 
 export function onRequest() {
