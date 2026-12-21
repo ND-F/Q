@@ -1,11 +1,20 @@
 {
   "version": 1,
-  "description": "The middleware checks every path except the site's own pages, photos, fonts and data, which skip Functions.",
-  "include": ["/*"],
+  "description": "The middleware checks every path except photos, fonts, data, the staff page and the colour-test catalogues, which skip Functions. Since 2026-12-21 the home page, /c and /catalogue go through it too, so MOVE_TO_SITE can send them to the website.",
+  "include": [
+    "/*"
+  ],
   "exclude": [
-    "/c", "/c.html", "/", "/index.html",
-    "/images/*", "/thumb/*", "/phone/*", "/fonts/*", "/data/*",
-    "/staff-ndf-mia-only-7k3q", "/staff-ndf-mia-only-7k3q/*",
-    "/catalogue", "/catalogue/*", "/catalogue2", "/catalogue2/*", "/catalogue3", "/catalogue3/*"
+    "/images/*",
+    "/thumb/*",
+    "/phone/*",
+    "/fonts/*",
+    "/data/*",
+    "/staff-ndf-mia-only-7k3q",
+    "/staff-ndf-mia-only-7k3q/*",
+    "/catalogue2",
+    "/catalogue2/*",
+    "/catalogue3",
+    "/catalogue3/*"
   ]
 }
