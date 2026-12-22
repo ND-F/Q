@@ -14,7 +14,7 @@
     <meta property="og:description" content="قصة كل قطعة من مؤسسة نديم في متحف الفن الإسلامي بالقاهرة. The story of each NADIM Foundation piece at the Museum of Islamic Art, Cairo.">
     <meta property="og:image" content="https://mia.nadimfoundation.org/images/logo-h-teal.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#EAE8D8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#06444C" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark"><!-- the site has its own dark mode: stops Chrome/Samsung forced dark from recolouring it -->
     
@@ -151,17 +151,18 @@
             --burgundy: #4A121C;
             --midnight: #07181D;
             --offehite: #F5F1E8;
+            --page: #FBFAF7; /* خلفية الصفحة الفاتحة = صفحات nadimfoundation.org بالظبط (site.css: --page-bg + body::before) */
         }
         
         body { 
             margin: 0; font-family: 'Tajawal', sans-serif; 
             font-weight: 500; /* إجبار كل نصوص الموقع على Medium كبداية */
-            background: var(--beige); color: var( --teal); 
+            background: var(--page); color: var( --teal); 
             transition: background 0.4s ease, color 0.4s ease; overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             padding-top: 95px; 
         }
-        body.dark { background: var( --teal); color: var(--beige); }
+        body.dark { background: var( --teal); color: var(--beige); --page: var(--beige); /* الدارك زي ما هو */ }
         body { color-scheme: light; } body.dark { color-scheme: dark; } /* built-in controls (scrollbar, buttons) follow the site's own mode */
         
         
@@ -174,11 +175,11 @@
             top: 0; left: 0;
             width: 100vw; height: 100vh;
             
-            background-image: url('images/pattern-teal.svg?v=2');
-            background-size: 80px 80px; /* قللنا الحجم لـ 55px عشان الأيقونات تقرب من بعضها (كانت 80) */
+            background-image: url('images/pattern-site.svg'); /* نسخة من static/img/pattern-dark.svg بتاع الويبسايت */
+            background-size: 132px;
             background-position: center;
             
-            opacity: 0.04; /*  ضاعفنا درجة الوضوح مرتين لـ 0.09 (كانت 0.03) */
+            opacity: 0.055;
             pointer-events: none; 
             z-index: -1; 
             transition: background-image 0.4s ease, opacity 0.4s ease;
@@ -186,6 +187,7 @@
 
         body.dark::before {
             background-image: url('images/pattern-beige.svg?v=2');
+            background-size: 80px 80px;
             opacity: 0.02; /* زودنا الوضوح في وضع الدارك كمان */
         }
         
@@ -195,7 +197,7 @@
         /* ========================================== */
         #museumHeader { 
             position: fixed; top: 0; left: 0; width: 100%; box-sizing: border-box; 
-            background: #EAE8D8 !important; 
+            background: var(--page) !important; 
             /* التعديل 1: خلينا البادينج 20px عشان يتساوى مع حواف الصفحة */
             padding: 15px 20px; 
             display: flex; flex-direction: column; 
@@ -309,7 +311,7 @@
             overflow: hidden; 
             position: relative; /* الكافر أصبح جزء من الصفحة وبيتحرك معاها */
             display: none;
-            background: var( --beige);
+            background: var(--page);
             margin: 0; padding: 0;
             transition: background 0.4s ease; /* عشان يتغير بنعومة مع الثيم */
         }
@@ -532,7 +534,7 @@
                 position: fixed; top: 0; 
                 right: -100%; left: auto;
                 width: 80%; max-width: 350px; height: 100vh; overflow-y: auto;
-                background: var(--beige); z-index: 999; 
+                background: var(--page); z-index: 999; 
                 padding: calc(var(--hdr-h, 70px) + 30px) 30px 40px; box-shadow: -5px 0 25px rgba(0,0,0,0.2);
                 transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
             }
@@ -541,14 +543,15 @@
             .article-header::before {
                 content: "";
                 position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                background-image: url('images/pattern-teal.svg?v=2');
-                background-size: 55px 55px; 
+                background-image: url('images/pattern-site.svg');
+                background-size: 132px; 
                 background-position: center;
-                opacity: 0.05; 
+                opacity: 0.055; 
                 pointer-events: none; z-index: 0;
             }
             body.dark .article-header::before {
                 background-image: url('images/pattern-beige.svg?v=2');
+                background-size: 55px 55px;
                 opacity: 0.035;
             }
             /* رفع الكلام فوق الووتر مارك عشان يفضل مقروء */
@@ -833,7 +836,7 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
-        #fullscreenModal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: var(--beige); z-index: 10001; } /* solid: the page must not show behind the zoomed photo (cut-out photos have transparent gaps) */
+        #fullscreenModal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: var(--page); z-index: 10001; } /* solid: the page must not show behind the zoomed photo (cut-out photos have transparent gaps) */
         body.dark #fullscreenModal { background: var(--teal); }
         #modalContent { display: flex; height: 100%; align-items: center; justify-content: center; overflow: hidden; }
         #modalImage { max-width: 95%; max-height: 95%; object-fit: contain; cursor: grab; transform-origin: center center; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.2)); }
@@ -874,7 +877,7 @@
 
         /* ===== قائمة التحميل (PDF / HTML) ===== */
         .dl-overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(6,68,76,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); z-index: 3000; display: flex; align-items: center; justify-content: center; }
-        .dl-menu { background: var(--beige); color: var(--teal); border: 1px solid var(--gold); border-radius: 18px; padding: 22px 18px; width: 260px; max-width: 84vw; box-shadow: 0 20px 60px rgba(0,0,0,.4); text-align: center; font-family: 'Tajawal', sans-serif; }
+        .dl-menu { background: var(--page); color: var(--teal); border: 1px solid var(--gold); border-radius: 18px; padding: 22px 18px; width: 260px; max-width: 84vw; box-shadow: 0 20px 60px rgba(0,0,0,.4); text-align: center; font-family: 'Tajawal', sans-serif; }
         body.dark .dl-menu { background: var(--teal); color: var(--beige); }
         .dl-title { font-size: 18px; font-weight: 800; margin-bottom: 16px; }
         .dl-opt { display: block; width: 100%; box-sizing: border-box; margin: 8px 0; padding: 13px; border: none; border-radius: 12px; background: var(--gold); color: #fff; font-size: 16px; font-weight: 700; font-family: 'Tajawal', sans-serif; cursor: pointer; transition: transform .15s ease, filter .15s ease; }
@@ -1320,7 +1323,7 @@
         let box = document.createElement("div");
         box.id = "loadError";
         box.setAttribute("role", "alert");
-        box.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#EAE8D8;color:#06444C;font-family:Tajawal,sans-serif;font-size:18px;line-height:1.7;";
+        box.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:var(--page);color:#06444C;font-family:Tajawal,sans-serif;font-size:18px;line-height:1.7;";
         let msg = document.createElement("div");
         msg.textContent = ar ? "النت ضعيف ومقدرناش نجيب بيانات القطعة." : "The connection is weak and the piece could not be loaded.";
         let btn = document.createElement("button");
