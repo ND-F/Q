@@ -151,7 +151,7 @@
         .site-logo { height: 34px; } .mia-logo { height: 34px; }
         .top.is-small .site-logo { height: 27px; } .top.is-small .mia-logo { height: 27px; }
         .nav-toggle { display: block; }
-        .top-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 6px 0 12px; max-height: calc(100vh - var(--bar-h)); overflow: auto; }
+        .top-nav { display: none; width: 100%; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; gap: 0; padding: 6px 0 12px; max-height: calc(100vh - var(--bar-h)); overflow: auto; }
         .top.open .top-nav { display: flex; }
         .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
         .top.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -259,7 +259,8 @@
 
     /* ===== card: نفس ترتيب معلومات صفحة القطعة ===== */
     .card { display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; min-width: 0; }
-    .card .ph { position: relative; aspect-ratio: 1; background: var(--panel); border-radius: 3px; display: flex; align-items: center; justify-content: center; padding: 8%; overflow: hidden; }
+    /* the star above the picture and the counts under it, never on it (Dec 22) */
+    .card .ph { position: relative; aspect-ratio: 7 / 8; background: var(--panel); border-radius: 3px; display: flex; align-items: center; justify-content: center; padding: 34px 8% 42px; overflow: hidden; }
     .card .ph > img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; transition: transform .5s ease; }
     .mos { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; width: 100%; height: 100%; }
     .mos.n1 { grid-template-columns: 1fr; } .mos.n2 { grid-template-rows: 1fr; }
@@ -282,11 +283,11 @@
     .ch .ic { font-size: 12px; }
     .ch.hl { background: var(--gold); color: var(--midnight); }
     .card .tx { padding: 15px 2px 0; display: flex; flex-direction: column; flex: 1; min-width: 0; }
-    .card .t { font-weight: 900; color: var(--t-card); font-size: 1.07rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+    .card .t { font-weight: 900; color: var(--t-card); font-size: 1.07rem; line-height: 1.4; }
     .card .rl { width: 32px; border-top: 2px solid var(--rule); margin: 11px 0 9px; flex-shrink: 0; }
     .card .ln { display: flex; gap: 7px; align-items: flex-start; font-size: .86rem; line-height: 1.55; opacity: .92; margin-top: 3px; }
     .card .ln .ic { font-size: 14px; margin-top: 3px; opacity: .6; }
-    .card .ln span { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; }
+    .card .ln span { min-width: 0; }
     .card .ln.dt span { display: block; overflow: visible; } /* التاريخ يظهر كامل دايمًا */
     .card .ft { margin-top: auto; padding-top: 11px; display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
     .card .hall { font-weight: 800; font-size: .92rem; color: var(--hall); }
@@ -396,6 +397,7 @@
 .to-top:hover { background: #fff; }
 @media (max-width: 640px) { .to-top { width: 40px; height: 40px; inset-inline-end: 14px; inset-block-end: calc(14px + env(safe-area-inset-bottom)); } }
 .to-top{border:0;background:rgba(6,68,76,.5);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.to-top:hover{background:rgba(6,68,76,.78)}.top::before{display:none}.top,.top.scrolled{background:rgba(6,68,76,.86)}@media(max-width:1100px){.top{--bar-h:56px}.top .in{flex-wrap:nowrap;min-height:56px;padding:6px 18px}.top.is-small .in{min-height:50px}.top .site-logo,.top.is-small .site-logo,.top .mia-logo,.top.is-small .mia-logo{height:36px}.brands{gap:10px}.brands .sep{height:28px}.top-nav{position:absolute;top:calc(100% + 8px);right:18px;width:min(300px,calc(100vw - 36px));padding:8px 14px 14px;max-height:calc(100dvh - 140px);overflow:auto;border-radius:16px;background:rgba(6,68,76,.96);border:1px solid rgba(234,232,216,.14);box-shadow:0 18px 44px rgba(0,0,0,.3)}.top-nav .nav-link,.nav-menu-btn{font-size:14.5px;padding:9px 4px}.nav-menu-list a{font-size:14px}.top-tools{margin:10px 0 0}}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"><style>.top,.top button,.top input,.top a{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}html[lang=ar] .top,html[lang=ar] .top button,html[lang=ar] .top input,html[lang=ar] .top a,.top [dir=rtl]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}.top-search { display: flex; align-items: center; margin-left: 10px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; padding: 0 4px 0 12px; height: 34px; }.top-search:focus-within { background: rgba(255, 255, 255, .2); border-color: var(--gold); }.top-search input { background: none; border: 0; outline: 0; color: #fff; font: inherit; font-size: 14px; width: 120px; padding: 0; }.top-search input::placeholder { color: rgba(255, 255, 255, .7); }.top-search input::-webkit-search-cancel-button { display: none; }.top-search button { background: none; border: 0; color: #fff; cursor: pointer; padding: 6px; display: flex; }.top-search button:hover { color: var(--gold); }html.dark .nd-footer { background: rgba(234, 232, 216, .96); color: #06444C; }html.dark .nd-footer::after { background-image: var(--foot-icon-light, url("../img/icon-footer-teal.svg")); opacity: .09; }html.dark .foot-h, html.dark .nd-footer p.foot-h { color: #06444C; }html.dark .nl-row input { border-color: #06444C; color: #06444C; background: transparent; }html.dark .nl-row input::placeholder { color: rgba(6, 68, 76, .7); }html.dark .nl-row button { border-color: #06444C; background: #06444C; color: #EAE8D8; }html.dark .nl-row button:hover { background: #0d535b; }html.dark .foot-news[dir="rtl"] .nl-row input { border-right-color: #06444C; }html.dark .nl-msg { background: rgba(6, 68, 76, .08); color: #06444C; }html.dark .foot-soc a { color: #06444C; border-color: rgba(6, 68, 76, .6); }html.dark .foot-soc a:hover { background: #06444C; color: #EAE8D8; border-color: #06444C; }html.dark .foot-bottom { color: #06444C; border-top-color: rgba(6, 68, 76, .22); }html.dark .foot-bottom a { color: #06444C; }html.dark .foot-bottom a:hover { color: #9c7128; }html.dark .foot-bottom b { color: #06444C; }html.dark .nd-footer p, html.dark .nd-footer span { color: inherit; }html.dark .foot-bottom a:hover { color: #4A121C; }html.dark .foot-soc a:hover { background: #4A121C; border-color: #4A121C; color: #EAE8D8; }html.dark .nl-row input:focus { outline-color: #4A121C; }html.dark .nl-row button:hover { background: #4A121C; border-color: #4A121C; }html.dark .nd-footer .foot-links a { color: #06444C; } html.dark .nd-footer .foot-links a:hover { color: #4A121C; }html.dark .nd-footer .nl-azizi-h b { color: #8a5f14; }:root{--bar-edge:clamp(18px,3vw,56px)}.top .in{justify-content:flex-start;padding-left:var(--bar-edge);padding-right:var(--bar-edge)}@media(max-width:1100px){.top .in{padding-left:var(--bar-edge);padding-right:var(--bar-edge)}.top-nav{right:var(--bar-edge);width:min(300px,calc(100vw - 2 * var(--bar-edge)))}}.top .brands{order:0;gap:18px}.top .top-nav{order:1;margin-left:auto}.top .in>.top-tools{order:2;display:flex;align-items:center;gap:8px;margin:0 0 0 -12px}.top .nav-toggle{order:3}.top,.top.scrolled{background:color-mix(in srgb,var(--d-bar-bg,#06444C) calc(var(--d-bar-o,86)*1%),transparent)}.top .site-logo{display:block;height:calc(var(--d-logo-h,54)*1px);width:auto;aspect-ratio:431.5/752.5;filter:none;background:#EAE8D8;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}.top.is-small .site-logo{height:calc(var(--d-logo-h,54)*.704px)}html.dark .top .site-logo{background:#06444C}.top .mia-logo{display:block;height:calc(var(--d-logo-h,54)*1px);width:auto;aspect-ratio:389/320;filter:none;background:#EAE8D8;-webkit-mask:var(--mia) center/contain no-repeat;mask:var(--mia) center/contain no-repeat}.top.is-small .mia-logo{height:calc(var(--d-logo-h,54)*.704px)}html.dark .top .mia-logo{background:#06444C}.top-nav .nav-link,.nav-menu-btn{font-size:calc(var(--d-nav,14.5)*1px);color:color-mix(in srgb,var(--d-nav-c,#F5F5F7) 86%,transparent)}.nav-menu-list a{font-size:calc(var(--d-nav,14.5)*1px)}.top #themeBtn{flex:none;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#EAE8D8;display:grid;place-items:center}.top #themeBtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}.top #themeBtn .i-moon{fill:currentColor;stroke:none}.top #themeBtn .i-sun{display:none}html.dark .top #themeBtn .i-sun{display:block}html.dark .top #themeBtn .i-moon{display:none}.top #themeBtn:hover{background:rgba(255,255,255,.1);color:#EAE8D8;border-color:rgba(255,255,255,.35)}.top #langBtn{height:auto;min-width:0;padding:5px 16px;border:0;border-radius:999px;background:var(--gold);color:#2b0b11;font-size:14px;font-weight:600;line-height:1.6;margin-left:6px}.top #langBtn:hover{background:#f0bd5c;color:#2b0b11}@media(min-width:1101px) and (max-width:1360px){.top-nav .nav-link,.nav-menu-btn{font-size:calc(var(--d-nav,14.5)*.931px);padding:6px 7px}.top .site-logo,.top .mia-logo{height:calc(var(--d-logo-h,54)*.778px)}}@media(max-width:1100px){.top .top-nav{margin-left:0}.top .in>.top-tools{margin:0 -18px 0 auto}.top .site-logo,.top.is-small .site-logo,.top .mia-logo,.top.is-small .mia-logo{height:calc(var(--d-logo-h,54)*.63px)}.top .brands{gap:12px}.top .nav-toggle{padding:8px;margin-right:-6px}.top .nav-toggle span{width:20px;margin:4px 0}.top.open .nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}.top.open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}.top #themeBtn{width:30px;height:30px}.top #themeBtn svg{width:14px;height:14px}.top #langBtn{display:inline-flex;align-items:center;height:26px;margin-left:0;padding:0 12px;font-size:12.5px;line-height:1}.top .top-search{margin:10px 0 0;width:100%;height:36px}.top .top-search input{width:100%}}html.dark .top,html.dark .top.scrolled{background:rgba(234,232,216,.88);color:#06444C;border-bottom-color:rgba(6,68,76,.12)}html.dark .top-nav .nav-link,html.dark .nav-menu-btn{color:rgba(6,68,76,.88)}html.dark .top-nav .nav-link:hover,html.dark .nav-menu-btn:hover,html.dark .nav-menu.open .nav-menu-btn{color:#4A121C;background:rgba(74,18,28,.07)}html.dark .top-nav .nav-link.is-on,html.dark .nav-menu.is-on .nav-menu-btn,html.dark .nav-menu-list a.is-on{color:#4A121C}html.dark .nav-menu-list{background:#F1EEE2;border-color:rgba(6,68,76,.12);border-top-color:#4A121C}html.dark .nav-menu-list a{color:#06444C}html.dark .nav-menu-list a:hover{background:rgba(74,18,28,.07);color:#4A121C}html.dark .nav-toggle span{background:#06444C}html.dark .top #themeBtn{color:#06444C;border-color:rgba(6,68,76,.35)}html.dark .top #themeBtn:hover{background:rgba(74,18,28,.08);color:#4A121C}html.dark .top #langBtn{background:#4A121C;color:#EAE8D8}html.dark .top #langBtn:hover{background:#6a1c2a}html.dark .top-search{background:rgba(6,68,76,.06);border-color:rgba(6,68,76,.28)}html.dark .top-search input{color:#06444C;background:none}html.dark .top-search input::placeholder{color:rgba(6,68,76,.65)}html.dark .top-search button{color:#06444C}html.dark .top-search:focus-within{border-color:#4A121C;background:rgba(74,18,28,.05)}html.dark .top-search button:hover{color:#4A121C}@media(max-width:1100px){html.dark .top-nav{background:#F1EEE2;border-color:rgba(6,68,76,.14)}html.dark .nav-menu-list{background:none}html.dark .top-nav .nav-link,html.dark .nav-menu-btn{border-bottom-color:rgba(6,68,76,.1)}}</style>
 <style>body{min-height:100vh;display:flex;flex-direction:column}body>main{flex:1 0 auto}footer.nd-footer{border:0;padding:0;text-align:start;margin-top:56px;flex-shrink:0}.nd-footer .foot-in,.nd-footer .foot-bottom{box-sizing:border-box}.nd-footer a,.nd-footer span,.nd-footer label,.nd-footer p{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}.nd-footer .foot-bottom a,.nd-footer .foot-bottom span{font-weight:400}</style>
 </head>
 <body>
@@ -410,18 +412,19 @@
 <header class="top" id="top">
     <div class="in">
         <div class="brands">
-            <a id="brandLink" href="https://nadimfoundation.org/"><img class="site-logo" src="https://nadimfoundation.org/static/catalogue/img/logo-v-teal-tight.svg" width="25" height="44" alt="NADIM Foundation"></a>
-            <a href="https://www.miaegypt.org/ar-eg/museum/collection/Collection" target="_blank" rel="noopener"><img class="mia-logo" src="https://nadimfoundation.org/static/catalogue/img/logo-mia-web.webp" alt="Museum of Islamic Art, Cairo"></a>
+            <a id="brandLink" href="https://nadimfoundation.org/"><span class="site-logo" role="img" aria-label="NADIM Foundation" style="--logo:url('https://mia.nadimfoundation.org/images/logo-v-teal-tight.svg')"></span></a>
+            <a href="https://www.miaegypt.org/ar-eg/museum/collection/Collection" target="_blank" rel="noopener"><span class="mia-logo" role="img" aria-label="Museum of Islamic Art, Cairo" style="--mia:url('https://mia.nadimfoundation.org/images/logo-mia-web.webp')"></span></a>
         </div>
-        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="topNav"><span></span><span></span><span></span></button>
-        <nav class="top-nav" id="topNav">
-            <div class="nav-links" id="navLinks"></div>
-            <span class="top-tools">
-                <button class="tbtn" id="langBtn" type="button">English</button>
+        <span class="top-tools">
                 <button class="tbtn icon" id="themeBtn" type="button"></button>
+                <button class="tbtn" id="langBtn" type="button">English</button>
                 <!-- عرض الشاشة متخبّى لحد ما يتصلح (2026-12-14): شيل hidden علشان يرجع. رابط شاشة المتحف ?screen=1 شغال زى ما هو -->
                 <button class="tbtn solid" id="showBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm6 1.5 5 3-5 3v-6z"/></svg><span class="lbl" id="showLbl"></span></button>
             </span>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="topNav"><span></span><span></span><span></span></button>
+        <nav class="top-nav" id="topNav">
+            <div class="nav-links" id="navLinks"></div>
+            <form class="top-search" action="https://nadimfoundation.org/search" method="get" role="search"><input id="ndq" type="search" name="q" placeholder="Search" aria-label="Search"><input id="ndql" type="hidden" name="lang" value="ar" disabled><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form>
         </nav>
     </div>
 </header>
@@ -461,9 +464,9 @@
     <div id="grid"></div>
 </main>
 
-<link rel="stylesheet" href="https://nadimfoundation.org/static/css/footer.css?v=2026-12-19.88">
+<link rel="stylesheet" href="https://nadimfoundation.org/static/css/footer.css?v=2026-12-22.119">
 <span id="fPref" hidden></span><span id="fContact" hidden></span>
-<footer class="nd-footer" id="footer" style="--foot-icon-light:url('/static/img/icon-footer-teal.svg?v=2026-12-19.88')">
+<footer class="nd-footer" id="footer" style="--foot-icon-light:url('https://nadimfoundation.org/static/img/icon-footer-teal.svg?v=2026-12-22.119')">
   <!-- as on site 2 (new.nadimfoundation.org): the newsletter on one side, "Stay connected" on the other, a line, then the bottom bar; the icon large and faint behind -->
   <div class="foot-in">
     <form class="foot-news" id="newsletter" method="post" action="https://nadimfoundation.org/newsletter">
@@ -472,8 +475,8 @@
         <input id="nl-email" type="email" name="email" required maxlength="190" autocomplete="email" placeholder="Type Your Email" dir="ltr">
         <button type="submit">Subscribe</button>
       </div>
-      <input type="hidden" name="t" value="1797657385.1481aebd0e9f235563951b61">
-      <input type="hidden" name="back" value="/catalogue">
+      <input type="hidden" name="t" value="1797965206.54f797f9b6edde69916e490a">
+      <input type="hidden" name="back" value="/catalogue/">
       <div class="nd-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     </form>
     <div class="foot-stay">
@@ -487,7 +490,7 @@
     </div>
     <nav class="foot-links fl-pages"><a href="https://nadimfoundation.org/careers">Careers</a><a href="https://nadimfoundation.org/contact">Contact Us</a></nav>
   </div>
-  <div class="foot-bottom"><span>© 2026 NADIM Foundation. All rights reserved.</span><a class="fb-m" href="https://nadimfoundation.org/careers">Careers</a><a class="fb-m" href="https://mailchi.mp/nadimfoundation/nadim-foundation-newsletter-apr26" target="_blank" rel="noopener">Visit our <b>Azizi</b> newsletter</a><a class="fb-m" href="https://nadimfoundation.org/contact">Contact Us</a></div>
+  <div class="foot-bottom"><span>© 2026 NADIM Foundation. All rights reserved.</span><a class="fb-m" href="https://nadimfoundation.org/careers">Careers</a><a class="fb-m" href="https://nadimfoundation.org/contact">Contact Us</a></div>
 </footer>
 
 
@@ -797,7 +800,8 @@
         const CAT_HIDE = (window.ND_CAT_HIDE || ['Preface', 'combs']).map(x => String(x).toLowerCase());
         const hidePage = i => CAT_HIDE.indexOf(String(i.id).toLowerCase()) >= 0;   // the panel's "Catalogue order" page sets both
         const at = i => { const k = CAT_ORDER.indexOf(String(i.id)); return k < 0 ? 1e6 : k; };
-        ARTS = arts.filter(i => !hidePage(i)).map((i, k) => [i, k]).sort((x, y) => (at(x[0]) - at(y[0])) || (x[1] - y[1])).map(x => x[0]);
+        // .109 (his ask, Dec 21): the starred pieces (special) first, as before, then the rest; each part keeps the catalogue order
+        ARTS = arts.filter(i => !hidePage(i)).map((i, k) => [i, k]).sort((x, y) => ((y[0].special ? 1 : 0) - (x[0].special ? 1 : 0)) || (at(x[0]) - at(y[0])) || (x[1] - y[1])).map(x => x[0]);
         $("loader").hidden = true;
         applyLang(true);
         if (KIOSK) setTimeout(() => startShow(false), 1500);
@@ -807,21 +811,7 @@
     // ===== شريط الموقع (2026-12-16): نفس قايمة الموقع الجديد (ND-F/nadim-test-site، app/schema.php: القايمة اللى الموقع بيبدأ بيها).
     // كل اللينكات بتروح للموقع على NDF_SITE: لما الموقع الجديد ينزل على nadimfoundation.org غيّر السطر ده بس.
     const NDF_SITE = "https://nadimfoundation.org";
-    const NAV = [
-        { en: "Home", ar: "الرئيسية", href: "/" },
-        { en: "About", ar: "عن المؤسسة", href: "/about" },
-        { en: "Projects", ar: "المشاريع", href: "/projects" },
-        { en: "Narratives", ar: "حكايات", href: "/narratives" },
-        { en: "Collections", ar: "مجموعات أرشيفية", href: "/collections" },
-        { en: "Encyclopedia", ar: "الموسوعة", items: [
-            { en: "Wooden Objects Index", ar: "فهرس المنقولات الخشبية", href: "/encyclopedia" },
-            { en: "Mapping", ar: "الخرائط", href: "https://experience.arcgis.com/experience/2d10622c10804ad991941e19ff8da65b/", ext: true },
-            { en: "Glossary", ar: "مسرد المصطلحات", href: "/glossary" }] },
-        // الكتالوج ده جزء من المعرض، فـ"الفعاليات" دهبى زى الصفحة المفتوحة فى الموقع
-        { en: "Events", ar: "الفعاليات", on: true, items: [
-            { en: "From the Life of an Artefact", ar: "من حياة التحفة", href: "/events/mia", on: true },
-            { en: "Other Events", ar: "فعاليات أخرى", href: "/events/other" }] }   // News and Initiatives off the menu, as on the site (review, Dec 17)
-    ];
+    const NAV = [{"en":"Home","ar":"الرئيسية","href":"/"},{"en":"About","ar":"عن المؤسسة","href":"/about"},{"en":"Projects","ar":"المشاريع","href":"/projects"},{"en":"Narratives","ar":"حكايات","href":"/narratives"},{"en":"Collections","ar":"مجموعات أرشيفية","href":"/collections"},{"en":"Encyclopedia","ar":"الموسوعة","href":"","items":[{"en":"Wooden Objects Index","ar":"فهرس المنقولات الخشبية","href":"/index"},{"en":"Mapping","ar":"الخرائط","href":"https://experience.arcgis.com/experience/2d10622c10804ad991941e19ff8da65b/","ext":true},{"en":"Glossary","ar":"مسرد المصطلحات","href":"/glossary"}]},{"en":"Resources","ar":"المصادر","href":"/resources"},{"en":"Events","ar":"الفعاليات","href":"","items":[{"en":"From the Life of an Artefact","ar":"من حياة التحفة","href":"/events/mia","on":true},{"en":"Other Events","ar":"فعاليات أخرى","href":"/events/other"}],"on":true}];
     // ملف الـPDF والكتالوج المطبوع: لسه مش متاحين، فالمربع بيقول "قريب". لما يبقوا متاحين حط لينكاتهم هنا (والحجم بالميجا)
     const CAT_PDF = "", CAT_PDF_MB = "", CAT_BOOK = "";
     function siteUrl(it) { return it.ext ? it.href : NDF_SITE + it.href + (lang === "ar" ? "?lang=ar" : ""); }
@@ -1312,7 +1302,9 @@
     ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(ev => window.addEventListener(ev, () => { if (!SH.on) armIdle(); }, { passive: true, capture: true }));
 })();
 </script>
+<script>(function(){var t=document.getElementById("themeBtn");if(!t)return;var i='<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2.5A9.5 9.5 0 1 0 21.5 15 7.5 7.5 0 0 1 14.5 2.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';function f(){if(!t.querySelector(".i-moon"))t.innerHTML=i}new MutationObserver(f).observe(t,{childList:true});f();})();</script>
+<script>(function(){var r=document.documentElement,b=document.body;function s(){r.classList.toggle("dark",b.classList.contains("dark"))}new MutationObserver(s).observe(b,{attributes:true,attributeFilter:["class"]});s();var q=document.getElementById("ndq"),l=document.getElementById("ndql");function p(){var ar=r.lang==="ar";if(q){q.placeholder=ar?"بحث":"Search";q.setAttribute("aria-label",q.placeholder);q.dir=ar?"rtl":"ltr"}if(l)l.disabled=!ar}new MutationObserver(p).observe(r,{attributes:true,attributeFilter:["lang"]});p();})();</script>
 <script>(function(){var d=document.getElementById("download"),g=document.getElementById("grid");if(!d||!g)return;function put(){var gs=g.querySelectorAll(".grid"),t=gs.length?gs[gs.length-1]:null;if(!t||d.parentNode===t)return;t.appendChild(d);}new MutationObserver(put).observe(g,{childList:true});put();})();</script>
-<script src="https://nadimfoundation.org/static/js/totop.js?v=2026-12-19.88" defer></script>
+<script src="https://nadimfoundation.org/static/js/totop.js?v=2026-12-22.119" defer></script>
 </body>
 </html>
