@@ -1,4 +1,5 @@
 # بيعمل نسخ الموبايل (phone/) والصور الصغيرة للأمشاط (thumb/) وقايمة الصور (data/files.json)
+# وصور المعاينة لواتساب وفيسبوك (og/ و data/og.json، tools/photos/og.js)
 # كل ما صورة تترفع أو تتغير في images/. الصور الأصلية مش بتتلمس. التفاصيل: tools/photos/build.js
 # الـ push بتاع الـ Action ده (GITHUB_TOKEN) مش بيشغّل Actions تانية، فمفيش لفّة.
 
@@ -39,11 +40,13 @@ jobs:
         run: node tools/photos/build.js
       - name: Check every photo is listed (else the page would hide it)
         run: node tools/photos/check.js
+      - name: Make the link previews (WhatsApp, Facebook)
+        run: node tools/photos/og.js
       - name: Commit if anything changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add phone thumb data/files.json
+          git add phone thumb og data/files.json data/og.json
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "Phone copies + file list (tools/photos/build.js)"
           for i in 1 2 3; do

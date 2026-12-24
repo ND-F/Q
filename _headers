@@ -40,6 +40,11 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=31536000, immutable
 
+# صور المعاينة لواتساب وفيسبوك: اللينك فيه بصمة الصورة (?v=)
+/og/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800
+
 # الخط (Tajawal) مش بيتغير
 /fonts/*
   Access-Control-Allow-Origin: *
