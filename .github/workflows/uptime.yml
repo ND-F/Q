@@ -25,9 +25,12 @@ jobs:
           check() { # url, expected status, text that must be in the reply, final address after redirects (default: no redirect)
             out=$(curl -sSL -o body -w '%{http_code} %{url_effective}' --max-time 20 --retry 2 --retry-delay 5 -A "NadimUptime/1.0" "$1") || out="000 -"
             code=${out%% *}; final=${out#* }; want=${4:-$1}
-            if [ "$code" != "$2" ] || [ "$final" != "$want" ] || ! grep -qF -- "$3" body; then
+            if [ "$code" = 200 ] && [ "$final" = "$want" ] && grep -qF "<title>One moment, please...</title>" body; then
+              # حماية استضافة الويبسايت بتدي ساعات لسيرفرات GitHub صفحة انتظار بدل الصفحة. السيرفر شغال، فده تحذير مش عطل.
+              echo "::warning::$1 -> the website's bot protection answered at $final, page content not checked this time"
+            elif [ "$code" != "$2" ] || [ "$final" != "$want" ] || ! grep -qF -- "$3" body; then
               echo "::error::$1 -> HTTP $code at $final (expected $2 at $want with \"$3\")"; fail=1
-              echo "    got $(wc -c < body) bytes: $(head -c 1500 body | tr -s '\r\n\t ' ' ')"
+              echo "    got $(wc -c < body) bytes: $(head -c 300 body | tr -s '\r\n\t ' ' ')"
             else
               echo "ok  $1  $code  $final  $(wc -c < body) bytes"
             fi
