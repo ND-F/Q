@@ -163,7 +163,7 @@
             padding-top: 95px; 
         }
         body.dark { background: var( --teal); color: var(--beige); --page: var(--beige); /* الدارك زي ما هو */ }
-        body { color-scheme: light; } body.dark { color-scheme: dark; } /* built-in controls (scrollbar, buttons) follow the site's own mode */
+        body { color-scheme: only light; } body.dark { color-scheme: only dark; } /* built-in controls follow the site's own mode; "only" = the browser must not lay its forced dark over the page (plain "light" allowed it, whatever the meta tag says) */
         
         
         /* ========================================== */
@@ -934,13 +934,24 @@
 
 <script>
     (function() {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const savedTheme = localStorage.getItem("nadim_theme");
-        if (savedTheme === "dark") document.body.classList.add("dark");
-        else if (savedTheme === "light") document.body.classList.remove("dark");
-        else if (prefersDark) document.body.classList.add("dark"); // no choice saved: follow the phone/computer dark setting
-        // phone switches light/dark while the page is open: follow it, unless the visitor pressed the moon/sun button
-        try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(e) { if (localStorage.getItem("nadim_theme")) return; document.body.classList.toggle("dark", e.matches); if (typeof updateThemeIcon === "function") updateThemeIcon(); }); } catch (err) {}
+        // The page follows the phone's light/dark setting. The moon/sun button wins only until the phone itself switches
+        // (page open or closed): nadim_theme = the choice, nadim_theme_at = "<choice>|<phone mode when it was made>".
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+        window.syncTheme = function() {
+            const os = mq.matches ? "dark" : "light";
+            let choice = localStorage.getItem("nadim_theme");
+            if (choice) {
+                const at = (localStorage.getItem("nadim_theme_at") || "").split("|");
+                if (at[0] !== choice) localStorage.setItem("nadim_theme_at", choice + "|" + os); // new choice (here or on another page of the site)
+                else if (at[1] !== os) { localStorage.removeItem("nadim_theme"); localStorage.removeItem("nadim_theme_at"); choice = null; }
+            }
+            document.body.classList.toggle("dark", (choice || os) === "dark");
+            if (typeof updateThemeIcon === "function" && document.getElementById("themeBtn")) updateThemeIcon();
+        };
+        syncTheme();
+        try { mq.addEventListener("change", syncTheme); } catch (err) {}
+        window.addEventListener("pageshow", syncTheme); // back button, or the phone switched while the page was asleep
+        document.addEventListener("visibilitychange", function() { if (!document.hidden) syncTheme(); });
         
         const systemLang = navigator.language.startsWith("ar") ? "ar" : "en";
         const savedLang = localStorage.getItem("nadim_lang") || systemLang;
@@ -2003,7 +2014,7 @@
     }
 
     function toggleLang() { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("nadim_lang", lang); renderArticle(); if (typeof gtag === 'function') gtag('event', 'toggle_language', { 'language_selected': lang }); }
-    function toggleTheme() { const isDark = document.body.classList.toggle("dark"); localStorage.setItem("nadim_theme", isDark ? "dark" : "light"); updateThemeIcon(); if (typeof gtag === 'function') gtag('event', 'toggle_theme', { 'theme_selected': isDark ? 'dark' : 'light' }); }
+    function toggleTheme() { const isDark = document.body.classList.toggle("dark"); localStorage.setItem("nadim_theme", isDark ? "dark" : "light"); localStorage.removeItem("nadim_theme_at"); syncTheme(); if (typeof gtag === 'function') gtag('event', 'toggle_theme', { 'theme_selected': isDark ? 'dark' : 'light' }); }
     function updateThemeIcon() { let isDark = document.body.classList.contains("dark"); document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙"; }
     function share() { if (navigator.share) navigator.share({title: document.getElementById("title").innerText, url: location.href + (location.search ? "&" : "?") + "s=sh"}); if (typeof gtag === 'function') gtag('event', 'share_click', { 'artifact_id': artwork ? artwork.id : 'unknown' }); }
     function trackContactUs() { if (typeof gtag === 'function') gtag('event', 'contact_us_click', { 'from_page_id': artwork ? artwork.id : 'unknown' }); setTimeout(() => { window.location.href = 'https://qr.nadimfoundation.org/'; }, 150); }
