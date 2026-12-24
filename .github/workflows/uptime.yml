@@ -17,21 +17,30 @@ jobs:
     timeout-minutes: 5
     env:
       BASE: https://mia.nadimfoundation.org
+      SITE: https://nadimfoundation.org
     steps:
       - name: Check pages, data and PDF list
         run: |
           fail=0
-          check() { # url, expected status, text that must be in the reply
-            code=$(curl -sS -o body -w '%{http_code}' --max-time 20 --retry 2 --retry-delay 5 -A "NadimUptime/1.0" "$1") || code=000
-            if [ "$code" != "$2" ] || ! grep -q -- "$3" body; then
-              echo "::error::$1 -> HTTP $code (expected $2 with \"$3\")"; fail=1
+          check() { # url, expected status, text that must be in the reply, final address after redirects (default: no redirect)
+            out=$(curl -sSL -o body -w '%{http_code} %{url_effective}' --max-time 20 --retry 2 --retry-delay 5 -A "NadimUptime/1.0" "$1") || out="000 -"
+            code=${out%% *}; final=${out#* }; want=${4:-$1}
+            if [ "$code" = 200 ] && [ "$final" = "$want" ] && grep -qF "<title>One moment, please...</title>" body; then
+              # حماية استضافة الويبسايت بتدي ساعات لسيرفرات GitHub صفحة انتظار بدل الصفحة. السيرفر شغال، فده تحذير مش عطل.
+              echo "::warning::$1 -> the website's bot protection answered at $final, page content not checked this time"
+            elif [ "$code" != "$2" ] || [ "$final" != "$want" ] || ! grep -qF -- "$3" body; then
+              echo "::error::$1 -> HTTP $code at $final (expected $2 at $want with \"$3\")"; fail=1
+              echo "    got $(wc -c < body) bytes: $(head -c 300 body | tr -s '\r\n\t ' ' ')"
             else
-              echo "ok  $1  $code  $(wc -c < body) bytes"
+              echo "ok  $1  $code  $final  $(wc -c < body) bytes"
             fi
           }
-          check "$BASE/"                    200 "Preface"
-          check "$BASE/6"                   404 "c?id="
-          check "$BASE/c?id=6"              200 "artworks.json"
+          # لينكات الصفحات بتتحول للويبسايت من 2026-12-21 (MOVE_TO_SITE في functions/_middleware.js).
+          # الفحص بيمشي ورا التحويل ويتأكد إن الصفحة نفسها فتحت. لو MOVE_TO_SITE رجع false، التلات سطور دول لازم يتغيروا.
+          # og:url بتاع القطعة بيظهر بس لو القطعة موجودة فعلا (رقم غلط بيرجع 200 برضه بس من غيره).
+          check "$BASE/"                    200 "artworks.json" "$SITE/catalogue/"
+          check "$BASE/6"                   200 "og:url\" content=\"$SITE/events/mia/6\"" "$SITE/events/mia/6"
+          check "$BASE/c?id=6"              200 "og:url\" content=\"$SITE/events/mia/6\"" "$SITE/events/mia/6"
           check "$BASE/data/artworks.json"  200 '"id"'
           check "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/pdfs/manifest.json" 200 '"files"'
           python3 -c 'import json; json.load(open("body"))' || { echo "::error::PDF manifest is not valid JSON"; fail=1; }
